@@ -1,0 +1,13 @@
+@* 
+    _ValidationScriptsPartial.cshtml
+    
+    Loads jQuery validation scripts for client-side form validation.
+    Include this in pages with forms by adding:
+    
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+*@
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>

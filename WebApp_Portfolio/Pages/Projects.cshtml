@@ -1,0 +1,150 @@
+@* 
+    Projects.cshtml - Your PROJECTS PAGE
+    
+    URL: Accessible at "/Projects"
+    
+    Showcases your portfolio of work - projects you've built or contributed to.
+    Later, these can come from a database using @foreach loops.
+*@
+@page
+@model ProjectsModel
+
+@{
+    ViewData["Title"] = "Projects";
+}
+
+@* ===== PAGE HEADER ===== *@
+<section class="page-header">
+    <h1>Projects</h1>
+    <p class="page-description">
+        Explore my work - from learning projects to personal applications.
+        Each project represents a step in my journey as a developer.
+    </p>
+</section>
+
+@* ===== PROJECTS GRID ===== *@
+<section class="projects-section">
+    
+    <div class="projects-grid">
+        @* 
+            PROJECT CARDS
+            
+            Later, you can replace these with a @foreach loop:
+            
+            @foreach (var project in Model.Projects)
+            {
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="@project.ImageUrl" alt="@project.Title" />
+                    </div>
+                    <div class="project-info">
+                        <h3>@project.Title</h3>
+                        <p class="project-date">@project.DateRange</p>
+                        <p class="project-description">@project.Description</p>
+                    </div>
+                </div>
+            }
+        *@
+        
+        @* Project 1 *@
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://via.placeholder.com/400x250" alt="Portfolio Website" />
+            </div>
+            <div class="project-info">
+                <h3>Portfolio Website</h3>
+                <p class="project-date">2024 - Present</p>
+                <p class="project-description">
+                    A personal portfolio built with ASP.NET Core Razor Pages. 
+                    Learning project focused on layouts, partials, and Tag Helpers.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">C#</span>
+                    <span class="tag">ASP.NET Core</span>
+                    <span class="tag">Razor Pages</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/yourusername/project" target="_blank" class="project-link">
+                        <i class="bi bi-github"></i> View Code
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @* Project 2 *@
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://via.placeholder.com/400x250" alt="Project 2" />
+            </div>
+            <div class="project-info">
+                <h3>Project Title 2</h3>
+                <p class="project-date">2024</p>
+                <p class="project-description">
+                    Description of what this project does, what you learned, 
+                    and what technologies you used.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">Technology 1</span>
+                    <span class="tag">Technology 2</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank" class="project-link">
+                        <i class="bi bi-github"></i> View Code
+                    </a>
+                    <a href="#" target="_blank" class="project-link">
+                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @* Project 3 *@
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://via.placeholder.com/400x250" alt="Project 3" />
+            </div>
+            <div class="project-info">
+                <h3>Project Title 3</h3>
+                <p class="project-date">2023</p>
+                <p class="project-description">
+                    Another project description. Explain the problem you solved
+                    and what makes this project interesting.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">Technology 1</span>
+                    <span class="tag">Technology 2</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank" class="project-link">
+                        <i class="bi bi-github"></i> View Code
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @* Project 4 - Add more as needed *@
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://via.placeholder.com/400x250" alt="Project 4" />
+            </div>
+            <div class="project-info">
+                <h3>Project Title 4</h3>
+                <p class="project-date">2023</p>
+                <p class="project-description">
+                    Keep adding projects as you build them. Each one shows 
+                    your growth as a developer!
+                </p>
+                <div class="project-tags">
+                    <span class="tag">Technology 1</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank" class="project-link">
+                        <i class="bi bi-github"></i> View Code
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+</section>

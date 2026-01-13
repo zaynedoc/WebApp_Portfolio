@@ -1,0 +1,120 @@
+@* 
+    Blog.cshtml - Your BLOG LIST PAGE
+    
+    URL: Accessible at "/Blog"
+    
+    Lists all your blog posts. Later you'll add individual post pages
+    (e.g., /Blog/Details?id=1 or /Blog/{slug})
+*@
+@page
+@model BlogModel
+
+@{
+    ViewData["Title"] = "Blog";
+}
+
+@* ===== PAGE HEADER ===== *@
+<section class="page-header">
+    <h1>Blog</h1>
+    <p class="page-description">
+        Stay ahead of the curve with the latest in design innovation and inspiration.
+        Thoughts on software development, learning, and my journey as a developer.
+    </p>
+</section>
+
+@* ===== BLOG POSTS LIST ===== *@
+<section class="blog-section">
+    
+    <div class="blog-list">
+        @* 
+            BLOG POST CARDS
+            
+            Later with a database, use @foreach:
+            
+            @foreach (var post in Model.Posts)
+            {
+                <article class="blog-card-full">
+                    <div class="blog-image">
+                        <img src="@post.ImageUrl" alt="@post.Title" />
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-date">@post.PublishedDate.ToString("MMMM d, yyyy")</span>
+                        <h2>@post.Title</h2>
+                        <p>@post.Excerpt</p>
+                        <a asp-page="/Blog/Details" asp-route-id="@post.Id">Read ?</a>
+                    </div>
+                </article>
+            }
+        *@
+        
+        @* Blog Post 1 *@
+        <article class="blog-card-full">
+            <div class="blog-image">
+                <img src="https://via.placeholder.com/400x250" alt="Blog post image" />
+            </div>
+            <div class="blog-content">
+                <span class="blog-date">December 15, 2024</span>
+                <h2>The Future of UX: Embracing AI and Machine Learning</h2>
+                <p>
+                    User Experience (UX) has always been about understanding and enhancing how
+                    users interact with digital products. As technology evolves, UX design must 
+                    adapt to new tools and methodologies...
+                </p>
+                <a href="#" class="read-more">Read ?</a>
+            </div>
+        </article>
+        
+        @* Blog Post 2 *@
+        <article class="blog-card-full">
+            <div class="blog-image">
+                <img src="https://via.placeholder.com/400x250" alt="Blog post image" />
+            </div>
+            <div class="blog-content">
+                <span class="blog-date">December 10, 2024</span>
+                <h2>Designing for Accessibility: A Developer's Guide</h2>
+                <p>
+                    Accessibility isn't just about compliance—it's about creating inclusive 
+                    experiences for everyone. Here's what I've learned about building 
+                    accessible web applications...
+                </p>
+                <a href="#" class="read-more">Read ?</a>
+            </div>
+        </article>
+        
+        @* Blog Post 3 *@
+        <article class="blog-card-full">
+            <div class="blog-image">
+                <img src="https://via.placeholder.com/400x250" alt="Blog post image" />
+            </div>
+            <div class="blog-content">
+                <span class="blog-date">December 5, 2024</span>
+                <h2>Minimalism in UI Design: More Than Just Aesthetics</h2>
+                <p>
+                    Minimalist design isn't about removing elements—it's about removing 
+                    the right elements. Learn how to create clean, focused interfaces 
+                    that improve user experience...
+                </p>
+                <a href="#" class="read-more">Read ?</a>
+            </div>
+        </article>
+        
+        @* Blog Post 4 *@
+        <article class="blog-card-full">
+            <div class="blog-image">
+                <img src="https://via.placeholder.com/400x250" alt="Blog post image" />
+            </div>
+            <div class="blog-content">
+                <span class="blog-date">November 28, 2024</span>
+                <h2>The Role of Microinteractions in Enhancing User Experience</h2>
+                <p>
+                    Small details make big differences. Microinteractions are the subtle 
+                    animations and feedback that make your application feel alive 
+                    and responsive...
+                </p>
+                <a href="#" class="read-more">Read ?</a>
+            </div>
+        </article>
+        
+    </div>
+    
+</section>

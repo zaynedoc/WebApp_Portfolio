@@ -1,0 +1,87 @@
+@* 
+    _Sidebar.cshtml - A PARTIAL VIEW for the navigation sidebar
+    
+    WHAT IS A PARTIAL VIEW?
+    - A reusable chunk of HTML/Razor that can be included in other pages
+    - Called using: <partial name="_Sidebar" />
+    - Keeps your code DRY (Don't Repeat Yourself)
+    - The underscore prefix (_) is a convention for partials/layouts
+*@
+
+<div class="sidebar-content">
+    
+    @* ===== PROFILE SECTION ===== *@
+    <div class="profile-section">
+        
+        @* Profile picture placeholder - replace src with your image later *@
+        <div class="profile-image">
+            <img src="https://via.placeholder.com/80" alt="Profile Picture" />
+        </div>
+        
+        @* Your name and title - UPDATE THESE! *@
+        <h2 class="profile-name">Your Name</h2>
+        <p class="profile-title">Aspiring Software Engineer</p>
+        
+    </div>
+    
+    @* ===== NAVIGATION MENU ===== *@
+    @* 
+        asp-page Tag Helper:
+        - Generates the correct URL for each Razor Page
+        - asp-page="/Index" points to Pages/Index.cshtml
+        - asp-page="/About" points to Pages/About.cshtml
+        - Much better than hardcoding URLs!
+    *@
+    <nav class="nav-menu">
+        <ul>
+            <li>
+                <a asp-page="/Index" class="nav-link">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/About" class="nav-link">
+                    <i class="bi bi-person"></i>
+                    <span>About</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Projects" class="nav-link">
+                    <i class="bi bi-folder"></i>
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Blog" class="nav-link">
+                    <i class="bi bi-journal-text"></i>
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a asp-page="/Contact" class="nav-link">
+                    <i class="bi bi-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    
+    @* ===== SOCIAL LINKS ===== *@
+    @* Replace the # with your actual social media URLs *@
+    <div class="social-links">
+        <a href="https://github.com/yourusername" target="_blank" title="GitHub">
+            <i class="bi bi-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" title="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+        </a>
+        <a href="https://instagram.com/yourusername" target="_blank" title="Instagram">
+            <i class="bi bi-instagram"></i>
+        </a>
+        <a href="https://discord.com/users/yourid" target="_blank" title="Discord">
+            <i class="bi bi-discord"></i>
+        </a>
+    </div>
+    
+</div>

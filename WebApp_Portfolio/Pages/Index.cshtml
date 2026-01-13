@@ -1,0 +1,167 @@
+@* 
+    Index.cshtml - Your HOME PAGE
+    
+    RAZOR PAGE STRUCTURE:
+    - @page directive (REQUIRED) - tells ASP.NET this is a routable page
+    - @model directive - connects to the "code-behind" file (Index.cshtml.cs)
+    - ViewData["Title"] - sets the page title shown in browser tab
+    - The rest is your HTML content
+    
+    URL: This page is accessible at "/" (the root of your site)
+*@
+@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+@* ===== HERO/WELCOME SECTION ===== *@
+<section class="hero-section">
+    <div class="hero-content">
+        
+        @* Main greeting - customize this! *@
+        <h1>
+            Hello! I'm <span class="highlight">Your Name</span>
+        </h1>
+        <p class="hero-subtitle">
+            <span class="highlight">Aspiring Software Engineer</span> ?? Your Location
+        </p>
+        
+        @* Brief intro paragraph *@
+        <p class="hero-description">
+            I'm passionate about building software solutions and learning new technologies.
+            Currently focused on web development with ASP.NET Core, C#, and modern front-end tools.
+        </p>
+        
+        @* Call-to-action buttons *@
+        <div class="hero-buttons">
+            <a asp-page="/About" class="btn btn-primary">About Me</a>
+            <a asp-page="/Contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+        
+    </div>
+</section>
+
+@* ===== SKILLS SECTION ===== *@
+<section class="skills-section">
+    <h2>Skills & Technologies</h2>
+    
+    <div class="skills-grid">
+        @* 
+            Each skill is a simple card
+            Add or remove skills as needed!
+        *@
+        
+        <div class="skill-card">
+            <i class="bi bi-filetype-cs"></i>
+            <span>C#</span>
+        </div>
+        
+        <div class="skill-card">
+            <i class="bi bi-code-slash"></i>
+            <span>ASP.NET Core</span>
+        </div>
+        
+        <div class="skill-card">
+            <i class="bi bi-filetype-html"></i>
+            <span>HTML/CSS</span>
+        </div>
+        
+        <div class="skill-card">
+            <i class="bi bi-filetype-js"></i>
+            <span>JavaScript</span>
+        </div>
+        
+        <div class="skill-card">
+            <i class="bi bi-database"></i>
+            <span>SQL</span>
+        </div>
+        
+        <div class="skill-card">
+            <i class="bi bi-git"></i>
+            <span>Git</span>
+        </div>
+        
+    </div>
+</section>
+
+@* ===== RECENT PROJECTS PREVIEW ===== *@
+<section class="projects-preview">
+    <div class="section-header">
+        <h2>Selected Work</h2>
+        <a asp-page="/Projects" class="see-all-link">View All Projects ?</a>
+    </div>
+    
+    <div class="projects-grid">
+        @* 
+            PROJECT CARD PLACEHOLDERS
+            Later you can loop through real data with @foreach
+            For now, these are static examples
+        *@
+        
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://via.placeholder.com/400x250" alt="Project 1" />
+            </div>
+            <div class="project-info">
+                <h3>Project Title 1</h3>
+                <p class="project-date">2024 - Present</p>
+            </div>
+        </div>
+        
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://via.placeholder.com/400x250" alt="Project 2" />
+            </div>
+            <div class="project-info">
+                <h3>Project Title 2</h3>
+                <p class="project-date">2023 - 2024</p>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+@* ===== RECENT BLOG POSTS PREVIEW ===== *@
+<section class="blog-preview">
+    <div class="section-header">
+        <h2>Latest Posts</h2>
+        <a asp-page="/Blog" class="see-all-link">View All Posts ?</a>
+    </div>
+    
+    <div class="blog-list">
+        @* 
+            BLOG POST PLACEHOLDERS
+            These will eventually come from a database
+        *@
+        
+        <article class="blog-card">
+            <div class="blog-meta">
+                <span class="blog-date">December 15, 2024</span>
+            </div>
+            <h3>Getting Started with Razor Pages</h3>
+            <p>My journey learning ASP.NET Core Razor Pages and what I've discovered...</p>
+            <a href="#" class="read-more">Read ?</a>
+        </article>
+        
+        <article class="blog-card">
+            <div class="blog-meta">
+                <span class="blog-date">December 10, 2024</span>
+            </div>
+            <h3>Understanding Layouts and Partial Views</h3>
+            <p>How to structure your Razor Pages project for maintainability...</p>
+            <a href="#" class="read-more">Read ?</a>
+        </article>
+        
+        <article class="blog-card">
+            <div class="blog-meta">
+                <span class="blog-date">December 5, 2024</span>
+            </div>
+            <h3>My First Portfolio Website</h3>
+            <p>Building a personal portfolio as a learning project...</p>
+            <a href="#" class="read-more">Read ?</a>
+        </article>
+        
+    </div>
+</section>

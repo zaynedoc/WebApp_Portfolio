@@ -1,0 +1,37 @@
+@* 
+    _GotQuestions.cshtml - Footer partial that appears on every page
+    
+    This provides a consistent call-to-action for visitors to contact you
+    Included in _Layout.cshtml after @RenderBody()
+*@
+
+<section class="got-questions">
+    
+    <h3>Got questions?</h3>
+    <p>I'm always excited to collaborate on innovative and exciting projects!</p>
+    
+    <div class="contact-methods">
+        
+        @* Email contact *@
+        <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <div>
+                <span class="contact-label">E-mail</span>
+                @* UPDATE: Replace with your actual email *@
+                <a href="mailto:your.email@example.com">your.email@example.com</a>
+            </div>
+        </div>
+        
+        @* LinkedIn contact *@
+        <div class="contact-item">
+            <i class="bi bi-linkedin"></i>
+            <div>
+                <span class="contact-label">LinkedIn</span>
+                @* UPDATE: Replace with your LinkedIn URL *@
+                <a href="https://linkedin.com/in/yourusername" target="_blank">Connect with me</a>
+            </div>
+        </div>
+        
+    </div>
+    
+</section>

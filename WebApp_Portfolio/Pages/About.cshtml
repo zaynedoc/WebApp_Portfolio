@@ -1,0 +1,148 @@
+@* 
+    About.cshtml - Your ABOUT PAGE
+    
+    URL: Accessible at "/About"
+    
+    This page tells visitors who you are, your background,
+    what services/skills you offer, and tools you use.
+*@
+@page
+@model AboutModel
+
+@{
+    ViewData["Title"] = "About";
+}
+
+@* ===== INTRO SECTION ===== *@
+<section class="about-intro">
+    <div class="about-header">
+        <div class="about-text">
+            <h1>Your Name</h1>
+            <p class="subtitle">Aspiring Software Engineer</p>
+            
+            @* Your bio - write about yourself! *@
+            <div class="bio">
+                <p>
+                    I'm an aspiring software engineer passionate about creating 
+                    efficient and user-friendly applications. Currently focused on 
+                    learning web development with ASP.NET Core and C#.
+                </p>
+                <p>
+                    I enjoy tackling complex problems and turning ideas into working 
+                    software. This portfolio is one of my learning projects where I'm 
+                    practicing Razor Pages, layouts, and clean code organization.
+                </p>
+                <p>
+                    When I'm not coding, you can find me [your hobbies here].
+                </p>
+            </div>
+        </div>
+        
+        @* Profile image *@
+        <div class="about-image">
+            <img src="https://via.placeholder.com/300x300" alt="Your Name" />
+        </div>
+    </div>
+</section>
+
+@* ===== SERVICES/WHAT I DO SECTION ===== *@
+<section class="services-section">
+    <h2>What I Do</h2>
+    
+    <div class="services-list">
+        @* 
+            List your skills/services
+            These could be things you're learning or can offer
+        *@
+        
+        <div class="service-item">
+            <div class="service-info">
+                <i class="bi bi-window"></i>
+                <span class="service-name">Web Development</span>
+            </div>
+            <span class="service-note">Learning</span>
+        </div>
+        
+        <div class="service-item">
+            <div class="service-info">
+                <i class="bi bi-database"></i>
+                <span class="service-name">Database Design</span>
+            </div>
+            <span class="service-note">Learning</span>
+        </div>
+        
+        <div class="service-item">
+            <div class="service-info">
+                <i class="bi bi-terminal"></i>
+                <span class="service-name">Backend Development</span>
+            </div>
+            <span class="service-note">Learning</span>
+        </div>
+        
+    </div>
+</section>
+
+@* ===== TOOLS & TECHNOLOGIES ===== *@
+<section class="tools-section">
+    <h2>Tools & Technologies</h2>
+    
+    <div class="tools-grid">
+        @* List the tools/tech you use or are learning *@
+        
+        <div class="tool-item">
+            <i class="bi bi-microsoft"></i>
+            <span>Visual Studio</span>
+        </div>
+        
+        <div class="tool-item">
+            <i class="bi bi-git"></i>
+            <span>Git</span>
+        </div>
+        
+        <div class="tool-item">
+            <i class="bi bi-github"></i>
+            <span>GitHub</span>
+        </div>
+        
+        <div class="tool-item">
+            <i class="bi bi-database"></i>
+            <span>SQL Server</span>
+        </div>
+        
+        <div class="tool-item">
+            <i class="bi bi-filetype-cs"></i>
+            <span>C# / .NET</span>
+        </div>
+        
+        <div class="tool-item">
+            <i class="bi bi-bootstrap"></i>
+            <span>Bootstrap</span>
+        </div>
+        
+    </div>
+</section>
+
+@* ===== EDUCATION/LEARNING ===== *@
+<section class="education-section">
+    <h2>Education & Learning</h2>
+    
+    <div class="education-list">
+        
+        <div class="education-item">
+            <div class="education-header">
+                <h3>Your School/University</h3>
+                <span class="education-date">Year - Present</span>
+            </div>
+            <p>Your degree or area of study</p>
+        </div>
+        
+        <div class="education-item">
+            <div class="education-header">
+                <h3>Self-Learning</h3>
+                <span class="education-date">Ongoing</span>
+            </div>
+            <p>Microsoft Learn, YouTube tutorials, documentation reading, building projects</p>
+        </div>
+        
+    </div>
+</section>
