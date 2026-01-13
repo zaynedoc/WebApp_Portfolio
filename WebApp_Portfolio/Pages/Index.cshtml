@@ -1,4 +1,4 @@
-@* 
+﻿@* 
     Index.cshtml - Your HOME PAGE
     
     RAZOR PAGE STRUCTURE:
@@ -22,10 +22,10 @@
         
         @* Main greeting - customize this! *@
         <h1>
-            Hello! I'm <span class="highlight">Your Name</span>
+            Hello! I'm <span class="highlight">Zayne</span>
         </h1>
         <p class="hero-subtitle">
-            <span class="highlight">Aspiring Software Engineer</span> ?? Your Location
+            <span class="highlight">Aspiring Software Engineer</span> &#128205; Orlando, FL
         </p>
         
         @* Brief intro paragraph *@
@@ -59,18 +59,18 @@
         </div>
         
         <div class="skill-card">
-            <i class="bi bi-code-slash"></i>
-            <span>ASP.NET Core</span>
+            <i class="bi bi-filetype-java"></i>
+            <span>Java</span>
         </div>
-        
-        <div class="skill-card">
-            <i class="bi bi-filetype-html"></i>
-            <span>HTML/CSS</span>
-        </div>
-        
+
         <div class="skill-card">
             <i class="bi bi-filetype-js"></i>
             <span>JavaScript</span>
+        </div>
+
+        <div class="skill-card">
+            <i class="bi bi-code-slash"></i>
+            <span>ASP.NET Core</span>
         </div>
         
         <div class="skill-card">
@@ -90,7 +90,7 @@
 <section class="projects-preview">
     <div class="section-header">
         <h2>Selected Work</h2>
-        <a asp-page="/Projects" class="see-all-link">View All Projects ?</a>
+        <a asp-page="/Projects" class="see-all-link">View All Projects →</a>
     </div>
     
     <div class="projects-grid">
@@ -99,24 +99,24 @@
             Later you can loop through real data with @foreach
             For now, these are static examples
         *@
-        
+
         <div class="project-card">
             <div class="project-image">
-                <img src="https://via.placeholder.com/400x250" alt="Project 1" />
+                <img src="~/images/roblox.png" alt="Roblox Game" />
             </div>
             <div class="project-info">
-                <h3>Project Title 1</h3>
-                <p class="project-date">2024 - Present</p>
+                <h3>Roblox Game</h3>
+                <p class="project-date">2024</p>
             </div>
         </div>
         
         <div class="project-card">
             <div class="project-image">
-                <img src="https://via.placeholder.com/400x250" alt="Project 2" />
+                <img src="~/images/website.png" alt="Portfolio Website" />
             </div>
             <div class="project-info">
-                <h3>Project Title 2</h3>
-                <p class="project-date">2023 - 2024</p>
+                <h3>Portfolio Website</h3>
+                <p class="project-date">2025</p>
             </div>
         </div>
         
@@ -127,7 +127,7 @@
 <section class="blog-preview">
     <div class="section-header">
         <h2>Latest Posts</h2>
-        <a asp-page="/Blog" class="see-all-link">View All Posts ?</a>
+        <a asp-page="/Blog" class="see-all-link">View All Posts →</a>
     </div>
     
     <div class="blog-list">
@@ -142,25 +142,7 @@
             </div>
             <h3>Getting Started with Razor Pages</h3>
             <p>My journey learning ASP.NET Core Razor Pages and what I've discovered...</p>
-            <a href="#" class="read-more">Read ?</a>
-        </article>
-        
-        <article class="blog-card">
-            <div class="blog-meta">
-                <span class="blog-date">December 10, 2024</span>
-            </div>
-            <h3>Understanding Layouts and Partial Views</h3>
-            <p>How to structure your Razor Pages project for maintainability...</p>
-            <a href="#" class="read-more">Read ?</a>
-        </article>
-        
-        <article class="blog-card">
-            <div class="blog-meta">
-                <span class="blog-date">December 5, 2024</span>
-            </div>
-            <h3>My First Portfolio Website</h3>
-            <p>Building a personal portfolio as a learning project...</p>
-            <a href="#" class="read-more">Read ?</a>
+            <a href="#" class="read-more">Read →</a>
         </article>
         
     </div>

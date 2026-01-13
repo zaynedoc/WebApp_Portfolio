@@ -17,15 +17,16 @@
 <section class="about-intro">
     <div class="about-header">
         <div class="about-text">
-            <h1>Your Name</h1>
+            <h1>Zayne Dockery</h1>
             <p class="subtitle">Aspiring Software Engineer</p>
             
             @* Your bio - write about yourself! *@
             <div class="bio">
                 <p>
-                    I'm an aspiring software engineer passionate about creating 
-                    efficient and user-friendly applications. Currently focused on 
-                    learning web development with ASP.NET Core and C#.
+                    I'm a student at UCF with aspirations in becoming a software engineer, 
+                    helping to create efficient and user-friendly applications. Currently, 
+                    I'm focused on learning web development with ASP.NET Core and C#, as 
+                    well as utilizing Groovy scripting for Jira and Confluence Cloud automation.
                 </p>
                 <p>
                     I enjoy tackling complex problems and turning ideas into working 
@@ -33,14 +34,14 @@
                     practicing Razor Pages, layouts, and clean code organization.
                 </p>
                 <p>
-                    When I'm not coding, you can find me [your hobbies here].
+                    When I'm not coding, you can find me in the gym or on UCF campus.
                 </p>
             </div>
         </div>
         
         @* Profile image *@
         <div class="about-image">
-            <img src="https://via.placeholder.com/300x300" alt="Your Name" />
+            <img src="~/images/me.jpg" alt="Zayne Dockery" />
         </div>
     </div>
 </section>
@@ -58,7 +59,7 @@
         <div class="service-item">
             <div class="service-info">
                 <i class="bi bi-window"></i>
-                <span class="service-name">Web Development</span>
+                <span class="service-name">Full-Stack Development</span>
             </div>
             <span class="service-note">Learning</span>
         </div>
@@ -73,8 +74,8 @@
         
         <div class="service-item">
             <div class="service-info">
-                <i class="bi bi-terminal"></i>
-                <span class="service-name">Backend Development</span>
+                <img class="icon-inline" src="~/images/atlassian.png" alt="Atlassian" />
+                <span class="service-name">Atlassian Administration</span>
             </div>
             <span class="service-note">Learning</span>
         </div>
@@ -87,13 +88,13 @@
     <h2>Tools & Technologies</h2>
     
     <div class="tools-grid">
-        @* List the tools/tech you use or are learning *@
+        @* 
+            Tools/Tech I use or am learning
+            Using Bootstrap Icons where available, custom images where not
+            Browse available icons: https://icons.getbootstrap.com/
+        *@
         
-        <div class="tool-item">
-            <i class="bi bi-microsoft"></i>
-            <span>Visual Studio</span>
-        </div>
-        
+        @* --- Version Control --- *@
         <div class="tool-item">
             <i class="bi bi-git"></i>
             <span>Git</span>
@@ -103,45 +104,163 @@
             <i class="bi bi-github"></i>
             <span>GitHub</span>
         </div>
-        
+
+        @* --- IDEs/Editors --- *@
+        <div class="tool-item">
+            <img class="icon-inline" src="~/images/vs.png" alt="Visual Studio" />
+            <span>Visual Studio</span>
+        </div>
+
+        @* --- Languages --- *@
+        <div class="tool-item">
+            <img class="icon-inline" src="~/images/c.png" alt="C" />
+            <span>C</span>
+        </div>
+
+        <div class="tool-item">
+            <i class="bi bi-filetype-cs"></i>
+            <span>C#</span>
+        </div>
+
+        <div class="tool-item">
+            <i class="bi bi-filetype-java"></i>
+            <span>Java</span>
+        </div>
+
+        <div class="tool-item">
+            <i class="bi bi-filetype-js"></i>
+            <span>JavaScript</span>
+        </div>
+
+        <div class="tool-item">
+            <img class="icon-inline" src="~/images/lua.png" alt="Lua" />
+            <span>Lua</span>
+        </div>
+
+        <div class="tool-item">
+            <i class="bi bi-filetype-py"></i>
+            <span>Python</span>
+        </div>
+
+        <div class="tool-item">
+            <i class="bi bi-filetype-tsx"></i>
+            <span>TypeScript</span>
+        </div>
+
+        @* --- Databases --- *@
         <div class="tool-item">
             <i class="bi bi-database"></i>
             <span>SQL Server</span>
         </div>
-        
+
+        @* --- Frameworks --- *@
         <div class="tool-item">
-            <i class="bi bi-filetype-cs"></i>
-            <span>C# / .NET</span>
+            <i class="bi bi-code-slash"></i>
+            <span>ASP.NET Core</span>
         </div>
-        
+
         <div class="tool-item">
-            <i class="bi bi-bootstrap"></i>
-            <span>Bootstrap</span>
+            <img class="icon-inline" src="~/images/react.png" alt="React" />
+            <span>React</span>
+        </div>
+
+        <div class="tool-item">
+            <i class="bi bi-code-slash"></i>
+            <span>Next.js</span>
+        </div>
+
+        @* --- Game Dev --- *@
+        <div class="tool-item">
+            <img class="icon-inline" src="~/images/roblox-logo.png" alt="Roblox Studio" />
+            <span>Roblox Studio</span>
         </div>
         
     </div>
 </section>
 
+@* ===== COMPANY PRODUCTS ===== *@
+<section class="education-section">
+    <h2>Software Products</h2>
+
+    <div class="education-list">
+        @* 
+            A list of software products that I have experience in
+            Using the same structure as Education for consistent layout
+        *@
+
+        <div class="education-item">
+            <div class="education-header">
+                <h3>
+                    <img class="icon-inline" src="~/images/adobe.png" alt="Adobe" />
+                    Adobe Products
+                </h3>
+                <span class="education-date">2022</span>
+            </div>
+            <p>After Effects, Dimension, Photoshop, and Premiere Pro </p>
+        </div>
+
+        <div class="education-item">
+            <div class="education-header">
+                <h3>
+                    <img class="icon-inline" src="~/images/atlassian.png" alt="Atlassian" />
+                    Atlassian Products
+                </h3>
+                <span class="education-date">2025</span>
+            </div>
+            <p>Confluence, Jira, and ScriptRunner</p>
+        </div>
+
+        <div class="education-item">
+            <div class="education-header">
+                <h3>
+                    <i class="bi bi-microsoft"></i>
+                    Microsoft Products
+                </h3>
+                <span class="education-date">2018</span>
+            </div>
+            <p>Excel, Form, PowerPoint, Visio, and Word</p>
+        </div>
+    </div>
+</section>
+
 @* ===== EDUCATION/LEARNING ===== *@
 <section class="education-section">
-    <h2>Education & Learning</h2>
+    <h2>Education & Extracurriculars</h2>
     
     <div class="education-list">
         
         <div class="education-item">
             <div class="education-header">
-                <h3>Your School/University</h3>
-                <span class="education-date">Year - Present</span>
+                <h3>University of Central Florida</h3>
+                <span class="education-date">2024 - Present</span>
             </div>
-            <p>Your degree or area of study</p>
+            <p>Information Technology, B.S.</p>
+            <p>Cybersecurity, Minor</p>
+        </div>
+
+        <div class="education-item">
+            <div class="education-header">
+                <h3>Knights Hacks</h3>
+                <span class="education-date">2025 - Present</span>
+            </div>
+            <p>General Student Member</p>
+            <p>Hackathons and Workshops</p>
+        </div>
+
+        <div class="education-item">
+            <div class="education-header">
+                <h3>VASA Philanthropy</h3>
+                <span class="education-date">2025 - Present</span>
+            </div>
+            <p>General Student Member</p>
+            <p>Philanthropy Committee of the Vietnamese-American Student Assocation</p>
         </div>
         
         <div class="education-item">
             <div class="education-header">
-                <h3>Self-Learning</h3>
                 <span class="education-date">Ongoing</span>
             </div>
-            <p>Microsoft Learn, YouTube tutorials, documentation reading, building projects</p>
+            <p>Microsoft Learn, Codecademy, Documentation Reading, Building Projects</p>
         </div>
         
     </div>

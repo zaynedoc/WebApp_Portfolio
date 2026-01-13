@@ -37,8 +37,8 @@
     --text-muted: #666666;         /* Very muted text */
     
     /* Accent colors */
-    --accent-primary: #3b82f6;     /* Blue - links, buttons */
-    --accent-hover: #60a5fa;       /* Lighter blue for hover */
+    --accent-primary: #6800FD;     /* Blourple - links, buttons */
+    --accent-hover: #9C63FD;       /* Lighter blourple for hover */
     
     /* Border colors */
     --border-color: #2a2a2a;       /* Subtle borders */
@@ -358,17 +358,53 @@ section {
     transform: translateY(-2px);
 }
 
-/* Project Cards */
+/* ========================================
+   PROJECT CARDS - With 16:9 aspect ratio and dark fade overlay
+   ======================================== */
+
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, 1fr);  /* Exactly 2 equal columns */
     gap: 1.5rem;
+}
+
+/*
+ * PROJECT IMAGE CONTAINER
+ * - Uses aspect-ratio: 16/9 to enforce 1080p proportions
+ * - Position: relative allows the ::after overlay to position on top
+ */
+.project-image {
+    position: relative;           /* Required for overlay positioning */
+    aspect-ratio: 16 / 9;         /* Enforces 1920x1080 proportions */
+    overflow: hidden;             /* Clips the image to container bounds */
 }
 
 .project-image img {
     width: 100%;
-    height: 200px;
-    object-fit: cover;
+    height: 100%;                 /* Fill the 16:9 container */
+    object-fit: cover;            /* Crop to fit, no stretching */
+}
+
+/*
+ * DARK FADE OVERLAY
+ * - Uses ::after pseudo-element (no extra HTML needed)
+ * - Gradient goes from transparent at top to dark at bottom
+ * - pointer-events: none allows clicking through the overlay
+ */
+.project-image::after {
+    content: '';                  /* Required for pseudo-element to render */
+    position: absolute;           /* Position over the image */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0%,       /* Fully transparent at top */
+        rgba(0, 0, 0, 0.1) 50%,    /* Slightly dark in middle */
+        rgba(0, 0, 0, 0.6) 100%    /* Dark at bottom */
+    );
+    pointer-events: none;         /* Allows clicks to pass through */
 }
 
 .project-info {
@@ -424,7 +460,6 @@ section {
     color: var(--text-primary);
 }
 
-/* Blog Cards (compact - for home page) */
 .blog-list {
     display: flex;
     flex-direction: column;
@@ -463,7 +498,6 @@ section {
     color: var(--text-primary);
 }
 
-/* Blog Cards Full (for blog list page) */
 .blog-card-full {
     display: grid;
     grid-template-columns: 200px 1fr;
@@ -487,10 +521,12 @@ section {
 
 /* --- FORMS --- */
 .form-group {
+    align-items: center;
     margin-bottom: 1.5rem;
 }
 
 .form-group label {
+    align-items: center;
     display: block;
     margin-bottom: 0.5rem;
     font-size: 0.875rem;
@@ -713,6 +749,22 @@ textarea.form-control {
 .education-header h3 {
     margin: 0;
     font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;           /* Space between icon and text */
+}
+
+/* Icons inside education headers (for Software Products section) */
+.education-header h3 .icon-inline {
+    width: 1.25rem;
+    height: 1.25rem;
+    filter: grayscale(100%) brightness(1.5);
+    opacity: 0.85;
+}
+
+.education-header h3 i {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
 }
 
 .education-date {
@@ -724,6 +776,7 @@ textarea.form-control {
     margin: 0;
     font-size: 0.875rem;
 }
+
 
 /* Contact Page */
 .contact-info-grid {
@@ -763,6 +816,7 @@ textarea.form-control {
 
 .contact-form {
     max-width: 500px;
+    margin: 0 auto;
 }
 
 /* Got Questions Footer */
@@ -831,6 +885,53 @@ textarea.form-control {
 */
 .mt-3 { margin-top: 1rem; }
 .mb-3 { margin-bottom: 1rem; }
+
+/*
+ * INLINE ICON - For custom icons/logos not in Bootstrap Icons
+ * Use with <img> tags to make them behave like font icons
+ * Example: <img src="~/images/roblox-logo.svg" class="icon-inline" />
+ */
+.icon-inline {
+    width: 1em;               /* Match surrounding text size */
+    height: 1em;
+    vertical-align: -0.125em; /* Align with text baseline */
+    display: inline-block;
+}
+
+/* Gray style for icon-inline in links (like project links) */
+a .icon-inline,
+.project-link .icon-inline {
+    filter: grayscale(100%) brightness(1.5);
+    transition: filter 0.2s ease;
+}
+
+/* On hover, show original colors or brighten */
+a:hover .icon-inline {
+    filter: grayscale(0%) brightness(1);
+}
+
+/*
+ * TOOL ITEM ICONS - Make custom images match Bootstrap Icons style
+ * Used in the "Tools & Technologies" section on About page
+ */
+.tool-item .icon-inline {
+    width: 1.25rem;
+    height: 1.25rem;
+    filter: grayscale(100%) brightness(1.5);  /* Gray to match Bootstrap Icons */
+    opacity: 0.85;
+}
+
+/*
+ * SERVICE ITEM ICONS - Make custom images match Bootstrap Icons style
+ * Used in the "What I Do" section on About page
+ */
+.service-info .icon-inline {
+    width: 1em;
+    height: 1em;
+    filter: grayscale(100%) brightness(1.5);  /* Gray to match Bootstrap Icons */
+    opacity: 0.85;
+    vertical-align: middle;
+}
 
 
 /* ============================================
