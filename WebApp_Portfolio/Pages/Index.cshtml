@@ -1,13 +1,12 @@
 ﻿@* 
     Index.cshtml - Your HOME PAGE
     
-    RAZOR PAGE STRUCTURE:
-    - @page directive (REQUIRED) - tells ASP.NET this is a routable page
-    - @model directive - connects to the "code-behind" file (Index.cshtml.cs)
-    - ViewData["Title"] - sets the page title shown in browser tab
-    - The rest is your HTML content
+    NOW WITH DYNAMIC DATA FROM DATABASE!
     
-    URL: This page is accessible at "/" (the root of your site)
+    Data is loaded in Index.cshtml.cs and accessed via:
+    - Model.Skills - List of skills
+    - Model.FeaturedProjects - Featured projects
+    - Model.RecentPosts - Recent blog posts
 *@
 @page
 @model IndexModel
@@ -20,7 +19,6 @@
 <section class="hero-section">
     <div class="hero-content">
         
-        @* Main greeting - customize this! *@
         <h1>
             Hello! I'm <span class="highlight">Zayne</span>
         </h1>
@@ -28,13 +26,11 @@
             <span class="highlight">Aspiring Software Engineer</span> &#128205; Orlando, FL
         </p>
         
-        @* Brief intro paragraph *@
         <p class="hero-description">
             I'm passionate about building software solutions and learning new technologies.
             Currently focused on web development with ASP.NET Core, C#, and modern front-end tools.
         </p>
         
-        @* Call-to-action buttons *@
         <div class="hero-buttons">
             <a asp-page="/About" class="btn btn-primary">About Me</a>
             <a asp-page="/Contact" class="btn btn-outline">Get in Touch</a>
@@ -43,50 +39,43 @@
     </div>
 </section>
 
-@* ===== SKILLS SECTION ===== *@
+@* ===== SKILLS SECTION - NOW DYNAMIC! ===== *@
 <section class="skills-section">
     <h2>Skills & Technologies</h2>
     
     <div class="skills-grid">
         @* 
-            Each skill is a simple card
-            Add or remove skills as needed!
+            DYNAMIC SKILLS FROM DATABASE
+            Loop through Model.Skills which is loaded from the database.
+            Skills are sorted by YearStarted (newest first) in the service.
         *@
-        
-        <div class="skill-card">
-            <i class="bi bi-filetype-cs"></i>
-            <span>C#</span>
-        </div>
-        
-        <div class="skill-card">
-            <i class="bi bi-filetype-java"></i>
-            <span>Java</span>
-        </div>
-
-        <div class="skill-card">
-            <i class="bi bi-filetype-js"></i>
-            <span>JavaScript</span>
-        </div>
-
-        <div class="skill-card">
-            <i class="bi bi-code-slash"></i>
-            <span>ASP.NET Core</span>
-        </div>
-        
-        <div class="skill-card">
-            <i class="bi bi-database"></i>
-            <span>SQL</span>
-        </div>
-        
-        <div class="skill-card">
-            <i class="bi bi-git"></i>
-            <span>Git</span>
-        </div>
-        
+        @foreach (var skill in Model.Skills)
+        {
+            <div class="skill-card">
+                @* 
+                    Check if icon is Bootstrap Icon or custom image
+                    HasBootstrapIcon returns true if IconClass is set
+                *@
+                @if (skill.HasBootstrapIcon)
+                {
+                    <i class="@skill.GetFullIconClass()"></i>
+                }
+                else if (skill.HasCustomIcon)
+                {
+                    @* Use Url.Content() to resolve ~/ paths *@
+                    <img src="@Url.Content(skill.CustomIconPath)" alt="@skill.Name" class="icon-inline" />
+                }
+                else
+                {
+                    <i class="bi bi-code-slash"></i>
+                }
+                <span>@skill.Name</span>
+            </div>
+        }
     </div>
 </section>
 
-@* ===== RECENT PROJECTS PREVIEW ===== *@
+@* ===== RECENT PROJECTS PREVIEW - NOW DYNAMIC! ===== *@
 <section class="projects-preview">
     <div class="section-header">
         <h2>Selected Work</h2>
@@ -95,35 +84,41 @@
     
     <div class="projects-grid">
         @* 
-            PROJECT CARD PLACEHOLDERS
-            Later you can loop through real data with @foreach
-            For now, these are static examples
+            DYNAMIC PROJECTS FROM DATABASE
+            Loop through Model.FeaturedProjects (projects with IsPublished = true, sorted by DisplayOrder)
         *@
-
-        <div class="project-card">
-            <div class="project-image">
-                <img src="~/images/roblox.png" alt="Roblox Game" />
+        @foreach (var project in Model.FeaturedProjects)
+        {
+            <div class="project-card">
+                <div class="project-image">
+                    @* 
+                        Use Url.Content() to resolve ~/ paths from database
+                    *@
+                    @if (!string.IsNullOrEmpty(project.ImageUrl))
+                    {
+                        <img src="@Url.Content(project.ImageUrl)" alt="@project.Title" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/400x250" alt="@project.Title" />
+                    }
+                </div>
+                <div class="project-info">
+                    <h3>@project.Title</h3>
+                    <p class="project-date">@project.GetYearDisplay()</p>
+                </div>
             </div>
-            <div class="project-info">
-                <h3>Roblox Game</h3>
-                <p class="project-date">2024</p>
-            </div>
-        </div>
+        }
         
-        <div class="project-card">
-            <div class="project-image">
-                <img src="~/images/website.png" alt="Portfolio Website" />
-            </div>
-            <div class="project-info">
-                <h3>Portfolio Website</h3>
-                <p class="project-date">2025</p>
-            </div>
-        </div>
-        
+        @* Show message if no projects *@
+        @if (!Model.FeaturedProjects.Any())
+        {
+            <p class="text-muted">No projects yet. Check back soon!</p>
+        }
     </div>
 </section>
 
-@* ===== RECENT BLOG POSTS PREVIEW ===== *@
+@* ===== RECENT BLOG POSTS PREVIEW - NOW DYNAMIC! ===== *@
 <section class="blog-preview">
     <div class="section-header">
         <h2>Latest Posts</h2>
@@ -132,18 +127,30 @@
     
     <div class="blog-list">
         @* 
-            BLOG POST PLACEHOLDERS
-            These will eventually come from a database
+            DYNAMIC BLOG POSTS FROM DATABASE
+            Loop through Model.RecentPosts (3 most recent published posts)
         *@
+        @foreach (var post in Model.RecentPosts)
+        {
+            <article class="blog-card">
+                <div class="blog-meta">
+                    @* Use GetFormattedDate() helper method for nice date display *@
+                    <span class="blog-date">@post.GetFormattedDate()</span>
+                </div>
+                <h3>@post.Title</h3>
+                <p>@post.Excerpt</p>
+                @* 
+                    Link to individual blog post using slug
+                    URL will be: /BlogPost/getting-started-with-razor-pages
+                *@
+                <a asp-page="/BlogPost" asp-route-slug="@post.Slug" class="read-more">Read →</a>
+            </article>
+        }
         
-        <article class="blog-card">
-            <div class="blog-meta">
-                <span class="blog-date">December 15, 2024</span>
-            </div>
-            <h3>Getting Started with Razor Pages</h3>
-            <p>My journey learning ASP.NET Core Razor Pages and what I've discovered...</p>
-            <a href="#" class="read-more">Read →</a>
-        </article>
-        
+        @* Show message if no posts *@
+        @if (!Model.RecentPosts.Any())
+        {
+            <p class="text-muted">No blog posts yet. Check back soon!</p>
+        }
     </div>
 </section>

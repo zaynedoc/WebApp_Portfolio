@@ -1,0 +1,289 @@
+@* 
+    BlogPost.cshtml - Individual Blog Post Page
+    
+    URL: /BlogPost/{slug}
+    Example: /BlogPost/getting-started-with-razor-pages
+    
+    Displays the full content of a single blog post.
+    The slug parameter comes from the URL and is used to load the post.
+*@
+@page "/BlogPost/{slug}"
+@model BlogPostModel
+
+@{
+    // Set the page title to the blog post title
+    ViewData["Title"] = Model.Post?.Title ?? "Blog Post";
+}
+
+@* Check if post exists (shouldn't happen due to OnGet returning NotFound, but good practice) *@
+@if (Model.Post != null)
+{
+    <article class="blog-post-page">
+        
+        @* ===== BACK NAVIGATION ===== *@
+        <nav class="blog-nav">
+            <a asp-page="/Blog" class="back-link">
+                <i class="bi bi-arrow-left"></i> Back to Blog
+            </a>
+        </nav>
+        
+        @* ===== POST HEADER ===== *@
+        <header class="blog-post-header">
+            <h1>@Model.Post.Title</h1>
+            
+            <div class="blog-post-meta">
+                @* Author *@
+                <span class="meta-item">
+                    <i class="bi bi-person"></i> @Model.Post.Author
+                </span>
+                
+                @* Published Date *@
+                <span class="meta-item">
+                    <i class="bi bi-calendar"></i> @Model.Post.GetFormattedDate()
+                </span>
+                
+                @* Reading Time *@
+                <span class="meta-item">
+                    <i class="bi bi-clock"></i> @Model.Post.GetReadingTime()
+                </span>
+            </div>
+        </header>
+        
+        @* ===== FEATURED IMAGE (if exists) ===== *@
+        @if (!string.IsNullOrEmpty(Model.Post.ImageUrl))
+        {
+            <div class="blog-post-image">
+                <img src="@Url.Content(Model.Post.ImageUrl)" alt="@Model.Post.Title" />
+            </div>
+        }
+        
+        @* ===== POST CONTENT ===== *@
+        <div class="blog-post-content">
+            @* 
+                Html.Raw() is used to render HTML content from the database.
+                The Content field can contain HTML tags like <p>, <h2>, <code>, etc.
+                
+                WARNING: Only use Html.Raw() with content you trust (My own blog posts).
+                Never use it with user-submitted content without sanitization.
+            *@
+            @Html.Raw(Model.Post.Content)
+        </div>
+        
+        @* ===== POST FOOTER ===== *@
+        <footer class="blog-post-footer">
+            @* Last Updated (if applicable) *@
+            @if (Model.Post.UpdatedAt.HasValue)
+            {
+                <p class="updated-date">
+                    <i class="bi bi-pencil"></i> Last updated: @Model.Post.UpdatedAt.Value.ToString("MMMM d, yyyy")
+                </p>
+            }
+            
+            @* Share or navigation options *@
+            <div class="post-actions">
+                <a asp-page="/Blog" class="btn btn-outline">
+                    <i class="bi bi-arrow-left"></i> Back to All Posts
+                </a>
+            </div>
+        </footer>
+        
+    </article>
+}
+else
+{
+    @* Fallback if post is null (shouldn't happen normally) *@
+    <div class="not-found">
+        <h1>Post Not Found</h1>
+        <p>Sorry, this blog post doesn't exist or has been removed.</p>
+        <a asp-page="/Blog" class="btn btn-primary">Back to Blog</a>
+    </div>
+}
+
+@* ===== SCOPED STYLES FOR BLOG POST PAGE ===== *@
+<style>
+    /* Blog Post Page Styles */
+    .blog-post-page {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 0;
+    }
+    
+    /* Back Navigation */
+    .blog-nav {
+        margin-bottom: 2rem;
+    }
+    
+    .back-link {
+        color: var(--text-secondary, #888);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: color 0.2s;
+    }
+    
+    .back-link:hover {
+        color: var(--accent-color, #646cff);
+    }
+    
+    /* Post Header */
+    .blog-post-header {
+        margin-bottom: 2rem;
+    }
+    
+    .blog-post-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+    
+    .blog-post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        color: var(--text-secondary, #888);
+        font-size: 0.9rem;
+    }
+    
+    .meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    
+    /* Featured Image */
+    .blog-post-image {
+        margin-bottom: 2rem;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .blog-post-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    
+    /* Post Content */
+    .blog-post-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--text-primary, #fff);
+    }
+    
+    .blog-post-content p {
+        margin-bottom: 1.5rem;
+    }
+    
+    .blog-post-content h2 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-size: 1.75rem;
+    }
+    
+    .blog-post-content h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+        font-size: 1.4rem;
+    }
+    
+    .blog-post-content ul,
+    .blog-post-content ol {
+        margin-bottom: 1.5rem;
+        padding-left: 2rem;
+    }
+    
+    .blog-post-content li {
+        margin-bottom: 0.5rem;
+    }
+    
+    .blog-post-content code {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        font-family: 'Consolas', 'Monaco', monospace;
+        font-size: 0.9em;
+    }
+    
+    .blog-post-content pre {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 1rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-bottom: 1.5rem;
+    }
+    
+    .blog-post-content pre code {
+        background: none;
+        padding: 0;
+    }
+    
+    .blog-post-content blockquote {
+        border-left: 4px solid var(--accent-color, #646cff);
+        padding-left: 1rem;
+        margin: 1.5rem 0;
+        font-style: italic;
+        color: var(--text-secondary, #888);
+    }
+    
+    .blog-post-content a {
+        color: var(--accent-color, #646cff);
+        text-decoration: underline;
+    }
+    
+    .blog-post-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 1rem 0;
+    }
+    
+    /* Post Footer */
+    .blog-post-footer {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .updated-date {
+        color: var(--text-secondary, #888);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .post-actions {
+        display: flex;
+        gap: 1rem;
+    }
+    
+    /* Not Found State */
+    .not-found {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+    
+    .not-found h1 {
+        margin-bottom: 1rem;
+    }
+    
+    .not-found p {
+        color: var(--text-secondary, #888);
+        margin-bottom: 2rem;
+    }
+    
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .blog-post-header h1 {
+            font-size: 1.75rem;
+        }
+        
+        .blog-post-meta {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .blog-post-content {
+            font-size: 1rem;
+        }
+    }
+</style>

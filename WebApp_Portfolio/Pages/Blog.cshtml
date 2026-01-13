@@ -3,8 +3,9 @@
     
     URL: Accessible at "/Blog"
     
-    Lists all your blog posts. Later you'll add individual post pages
-    (e.g., /Blog/Details?id=1 or /Blog/{slug})
+    NOW WITH DATABASE INTEGRATION!
+    Lists all published blog posts from the database.
+    Posts are sorted by PublishedDate (newest first).
 *@
 @page
 @model BlogModel
@@ -22,48 +23,47 @@
     </p>
 </section>
 
-@* ===== BLOG POSTS LIST ===== *@
+@* ===== BLOG POSTS LIST - NOW DYNAMIC! ===== *@
 <section class="blog-section">
     
     <div class="blog-list">
         @* 
-            BLOG POST CARDS
-            
-            Later with a database, use @foreach:
-            
-            @foreach (var post in Model.Posts)
-            {
-                <article class="blog-card-full">
-                    <div class="blog-image">
-                        <img src="@post.ImageUrl" alt="@post.Title" />
-                    </div>
-                    <div class="blog-content">
-                        <span class="blog-date">@post.PublishedDate.ToString("MMMM d, yyyy")</span>
-                        <h2>@post.Title</h2>
-                        <p>@post.Excerpt</p>
-                        <a asp-page="/Blog/Details" asp-route-id="@post.Id">Read →</a>
-                    </div>
-                </article>
-            }
+            DYNAMIC BLOG POSTS FROM DATABASE
+            Loop through Model.Posts which is loaded from the database.
+            Posts are sorted by PublishedDate (newest first) in the service.
         *@
+        @foreach (var post in Model.Posts)
+        {
+            <article class="blog-card-full">
+                <div class="blog-image">
+                    @if (!string.IsNullOrEmpty(post.ImageUrl))
+                    {
+                        <img src="@Url.Content(post.ImageUrl)" alt="@post.Title" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/400x250" alt="@post.Title" />
+                    }
+                </div>
+                <div class="blog-content">
+                    @* Use the helper method for formatted date *@
+                    <span class="blog-date">@post.GetFormattedDate()</span>
+                    <h2>@post.Title</h2>
+                    <p>@post.Excerpt</p>
+                    @* 
+                        Link to individual blog post using slug
+                        URL will be: /BlogPost/getting-started-with-razor-pages
+                    *@
+                    <a asp-page="/BlogPost" asp-route-slug="@post.Slug" class="read-more">Read →</a>
+                </div>
+            </article>
+        }
         
-        @* Blog Post 1 *@
-        <article class="blog-card-full">
-            <div class="blog-image">
-                <img src="https://via.placeholder.com/400x250" alt="Blog post image" />
-            </div>
-            <div class="blog-content">
-                <span class="blog-date">December 15, 2024</span>
-                <h2>The Future of UX: Embracing AI and Machine Learning</h2>
-                <p>
-                    User Experience (UX) has always been about understanding and enhancing how
-                    users interact with digital products. As technology evolves, UX design must 
-                    adapt to new tools and methodologies...
-                </p>
-                <a href="#" class="read-more">Read →</a>
-            </div>
-        </article>
-        
+        @* Show message if no posts *@
+        @if (!Model.Posts.Any())
+        {
+            <p class="text-muted">No blog posts yet. Check back soon!</p>
+        }
     </div>
     
 </section>

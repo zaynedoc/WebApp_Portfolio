@@ -1,39 +1,36 @@
+/*
+ * Projects.cshtml.cs - Code-behind for the Projects page
+ * 
+ * NOW WITH DATABASE INTEGRATION!
+ * Loads all projects from the database, sorted by year (newest first).
+ */
+
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using WebApp_Portfolio.Models;
+using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Pages
 {
     public class ProjectsModel : PageModel
     {
-        /*
-         * OnGet() - Runs when the Projects page is requested
-         * 
-         * FUTURE DATABASE INTEGRATION:
-         * When you add a database, you'll:
-         * 1. Create a Project model class (in Models folder)
-         * 2. Add a DbSet<Project> to your ApplicationDbContext
-         * 3. Inject the DbContext here via constructor
-         * 4. Load projects in OnGet():
-         * 
-         * Example:
-         * 
-         * public List<Project> Projects { get; set; }
-         * 
-         * private readonly ApplicationDbContext _context;
-         * 
-         * public ProjectsModel(ApplicationDbContext context)
-         * {
-         *     _context = context;
-         * }
-         * 
-         * public void OnGet()
-         * {
-         *     Projects = _context.Projects
-         *         .OrderByDescending(p => p.Date)
-         *         .ToList();
-         * }
-         */
-        public void OnGet()
+        private readonly ProjectService _projectService;
+
+        // Constructor - receives ProjectService from dependency injection
+        public ProjectsModel(ProjectService projectService)
         {
+            _projectService = projectService;
+        }
+
+        // Property to hold the list of projects - accessible in Razor view as Model.Projects
+        public List<Project> Projects { get; set; } = new();
+
+        /*
+         * OnGetAsync() - Runs when the Projects page is requested
+         * Loads all projects from the database, sorted by year (newest first)
+         */
+        public async Task OnGetAsync()
+        {
+            Projects = await _projectService.GetAllProjectsAsync();
         }
     }
 }

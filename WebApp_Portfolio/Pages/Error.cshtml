@@ -1,0 +1,59 @@
+@page
+@model WebApp_Portfolio.Pages.ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="error-page">
+    <h1>Oops! Something went wrong.</h1>
+    <p class="error-message">An error occurred while processing your request.</p>
+    
+    @if (Model.ShowRequestId)
+    {
+        <p class="request-id">
+            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        </p>
+    }
+    
+    <div class="error-actions">
+        <a asp-page="/Index" class="btn btn-primary">Go Home</a>
+        <a href="javascript:history.back()" class="btn btn-outline">Go Back</a>
+    </div>
+</section>
+
+<style>
+    .error-page {
+        text-align: center;
+        padding: 4rem 2rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .error-page h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .error-message {
+        color: var(--text-secondary, #888);
+        margin-bottom: 2rem;
+    }
+    
+    .request-id {
+        font-size: 0.9rem;
+        color: var(--text-secondary, #888);
+        margin-bottom: 2rem;
+    }
+    
+    .request-id code {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+    }
+    
+    .error-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+</style>

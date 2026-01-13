@@ -1,41 +1,76 @@
 /*
- * Index.cshtml.cs - The "CODE-BEHIND" for Index.cshtml
+ * Index.cshtml.cs - The "CODE-BEHIND" for the Home Page
  * 
- * HOW RAZOR PAGES WORK:
- * - Each .cshtml page can have a matching .cshtml.cs file
- * - The .cshtml.cs file contains C# code that runs on the server
- * - The class inherits from PageModel
- * - Methods like OnGet() run when the page is requested
- * 
- * NAMING CONVENTION:
- * - Page: Index.cshtml
- * - Model: IndexModel (in Index.cshtml.cs)
- * - The @model directive in .cshtml connects them
+ * NOW WITH DATABASE INTEGRATION!
+ * This file loads data from the database using services.
+ * The data is then available in the Razor view via Model.PropertyName
  */
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using WebApp_Portfolio.Models;
+using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Pages
 {
     public class IndexModel : PageModel
     {
         /*
-         * OnGet() - Runs when someone visits this page via HTTP GET
+         * DEPENDENCY INJECTION
          * 
-         * This is where you would:
-         * - Load data from a database
-         * - Set up properties to display in the view
-         * - Check user permissions
+         * These services are "injected" via the constructor.
+         * ASP.NET Core automatically provides instances based on what we
+         * registered in Program.cs with builder.Services.AddScoped<>().
          * 
-         * For now, it's empty because we're using static placeholder content.
-         * Later, you'll add code here to fetch blog posts, projects, etc.
+         * The readonly keyword means these can only be set in the constructor.
+         * The underscore prefix (_) is a convention for private fields.
          */
-        public void OnGet()
+        private readonly ProjectService _projectService;
+        private readonly BlogService _blogService;
+        private readonly SkillService _skillService;
+
+        // Constructor - receives services from dependency injection
+        public IndexModel(
+            ProjectService projectService,
+            BlogService blogService,
+            SkillService skillService)
         {
-            // Future: Load recent projects and blog posts from database
-            // Example:
-            // RecentProjects = _projectService.GetRecent(2);
-            // RecentPosts = _blogService.GetRecent(3);
+            _projectService = projectService;
+            _blogService = blogService;
+            _skillService = skillService;
+        }
+
+        /*
+         * PUBLIC PROPERTIES - Accessible in the Razor view via Model.PropertyName
+         * 
+         * In Index.cshtml, you can use:
+         *   @foreach (var project in Model.FeaturedProjects) { ... }
+         *   @foreach (var post in Model.RecentPosts) { ... }
+         *   @foreach (var skill in Model.Skills) { ... }
+         */
+        public List<Project> FeaturedProjects { get; set; } = new();
+        public List<BlogPost> RecentPosts { get; set; } = new();
+        public List<Skill> Skills { get; set; } = new();
+
+        /*
+         * OnGetAsync() - Runs when someone visits this page via HTTP GET
+         * 
+         * ASYNC VERSION:
+         * - Named OnGetAsync (not OnGet) because it uses async/await
+         * - Returns Task instead of void
+         * - Uses await for database calls
+         * 
+         * The data loaded here becomes available in the Razor view.
+         */
+        public async Task OnGetAsync()
+        {
+            // Load featured projects for "Selected Work" section (2 projects)
+            FeaturedProjects = await _projectService.GetFeaturedProjectsAsync(2);
+            
+            // Load recent blog posts for "Latest Posts" section (3 posts)
+            RecentPosts = await _blogService.GetRecentPostsAsync(3);
+            
+            // Load skills for "Skills & Technologies" section
+            Skills = await _skillService.GetHomePageSkillsAsync();
         }
     }
 }
