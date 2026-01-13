@@ -108,7 +108,7 @@ a:hover {
 /* ============================================
    3. LAYOUT STRUCTURE
    ============================================
-   Sidebar on left, main content on right
+   Sidebar on left, main content CENTERED in remaining space
 */
 .layout-container {
     display: flex;
@@ -131,7 +131,18 @@ a:hover {
     margin-left: var(--sidebar-width);  /* Push content to the right of sidebar */
     flex: 1;
     padding: var(--content-padding);
-    max-width: 900px;                   /* Limit content width for readability */
+    
+    /* CENTER THE CONTENT */
+    display: flex;
+    flex-direction: column;
+    align-items: center;       /* Center content horizontally */
+}
+
+/* Wrapper to constrain and center all page content */
+.main-content > section,
+.main-content > .got-questions {
+    width: 100%;
+    max-width: 800px;          /* Limit width for readability */
 }
 
 
