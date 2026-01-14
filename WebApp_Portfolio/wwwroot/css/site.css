@@ -26,10 +26,13 @@
    Makes it easy to change the theme later!
 */
 :root {
-    /* Background colors */
-    --bg-primary: #0a0a0a;        /* Main background - almost black */
-    --bg-secondary: #141414;       /* Sidebar, cards - slightly lighter */
-    --bg-tertiary: #1a1a1a;        /* Hover states, borders */
+    /* Background colors - Dark purple theme */
+    --bg-primary: #0a0a12;         /* Main background - deep dark purple-black */
+    --bg-secondary: rgba(20, 20, 35, 0.6);  /* Sidebar, cards - translucent dark purple */
+    --bg-tertiary: rgba(30, 30, 50, 0.8);   /* Hover states, borders */
+    
+    /* Grid pattern color */
+    --grid-color: rgba(100, 80, 140, 0.15);
     
     /* Text colors */
     --text-primary: #ffffff;       /* Main text - white */
@@ -40,8 +43,14 @@
     --accent-primary: #6800FD;     /* Blourple - links, buttons */
     --accent-hover: #9C63FD;       /* Lighter blourple for hover */
     
+    /* Aurora text colors */
+    --aurora-1: #FF0080;
+    --aurora-2: #7928CA;
+    --aurora-3: #0070F3;
+    --aurora-4: #38bdf8;
+    
     /* Border colors */
-    --border-color: #2a2a2a;       /* Subtle borders */
+    --border-color: rgba(100, 80, 140, 0.3);  /* Subtle purple-tinted borders */
     
     /* Spacing */
     --sidebar-width: 280px;        /* Fixed sidebar width */
@@ -51,6 +60,9 @@
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
+    
+    /* Logo spin duration */
+    --logo-spin-duration: 1s;      /* Duration for continuous logo spin */
 }
 
 
@@ -74,34 +86,80 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
+    min-height: 100vh;
 }
 
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    font-weight: 600;
-    line-height: 1.3;
+/* ============================================
+   BACKGROUND - Dark Purple Gradient with Grid
+   ============================================
+   Features:
+   - Infinite scrolling grid pattern (moves northeast/diagonally)
+   - Parallax glow effect (moves with scroll at slower rate)
+*/
+.background-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-primary);
+    overflow: hidden;
 }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 1.75rem; }
-h3 { font-size: 1.25rem; }
-
-p {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    color: var(--text-secondary);
+/* Animated Grid Pattern - scrolls diagonally (northeast) */
+.background-grid {
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;             /* Triple size for seamless diagonal loop */
+    height: 300%;            /* Triple size for seamless diagonal loop */
+    background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 6rem 4rem;
+    animation: scroll-grid-diagonal 80s linear infinite;
 }
 
-a {
-    color: var(--accent-primary);
-    text-decoration: none;
-    transition: color 0.2s ease;
+/* Grid scroll animation - moves northeast (up and right) */
+@keyframes scroll-grid-diagonal {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(33.33%, -33.33%);  /* Move by 1/3 for seamless loop */
+    }
 }
 
-a:hover {
-    color: var(--accent-hover);
+/* Parallax Glow - moves subtly with scroll for depth effect */
+.background-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle 1200px at 80% 30%,
+        rgba(213, 197, 255, 0.3),
+        transparent 70%
+    );
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}
+
+/* Second glow for more depth - positioned differently */
+.background-glow-secondary {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle 1000px at 20% 70%,
+        rgba(100, 0, 253, 0.15),
+        transparent 70%
+    );
+    transition: transform 0.15s ease-out;
+    will-change: transform;
 }
 
 
@@ -121,10 +179,17 @@ a:hover {
     top: 0;
     width: var(--sidebar-width);
     height: 100vh;
-    background-color: var(--bg-secondary);
-    border-right: 1px solid var(--border-color);
     overflow-y: auto;         /* Scroll if content is too tall */
     z-index: 100;
+    
+    /* Glass/Liquid UI Effect */
+    background: rgba(15, 15, 25, 0.65);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+        0 0 40px rgba(100, 0, 253, 0.1),
+        inset 0 0 60px rgba(255, 255, 255, 0.02);
 }
 
 .main-content {
@@ -151,48 +216,59 @@ a:hover {
    ============================================
 */
 .sidebar-content {
-    padding: 2rem 1.5rem;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
     height: 100%;
 }
 
-/* Profile Section */
-.profile-section {
+/* Logo Section - Top of sidebar */
+.logo-section {
     text-align: center;
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 1.5rem;
 }
 
-.profile-image {
-    margin-bottom: 1rem;
+.logo-link {
+    display: inline-block;
+    transition: transform 0.3s ease;
 }
 
-.profile-image img {
+.logo-link:hover {
+    transform: scale(1.05);
+}
+
+.sidebar-logo {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--border-color);
+    object-fit: contain;
+    filter: drop-shadow(0 4px 20px rgba(100, 0, 253, 0.3));
 }
 
-.profile-name {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    color: var(--text-primary);
+/* Logo continuous spin on hover */
+#sidebarLogo {
+    transition: filter 0.25s ease, box-shadow 0.25s ease;
 }
 
-.profile-title {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    margin: 0;
+.spin-hover {
+    animation: logo-spin-continuous var(--logo-spin-duration, 1s) linear infinite;
 }
 
-/* Navigation Menu */
+@keyframes logo-spin-continuous {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* remove previous click glow style (if present) */
+.logo-glow { box-shadow: none !important; filter: none !important; }
+
+/* Navigation Menu - Centered vertically */
 .nav-menu {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* Center nav items vertically */
 }
 
 .nav-menu ul {
@@ -212,12 +288,23 @@ a:hover {
     padding: 0.75rem 1rem;
     color: var(--text-secondary);
     border-radius: var(--radius-sm);
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
+    background: transparent;
 }
 
 .nav-menu .nav-link:hover {
-    background-color: var(--bg-tertiary);
+    background: rgba(255, 255, 255, 0.08);
     color: var(--text-primary);
+    box-shadow: 0 2px 12px rgba(100, 0, 253, 0.15);
+}
+
+/* Active nav link - same effect as hover but persistent */
+.nav-menu .nav-link.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    box-shadow: 0 2px 12px rgba(100, 0, 253, 0.2);
+    border-left: 3px solid var(--accent-primary);
+    padding-left: calc(1rem - 3px);  /* Compensate for border */
 }
 
 .nav-menu .nav-link i {
@@ -226,14 +313,13 @@ a:hover {
     text-align: center;
 }
 
-/* Social Links */
+/* Social Links - Bottom of sidebar */
 .social-links {
     display: flex;
     justify-content: center;
     gap: 1rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--border-color);
-    margin-top: auto;    /* Push to bottom of sidebar */
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .social-links a {
@@ -243,14 +329,17 @@ a:hover {
     width: 40px;
     height: 40px;
     color: var(--text-secondary);
-    background-color: var(--bg-tertiary);
+    background: rgba(255, 255, 255, 0.05);
     border-radius: var(--radius-sm);
-    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.25s ease;
 }
 
 .social-links a:hover {
     color: var(--text-primary);
-    background-color: var(--border-color);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 15px rgba(100, 0, 253, 0.2);
+    transform: translateY(-2px);
 }
 
 .social-links a i {
@@ -323,6 +412,7 @@ section {
 .btn-primary {
     background-color: var(--text-primary);
     color: var(--bg-primary);
+    cursor: pointer;
 }
 
 .btn-primary:hover {
@@ -606,19 +696,34 @@ textarea.form-control {
    INFINITE SCROLLING SKILLS (Home Page)
    ============================================
    Creates a horizontally scrolling skills section
-   with fade effects on left/right edges.
+   with fade effects on left/right edges using CSS masks.
 */
 
 /*
- * WRAPPER - Contains the scroll track and fade overlays
- * Position: relative to allow absolute positioning of fades
- * Max-width: 800px matches the "Got Questions?" footer width
+ * WRAPPER - Contains the scroll track
+ * Uses CSS mask for seamless edge fading that works with any background
  */
 .skills-scroll-wrapper {
     position: relative;
     overflow: hidden;
     max-width: 800px;
     margin: 0 auto;
+    
+    /* CSS Mask for seamless edge fading */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+    );
 }
 
 /*
@@ -655,38 +760,6 @@ textarea.form-control {
 }
 
 /*
- * FADE OVERLAYS - Create gradient fade effect on edges
- * Uses background color gradients matching the primary background
- * Positioned absolutely over the scroll content
- */
-.skills-fade {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 60px;                  /* Width of fade effect */
-    z-index: 10;                  /* Above scroll content */
-    pointer-events: none;         /* Allow clicks through */
-}
-
-.skills-fade-left {
-    left: 0;
-    background: linear-gradient(
-        to right,
-        var(--bg-primary) 0%,
-        rgba(10, 10, 10, 0) 100%
-    );
-}
-
-.skills-fade-right {
-    right: 0;
-    background: linear-gradient(
-        to left,
-        var(--bg-primary) 0%,
-        rgba(10, 10, 10, 0) 100%
-    );
-}
-
-/*
  * PAUSE ON HOVER - Better UX for reading skill names
  */
 .skills-scroll-wrapper:hover .skills-scroll-track {
@@ -697,14 +770,13 @@ textarea.form-control {
    HORIZONTAL SCROLLING PROJECTS (Home Page)
    ============================================
    Creates a horizontally scrollable projects section
-   with fade effects on left/right edges.
+   with fade effects on left/right edges using CSS masks.
    User scrolls manually (no auto-scroll).
 */
 
 /*
- * WRAPPER - Contains the scroll track, fade overlays, and scroll buttons
- * Position: relative to allow absolute positioning of children
- * Max-width: 800px matches the "Got Questions?" footer width
+ * WRAPPER - Contains the scroll track and scroll buttons
+ * Position: relative to allow absolute positioning of buttons
  */
 .projects-scroll-wrapper {
     position: relative;
@@ -713,7 +785,7 @@ textarea.form-control {
 }
 
 /*
- * SCROLL TRACK - The scrollable container
+ * SCROLL TRACK - The scrollable container with mask fade
  * User scrolls horizontally (overflow-x: auto)
  * Scrollbar is hidden for cleaner look
  */
@@ -724,6 +796,22 @@ textarea.form-control {
     overflow-y: hidden;
     padding: 0.5rem 0;            /* Padding for card hover effect */
     scroll-behavior: smooth;
+    
+    /* CSS Mask for seamless edge fading */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
     
     /* Hide scrollbar - Webkit browsers */
     -ms-overflow-style: none;     /* IE and Edge */
@@ -764,38 +852,6 @@ textarea.form-control {
 }
 
 /*
- * FADE OVERLAYS - Create gradient fade effect on edges
- * Uses background color gradients matching the primary background
- * Positioned absolutely over the scroll content
- */
-.projects-fade {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 60px;                  /* Width of fade effect */
-    z-index: 10;                  /* Above scroll content */
-    pointer-events: none;         /* Allow clicks/scrolls through */
-}
-
-.projects-fade-left {
-    left: 0;
-    background: linear-gradient(
-        to right,
-        var(--bg-primary) 0%,
-        rgba(10, 10, 10, 0) 100%
-    );
-}
-
-.projects-fade-right {
-    right: 0;
-    background: linear-gradient(
-        to left,
-        var(--bg-primary) 0%,
-        rgba(10, 10, 10, 0) 100%
-    );
-}
-
-/*
  * SCROLL BUTTONS - Discrete arrow buttons for scrolling projects
  * Positioned on left/right edges, vertically centered
  * Subtle styling that becomes more visible on hover
@@ -804,7 +860,7 @@ textarea.form-control {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 20;                  /* Above fade overlays */
+    z-index: 20;                  /* Above content */
     
     /* Sizing */
     width: 40px;
@@ -857,10 +913,9 @@ textarea.form-control {
 }
 
 
-/* ============================================
+# ============================================
    7. PAGE-SPECIFIC STYLES
    ============================================
-*/
 
 /* Hero Section (Home) */
 .hero-section {
@@ -893,11 +948,31 @@ textarea.form-control {
 }
 
 /* About Page */
-.about-header {
-    display: grid;
-    grid-template-columns: 1fr auto;
+.about-hero {
+    display: flex;
+    align-items: center;
     gap: 2rem;
-    align-items: start;
+    margin-bottom: 2.5rem;
+}
+
+.about-hero-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 250px;           /* Match image height */
+}
+
+.about-hero-text h1 {
+    font-size: 3.5rem;           /* Large name */
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+.about-hero-text .subtitle {
+    font-size: 1.75rem;          /* Scaled up title, but smaller than name */
+    margin: 0;
+    line-height: 1.3;
 }
 
 .about-image img {
@@ -906,6 +981,25 @@ textarea.form-control {
     object-fit: cover;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.about-bio {
+    margin-bottom: 2rem;
+}
+
+.about-bio p {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+/* Legacy support - remove old styles */
+.about-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
 }
 
 .bio p {
@@ -1135,7 +1229,7 @@ textarea.form-control {
 }
 
 
-/* ============================================
+ /* ============================================
    8. UTILITY CLASSES
    ============================================
 */
@@ -1190,7 +1284,7 @@ a:hover .icon-inline {
 }
 
 
-/* ============================================
+ /* ============================================
    9. RESPONSIVE DESIGN
    ============================================
    Adjust layout for smaller screens
@@ -1245,17 +1339,28 @@ a:hover .icon-inline {
         height: 200px;
     }
     
-    .about-header {
-        grid-template-columns: 1fr;
+    /* About page hero - stack on mobile */
+    .about-hero {
+        flex-direction: column-reverse;
+        text-align: center;
     }
     
-    .about-image {
-        order: -1;
+    .about-hero-text {
+        min-height: auto;
+        align-items: center;
+    }
+    
+    .about-hero-text h1 {
+        font-size: 2.25rem;
+    }
+    
+    .about-hero-text .subtitle {
+        font-size: 1.25rem;
     }
     
     .about-image img {
-        width: 150px;
-        height: 150px;
+        width: 180px;
+        height: 180px;
     }
     
     .hero-content h1 {
@@ -1274,5 +1379,184 @@ a:hover .icon-inline {
     
     .skills-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   AURORA TEXT - Color-shifting glow effect
+   ============================================
+   Creates an animated gradient text effect for special words
+   like names, titles, and important headers.
+*/
+
+/* Aurora text container - wraps special text */
+.aurora-text {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+}
+
+/* The animated gradient text */
+.aurora-text-inner {
+    background-image: linear-gradient(
+        135deg,
+        var(--aurora-1),
+        var(--aurora-2),
+        var(--aurora-3),
+        var(--aurora-4),
+        var(--aurora-1)
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: aurora 8s ease-in-out infinite alternate;
+}
+
+/* Aurora animation keyframes */
+@keyframes aurora {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 50% 100%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    75% {
+        background-position: 50% 0%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Optional: Add subtle glow behind aurora text */
+.aurora-text-glow {
+    position: relative;
+}
+
+.aurora-text-glow::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    background-image: linear-gradient(
+        135deg,
+        var(--aurora-1),
+        var(--aurora-2),
+        var(--aurora-3),
+        var(--aurora-4),
+        var(--aurora-1)
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: blur(12px);
+    opacity: 0.7;
+    animation: aurora 8s ease-in-out infinite alternate;
+}
+
+/* Bold headers styling */
+h1, h2 {
+    font-weight: 700;
+}
+
+/* Sidebar toggle button */
+.sidebar-toggle {
+    position: fixed;
+    left: calc(var(--sidebar-width) + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.sidebar-toggle:hover {
+    color: var(--text-primary);
+    transform: translateY(-50%) scale(1.03);
+    box-shadow: 0 6px 20px rgba(100,0,253,0.12);
+}
+
+/* transition variables for sidebar interactions */
+:root {
+    --sidebar-transition-duration: 400ms;
+    --sidebar-ease: cubic-bezier(0.22, 0.9, 0.36, 1);
+}
+
+/* animate sidebar and main-content when toggling */
+.sidebar {
+    transition: transform var(--sidebar-transition-duration) var(--sidebar-ease),
+                opacity var(--sidebar-transition-duration) var(--sidebar-ease);
+    will-change: transform, opacity;
+}
+
+.main-content {
+    transition: margin-left var(--sidebar-transition-duration) var(--sidebar-ease),
+                transform var(--sidebar-transition-duration) var(--sidebar-ease);
+    will-change: margin-left, transform;
+}
+
+/* ensure nav inside sidebar also eases (keeps visual smoothness) */
+.nav-menu {
+    transition: transform var(--sidebar-transition-duration) var(--sidebar-ease),
+                opacity var(--sidebar-transition-duration) var(--sidebar-ease);
+    will-change: transform, opacity;
+}
+
+/* sidebar toggle button should move at same speed */
+.sidebar-toggle {
+    transition: left var(--sidebar-transition-duration) var(--sidebar-ease),
+                transform var(--sidebar-transition-duration) var(--sidebar-ease),
+                box-shadow var(--sidebar-transition-duration) var(--sidebar-ease);
+}
+
+.sidebar-toggle:hover {
+    color: var(--text-primary);
+    transform: translateY(-50%) scale(1.03);
+    box-shadow: 0 6px 20px rgba(100,0,253,0.12);
+}
+
+/* when collapsing, give nav slight parallax but move at same speed */
+body.sidebar-collapsed .nav-menu {
+    transform: translateX(-8%);
+    opacity: 0.98;
+}
+
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: 0 !important;
+}
+
+body.sidebar-collapsed .sidebar-toggle {
+    left: 8px;
+}
+
+/* Style the toggle icon a bit wider */
+.sidebar-toggle i {
+    font-size: 1.15rem;
+}
+
+/* Adapt toggle for small screens */
+@media (max-width: 992px) {
+    .sidebar-toggle {
+        left: 16px;
     }
 }

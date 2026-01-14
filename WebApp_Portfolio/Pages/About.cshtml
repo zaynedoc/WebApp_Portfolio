@@ -7,34 +7,36 @@
 }
 
 <section class="about-intro">
-    <div class="about-header">
-        <div class="about-text">
-            <h1>Zayne Dockery</h1>
-            <p class="subtitle">Aspiring Software Engineer</p>
-            
-            <div class="bio">
-                <p>
-                    I'm a student at UCF with aspirations in becoming a software engineer, 
-                    helping to create efficient and user-friendly applications. Right now, 
-                    I'm focused on learning web development with ASP.NET Core and C#, as 
-                    well as utilizing Groovy scripting for Jira and Confluence Cloud automation.
-                </p>
-                <p>
-                    Ever since elementary school, I've had a great interest in the learning
-                    process in using software to create games and applications as a medium
-                    of expressing my creativity. This portfolio is one of my current learning
-                    projects, helping me practice creating pages with ASP.NET Core MVC and 
-                    managing a SQL database on Azure.
-                </p>
-                <p>
-                    When I'm not coding, you can find me in the gym or on UCF campus.
-                </p>
-            </div>
+    @* Hero section: Image on right, Name & Title on left (vertically centered) *@
+    <div class="about-hero">
+        <div class="about-hero-text">
+            <h1><span class="aurora-text"><span class="aurora-text-inner">Zayne Dockery</span></span></h1>
+            <p class="subtitle"><span class="aurora-text"><span class="aurora-text-inner">Aspiring Software Engineer</span></span></p>
         </div>
         
         <div class="about-image">
             <img src="~/images/me.jpg" alt="Zayne Dockery" />
         </div>
+    </div>
+    
+    @* Bio paragraphs below the hero *@
+    <div class="about-bio">
+        <p>
+            I'm a student at UCF with aspirations in becoming a software engineer, 
+            helping to create efficient and user-friendly applications. Right now, 
+            I'm focused on learning web development with ASP.NET Core and C#, as 
+            well as utilizing Groovy scripting for Jira and Confluence Cloud automation.
+        </p>
+        <p>
+            Ever since elementary school, I've had a great interest in the learning
+            process in using software to create games and applications as a medium
+            of expressing my creativity. This portfolio is one of my current learning
+            projects, helping me practice creating pages with ASP.NET Core MVC and 
+            managing a SQL database on Azure.
+        </p>
+        <p>
+            When I'm not coding, you can find me in the gym or on UCF campus.
+        </p>
     </div>
 </section>
 

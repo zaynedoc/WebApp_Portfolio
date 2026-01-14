@@ -11,57 +11,49 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
+@{
+    // Get current page to highlight active nav link
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+}
+
 <div class="sidebar-content">
     
-    @* ===== PROFILE SECTION ===== *@
-    <div class="profile-section">
-        
-        <div class="profile-image">
-            <img src="~/images/me.jpg" alt="Profile Picture" />
-        </div>
-        
-        @* Your name and title *@
-        <h2 class="profile-name">Zayne Dockery</h2>
-        <p class="profile-title">Aspiring Software Engineer</p>
-        
+    @* ===== LOGO SECTION ===== *@
+    <div class="logo-section">
+        <a asp-page="/Index" class="logo-link">
+            <img id="sidebarLogo" src="~/images/ZyvnIcon.png" alt="Zyvn Logo" class="sidebar-logo" />
+        </a>
     </div>
     
-    @* ===== NAVIGATION MENU ===== *@
-    @* 
-        asp-page Tag Helper:
-        - Generates the correct URL for each Razor Page
-        - asp-page="/Index" points to Pages/Index.cshtml
-        - asp-page="/About" points to Pages/About.cshtml
-        - Much better than hardcoding URLs!
-    *@
+    @* ===== NAVIGATION MENU (Centered) ===== *@
     <nav class="nav-menu">
         <ul>
             <li>
-                <a asp-page="/Index" class="nav-link">
+                <a asp-page="/Index" class="nav-link @(currentPage == "/Index" ? "active" : "")">
                     <i class="bi bi-house-door"></i>
                     <span>Home</span>
                 </a>
             </li>
             <li>
-                <a asp-page="/About" class="nav-link">
+                <a asp-page="/About" class="nav-link @(currentPage == "/About" ? "active" : "")">
                     <i class="bi bi-person"></i>
                     <span>About</span>
                 </a>
             </li>
             <li>
-                <a asp-page="/Projects" class="nav-link">
+                <a asp-page="/Projects" class="nav-link @(currentPage == "/Projects" ? "active" : "")">
                     <i class="bi bi-folder"></i>
                     <span>Projects</span>
                 </a>
             </li>
             <li>
-                <a asp-page="/Blog" class="nav-link">
+                <a asp-page="/Blog" class="nav-link @(currentPage == "/Blog" || currentPage == "/BlogPost" ? "active" : "")">
                     <i class="bi bi-journal-text"></i>
                     <span>Blog</span>
                 </a>
             </li>
             <li>
-                <a asp-page="/Contact" class="nav-link">
+                <a asp-page="/Contact" class="nav-link @(currentPage == "/Contact" ? "active" : "")">
                     <i class="bi bi-envelope"></i>
                     <span>Contact</span>
                 </a>
@@ -70,7 +62,7 @@
             {
                 <li class="nav-divider"></li>
                 <li>
-                    <a asp-page="/Admin/Index" class="nav-link admin-link">
+                    <a asp-page="/Admin/Index" class="nav-link admin-link @(currentPage?.StartsWith("/Admin") == true ? "active" : "")">
                         <i class="bi bi-speedometer2"></i>
                         <span>Admin</span>
                     </a>
@@ -100,7 +92,6 @@
     </div>
     
     @* ===== SOCIAL LINKS ===== *@
-    @* Replace the # with your actual social media URLs *@
     <div class="social-links">
         <a href="https://github.com/zaynedoc" target="_blank" title="GitHub">
             <i class="bi bi-github"></i>
@@ -120,18 +111,21 @@
 
 <style>
     .nav-divider {
-        border-top: 1px solid var(--border-color, #333);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
         margin: 0.75rem 0;
         list-style: none;
     }
     
     .admin-link {
-        color: var(--accent-color, #6800FD) !important;
+        color: var(--accent-primary, #6800FD) !important;
+    }
+    
+    .admin-link.active {
+        color: var(--accent-primary, #6800FD) !important;
     }
     
     .auth-links {
         padding: 0.5rem 1rem;
-        margin-top: auto;
     }
     
     .auth-link {
