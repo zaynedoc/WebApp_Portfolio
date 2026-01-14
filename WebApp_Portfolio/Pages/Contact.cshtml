@@ -1,13 +1,4 @@
-@* 
-    Contact.cshtml - Your CONTACT PAGE
-    
-    URL: Accessible at "/Contact"
-    
-    FORM HANDLING IN RAZOR PAGES:
-    - asp-for Tag Helper binds form inputs to model properties
-    - asp-validation-for shows validation error messages
-    - Form posts to OnPost() method in the code-behind
-*@
+@* Contact.cshtml - Contact page with form submission *@
 @page
 @model ContactModel
 
@@ -15,7 +6,6 @@
     ViewData["Title"] = "Contact";
 }
 
-@* ===== PAGE HEADER ===== *@
 <section class="page-header">
     <h1>Contact</h1>
     <p class="page-description">
@@ -23,7 +13,6 @@
     </p>
 </section>
 
-@* ===== CONTACT INFO ===== *@
 <section class="contact-info-section">
     <div class="contact-info-grid">
         
@@ -46,37 +35,23 @@
     </div>
 </section>
 
-@* ===== CONTACT FORM ===== *@
 <section class="contact-form-section">
     <h2 class="contact-form">Send a message<br></h2>
     
-    @* 
-        FORM TAG HELPER:
-        - method="post" sends data to OnPost() in the code-behind
-        - The form automatically includes anti-forgery token for security
-    *@
     <form method="post" class="contact-form">
         
-        @* Name Field *@
         <div class="form-group">
             <label asp-for="ContactForm.Name">Name</label>
-            @* 
-                asp-for creates an input bound to the property
-                It also sets the id, name, and type automatically
-            *@
             <input asp-for="ContactForm.Name" class="form-control" placeholder="Jane Smith" />
-            @* Shows validation error if Name fails validation *@
             <span asp-validation-for="ContactForm.Name" class="text-danger"></span>
         </div>
         
-        @* Email Field *@
         <div class="form-group">
             <label asp-for="ContactForm.Email">Email</label>
             <input asp-for="ContactForm.Email" class="form-control" placeholder="jane@example.com" />
             <span asp-validation-for="ContactForm.Email" class="text-danger"></span>
         </div>
         
-        @* Message Field *@
         <div class="form-group">
             <label asp-for="ContactForm.Message">Message</label>
             <textarea asp-for="ContactForm.Message" class="form-control" rows="5" 
@@ -84,12 +59,10 @@
             <span asp-validation-for="ContactForm.Message" class="text-danger"></span>
         </div>
         
-        @* Submit Button *@
         <button type="submit" class="btn btn-primary btn-submit">Submit</button>
         
     </form>
     
-    @* Show success message after form submission *@
     @if (Model.ShowSuccessMessage)
     {
         <div class="alert alert-success mt-3">
@@ -100,11 +73,6 @@
     
 </section>
 
-@* 
-    SCRIPTS SECTION:
-    This injects validation scripts into the layout's @RenderSectionAsync("Scripts")
-    Only loads on this page, not on every page
-*@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

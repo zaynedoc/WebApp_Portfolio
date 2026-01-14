@@ -1,11 +1,4 @@
-@* 
-    About.cshtml - MY ABOUT PAGE
-    
-    URL: Accessible at "/About"
-    
-    This page tells visitors who I am, my background,
-    what services/skills I offer, and tools I use.
-*@
+@* About.cshtml - My about page; uses multiple databases for displaying projects and skills, plus scrolling components *@
 @page
 @model AboutModel
 
@@ -13,25 +6,25 @@
     ViewData["Title"] = "About";
 }
 
-@* ===== INTRO SECTION ===== *@
 <section class="about-intro">
     <div class="about-header">
         <div class="about-text">
             <h1>Zayne Dockery</h1>
             <p class="subtitle">Aspiring Software Engineer</p>
             
-            @* My bio - about myself *@
             <div class="bio">
                 <p>
                     I'm a student at UCF with aspirations in becoming a software engineer, 
-                    helping to create efficient and user-friendly applications. Currently, 
+                    helping to create efficient and user-friendly applications. Right now, 
                     I'm focused on learning web development with ASP.NET Core and C#, as 
                     well as utilizing Groovy scripting for Jira and Confluence Cloud automation.
                 </p>
                 <p>
-                    I enjoy tackling complex problems and turning ideas into working 
-                    software. This portfolio is one of my learning projects where I'm 
-                    practicing Razor Pages, layouts, and clean code organization.
+                    Ever since elementary school, I've had a great interest in the learning
+                    process in using software to create games and applications as a medium
+                    of expressing my creativity. This portfolio is one of my current learning
+                    projects, helping me practice creating pages with ASP.NET Core MVC and 
+                    managing a SQL database on Azure.
                 </p>
                 <p>
                     When I'm not coding, you can find me in the gym or on UCF campus.
@@ -39,23 +32,16 @@
             </div>
         </div>
         
-        @* My profile image *@
         <div class="about-image">
             <img src="~/images/me.jpg" alt="Zayne Dockery" />
         </div>
     </div>
 </section>
 
-@* ===== SERVICES/WHAT I DO SECTION ===== *@
 <section class="services-section">
     <h2>My Specialties</h2>
     
-    <div class="services-list">
-        @* 
-            My skills/services
-            These are things I'm learning or can offer
-        *@
-        
+    <div class="services-list">        
         <div class="service-item">
             <div class="service-info">
                 <i class="bi bi-window"></i>
@@ -83,30 +69,19 @@
     </div>
 </section>
 
-@* ===== TOOLS & TECHNOLOGIES - NOW DYNAMIC FROM DATABASE! ===== *@
 <section class="tools-section">
     <h2>Tools & Technologies</h2>
     
     <div class="tools-grid">
-        @* 
-            DYNAMIC SKILLS FROM DATABASE
-            Loop through Model.Skills which is loaded from the database.
-            Skills are filtered by ShowOnAboutPage flag and sorted by YearStarted.
-        *@
         @foreach (var skill in Model.Skills)
         {
             <div class="tool-item">
-                @* 
-                    Check if icon is Bootstrap Icon or custom image
-                    HasBootstrapIcon returns true if IconClass is set
-                *@
                 @if (skill.HasBootstrapIcon)
                 {
                     <i class="@skill.GetFullIconClass()"></i>
                 }
                 else if (skill.HasCustomIcon)
                 {
-                    @* Use Url.Content() to resolve ~/ paths *@
                     <img class="icon-inline" src="@Url.Content(skill.CustomIconPath)" alt="@skill.Name" />
                 }
                 else
@@ -116,8 +91,6 @@
                 <span>@skill.Name</span>
             </div>
         }
-        
-        @* Show message if no skills *@
         @if (!Model.Skills.Any())
         {
             <p class="text-muted">No tools configured yet.</p>
@@ -125,16 +98,10 @@
     </div>
 </section>
 
-@* ===== SOFTWARE PRODUCTS I'VE USED ===== *@
 <section class="education-section">
     <h2>Software Proficiency</h2>
 
     <div class="education-list">
-        @* 
-            A list of software products that I have experience with
-            I'm using the same structure as Education for consistent layout
-        *@
-
         <div class="education-item">
             <div class="education-header">
                 <h3>
@@ -170,7 +137,6 @@
     </div>
 </section>
 
-@* ===== MY EDUCATION & EXTRACURRICULARS ===== *@
 <section class="education-section">
     <h2>Education & Extracurriculars</h2>
     

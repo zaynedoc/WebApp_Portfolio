@@ -1,80 +1,41 @@
-@* 
-    _Layout.cshtml - The main layout template for your entire site
-    
-    HOW LAYOUTS WORK:
-    - This file wraps around every page that uses it
-    - @RenderBody() is where your page content gets inserted
-    - Think of it like a picture frame - layout is the frame, your page is the picture
-*@
+@* _Layout.cshtml - Main layout template for the site *@
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    @* ViewData["Title"] comes from each individual page *@
     <title>@ViewData["Title"] - Portfolio</title>
     
-    @* Favicon - the small icon in browser tabs *@
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
-    
-    @* Bootstrap for basic styling utilities *@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    
-    @* Bootstrap Icons for social media icons *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
-    
-    @* Our custom dark theme styles *@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    @* 
-        LAYOUT STRUCTURE:
-        ??????????????????????????????????????????????????
-        ?             ?                                  ?
-        ?   SIDEBAR   ?         MAIN CONTENT             ?
-        ?   (fixed)   ?         (@RenderBody)            ?
-        ?             ?                                  ?
-        ?  - Name     ?                                  ?
-        ?  - Nav      ?                                  ?
-        ?  - Socials  ?                                  ?
-        ?             ?                                  ?
-        ??????????????????????????????????????????????????
-    *@
-    
     <div class="layout-container">
         
-        @* SIDEBAR - Stays fixed on the left side *@
         <aside class="sidebar">
             <partial name="_Sidebar" />
         </aside>
         
-        @* MAIN CONTENT AREA *@
         <main class="main-content">
             
-            @* This is where each page's content appears *@
             @RenderBody()
             
-            @* "Got Questions?" footer appears on every page, but Contact page *@
             @if (!string.Equals((string?)ViewData["Title"], "Contact", StringComparison.Ordinal))
             {
                 <partial name="_GotQuestions" />
             }
             
-            
         </main>
         
     </div>
 
-    @* JavaScript files *@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     
-    @* 
-        RenderSectionAsync allows pages to inject their own scripts
-        required: false means pages don't HAVE to define this section
-    *@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

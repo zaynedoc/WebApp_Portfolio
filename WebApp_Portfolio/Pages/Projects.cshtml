@@ -1,11 +1,4 @@
-@* 
-    Projects.cshtml - Your PROJECTS PAGE
-    
-    URL: Accessible at "/Projects"
-    
-    Showcases your portfolio of work - projects you've built or contributed to.
-    Later, these can come from a database using @foreach loops.
-*@
+@* Projects.cshtml - My projects page utilizing the projects database to load each in *@ 
 @page
 @model ProjectsModel
 
@@ -13,34 +6,22 @@
     ViewData["Title"] = "Projects";
 }
 
-@* ===== PAGE HEADER ===== *@
 <section class="page-header">
     <h1>Projects</h1>
     <p class="page-description">
-        Explore my work - from learning projects to personal applications.
-        Each project represents a step in my journey as a developer.
+        Explore my current and past works. Each project represents a step in my journey as a growing developer.
     </p>
 </section>
 
-@* ===== PROJECTS GRID - NOW DYNAMIC! ===== *@
 <section class="projects-section">
     
     <div class="projects-grid">
-        @* 
-            DYNAMIC PROJECTS FROM DATABASE
-            Loop through Model.Projects which is loaded from the database.
-            Projects are sorted by Year (newest first) in the service.
-        *@
         @foreach (var project in Model.Projects)
         {
             <div class="project-card">
                 <div class="project-image">
                     @if (!string.IsNullOrEmpty(project.ImageUrl))
                     {
-                        @* 
-                            Use Url.Content() to convert ~/images/... to /images/...
-                            The ~ represents the application root and must be resolved
-                        *@
                         <img src="@Url.Content(project.ImageUrl)" alt="@project.Title" />
                     }
                     else
@@ -50,17 +31,10 @@
                 </div>
                 <div class="project-info">
                     <h3>@project.Title</h3>
-                    @* 
-                        GetYearDisplay() helper method from Project.cs
-                        Returns: "2024 - Present" or "2023 - 2024" or "2024"
-                    *@
+
                     <p class="project-date">@project.GetYearDisplay()</p>
                     <p class="project-description">@project.Description</p>
                     
-                    @* 
-                        GetTagsList() helper method from Project.cs
-                        Splits comma-separated tags into a list
-                    *@
                     @{
                         var tagList = project.GetTagsList();
                     }
@@ -74,7 +48,6 @@
                         </div>
                     }
                     
-                    @* Display links if any exist *@
                     @if (!string.IsNullOrEmpty(project.GitHubUrl) || !string.IsNullOrEmpty(project.LiveUrl))
                     {
                         <div class="project-links">
@@ -96,7 +69,6 @@
             </div>
         }
         
-        @* Show message if no projects *@
         @if (!Model.Projects.Any())
         {
             <p class="text-muted">No projects yet. Check back soon!</p>

@@ -1,0 +1,350 @@
+@page
+@model WebApp_Portfolio.Pages.Admin.Projects.CreateModel
+@{
+    ViewData["Title"] = "Create Project";
+}
+
+<div class="admin-project-form">
+    <div class="page-header">
+        <h1 class="page-title">Create Project</h1>
+    </div>
+    
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <a asp-page="/Admin/Index">Dashboard</a>
+        <span class="separator">/</span>
+        <a asp-page="/Admin/Projects/Index">Projects</a>
+        <span class="separator">/</span>
+        <span>Create</span>
+    </nav>
+    
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-error">
+            <i class="bi bi-exclamation-circle"></i> @Model.ErrorMessage
+        </div>
+    }
+    
+    <form method="post" class="project-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        
+        <div class="form-grid">
+            <!-- Main Content Column -->
+            <div class="form-main">
+                <div class="form-group">
+                    <label asp-for="Input.Title" class="form-label">Title *</label>
+                    <input asp-for="Input.Title" class="form-control" placeholder="Enter project title" />
+                    <span asp-validation-for="Input.Title" class="validation-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Input.Description" class="form-label">Description *</label>
+                    <textarea asp-for="Input.Description" class="form-control" rows="3" 
+                              placeholder="A brief description of the project..."></textarea>
+                    <span asp-validation-for="Input.Description" class="validation-message"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Input.ImageUrl" class="form-label">Image URL</label>
+                    <input asp-for="Input.ImageUrl" class="form-control" 
+                           placeholder="~/images/projects/my-project.png" />
+                    <span asp-validation-for="Input.ImageUrl" class="validation-message"></span>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Input.Year" class="form-label">Start Year *</label>
+                        <input asp-for="Input.Year" type="number" class="form-control" />
+                        <span asp-validation-for="Input.Year" class="validation-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label asp-for="Input.EndYear" class="form-label">
+                            End Year 
+                            <small class="text-muted">(leave blank for ongoing)</small>
+                        </label>
+                        <input asp-for="Input.EndYear" type="number" class="form-control" />
+                        <span asp-validation-for="Input.EndYear" class="validation-message"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Input.Tags" class="form-label">Tags</label>
+                    <input asp-for="Input.Tags" class="form-control" 
+                           placeholder="C#, ASP.NET Core, SQL Server" />
+                    <small class="text-muted">Separate tags with commas</small>
+                </div>
+            </div>
+            
+            <!-- Sidebar Column -->
+            <div class="form-sidebar">
+                <div class="sidebar-card">
+                    <h3>Publish Settings</h3>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input asp-for="Input.IsPublished" type="checkbox" />
+                            <span>Publish immediately</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label asp-for="Input.DisplayOrder" class="form-label">Display Order</label>
+                        <input asp-for="Input.DisplayOrder" type="number" class="form-control" />
+                        <small class="text-muted">Lower numbers appear first</small>
+                    </div>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Links</h3>
+                    
+                    <div class="form-group">
+                        <label asp-for="Input.GitHubUrl" class="form-label">GitHub URL</label>
+                        <input asp-for="Input.GitHubUrl" class="form-control" 
+                               placeholder="https://github.com/..." />
+                        <span asp-validation-for="Input.GitHubUrl" class="validation-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label asp-for="Input.LiveUrl" class="form-label">Live URL</label>
+                        <input asp-for="Input.LiveUrl" class="form-control" 
+                               placeholder="https://..." />
+                        <span asp-validation-for="Input.LiveUrl" class="validation-message"></span>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary btn-block">
+                        <i class="bi bi-check-circle"></i> Create Project
+                    </button>
+                    <a asp-page="/Admin/Projects/Index" class="btn-secondary btn-block">
+                        Cancel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .admin-project-form {
+        width: 100%;
+        max-width: 800px;
+    }
+    
+    .page-header {
+        margin-bottom: 0.5rem;
+    }
+    
+    .page-title {
+        font-size: 1.75rem;
+        margin: 0;
+        color: var(--text-primary);
+    }
+    
+    .breadcrumb-nav {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-nav a {
+        color: var(--accent-primary);
+        text-decoration: none;
+    }
+    
+    .breadcrumb-nav a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .breadcrumb-nav .separator {
+        margin: 0 0.5rem;
+    }
+    
+    .alert {
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .alert-error {
+        background: rgba(220, 53, 69, 0.15);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #dc3545;
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 1.5rem;
+    }
+    
+    @@media (max-width: 900px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+        font-weight: 500;
+    }
+    
+    .form-label .text-muted,
+    .form-group .text-muted {
+        font-weight: 400;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.2s ease;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+    }
+    
+    .form-control::placeholder {
+        color: var(--text-muted);
+    }
+    
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+    
+    .validation-message {
+        display: block;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 0.35rem;
+    }
+    
+    .validation-summary {
+        background: rgba(220, 53, 69, 0.15);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #dc3545;
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+    }
+    
+    .validation-summary:empty {
+        display: none;
+    }
+    
+    .sidebar-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .sidebar-card h3 {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        margin: 0 0 1rem 0;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        color: var(--text-primary);
+    }
+    
+    .checkbox-label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent-primary);
+    }
+    
+    .form-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        background: var(--accent-primary);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px);
+        color: #fff;
+    }
+    
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+    }
+    
+    .btn-block {
+        width: 100%;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

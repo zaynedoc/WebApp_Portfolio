@@ -1,4 +1,19 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+﻿function scrollProjects(direction) {
+    const track = document.getElementById('projectsScrollTrack');
+    if (!track) return;
+    
+    // Scroll by one card width (380px) plus gap (24px)
+    const scrollAmount = 404;
+    
+    if (direction === 'left') {
+        track.scrollBy({
+            left: -scrollAmount,
+            behavior: 'smooth'
+        });
+    } else {
+        track.scrollBy({
+            left: scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+}

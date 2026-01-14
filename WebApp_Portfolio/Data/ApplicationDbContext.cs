@@ -1,14 +1,8 @@
 ﻿/*
  * ApplicationDbContext.cs - The database context for Entity Framework Core
  * 
- * WHAT IS A DBCONTEXT?
- * - It's the bridge between your C# code and the database
- * - Each DbSet<T> represents a table in the database
- * - EF Core uses this to generate SQL queries automatically
- * 
- * INHERITANCE:
- * We inherit from IdentityDbContext because we're using ASP.NET Core Identity
- * for authentication (login/register functionality).
+ * Inherits from IdentityDbContext for ASP.NET Core Identity support.
+ * Each DbSet represents a table in the database.
  */
 
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -19,58 +13,24 @@ namespace WebApp_Portfolio.Data
 {
     public class ApplicationDbContext : IdentityDbContext
     {
-        // Constructor - passes options to the base class
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) 
             : base(options)
         {
         }
 
-        /*
-         * DBSETS - Each DbSet becomes a table in the database
-         * 
-         * Usage in code:
-         *   var projects = await _context.Projects.ToListAsync();
-         *   await _context.BlogPosts.AddAsync(newPost);
-         *   await _context.SaveChangesAsync();
-         */
         public DbSet<Project> Projects { get; set; }
         public DbSet<BlogPost> BlogPosts { get; set; }
         public DbSet<Skill> Skills { get; set; }
         public DbSet<ContactMessage> ContactMessages { get; set; }
 
-        /*
-         * OnModelCreating - Configure the database schema and seed initial data
-         * 
-         * This method is called when EF Core builds the database model.
-         * We use it to:
-         * 1. Configure relationships, indexes, constraints
-         * 2. Seed initial data so the site isn't empty
-         * 
-         * IMPORTANT: Seed data must use STATIC values (not DateTime.UtcNow, Guid.NewGuid(), etc.)
-         * because EF Core compares the model each time and dynamic values cause warnings.
-         */
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            // IMPORTANT: Always call base method first for Identity tables
             base.OnModelCreating(builder);
 
-            // Configure unique index on BlogPost.Slug (no duplicate slugs allowed)
             builder.Entity<BlogPost>()
                 .HasIndex(b => b.Slug)
                 .IsUnique();
 
-            /*
-             * SEED DATA - Initial projects, skills, and blog posts
-             * 
-             * This data is inserted when you run migrations.
-             * You can add/edit this and run a new migration to update.
-             * 
-             * NOTE: 
-             * - HasData requires you to specify the Id manually
-             * - Use FIXED dates (not DateTime.UtcNow) to avoid EF Core warnings
-             */
-
-            // Seed Projects - using fixed dates
             builder.Entity<Project>().HasData(
                 new Project
                 {
@@ -79,12 +39,12 @@ namespace WebApp_Portfolio.Data
                     Description = "A personal portfolio built with ASP.NET Core Razor Pages. Learning project focused on layouts, partials, and Tag Helpers.",
                     ImageUrl = "~/images/website.png",
                     Year = 2025,
-                    EndYear = null,  // Ongoing
+                    EndYear = null,
                     Tags = "C#, ASP.NET Core, Razor Pages, Entity Framework",
                     GitHubUrl = "https://github.com/zaynedoc/WebApp_Portfolio",
                     IsPublished = true,
                     DisplayOrder = 1,
-                    CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc)  // Fixed date
+                    CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc)
                 },
                 new Project
                 {
@@ -98,22 +58,11 @@ namespace WebApp_Portfolio.Data
                     LiveUrl = "https://www.roblox.com/games/17610203181/Masters-Degree-of-Time",
                     IsPublished = true,
                     DisplayOrder = 2,
-                    CreatedAt = new DateTime(2024, 5, 1, 0, 0, 0, DateTimeKind.Utc)  // Fixed date
+                    CreatedAt = new DateTime(2024, 5, 1, 0, 0, 0, DateTimeKind.Utc)
                 }
             );
 
-            /*
-             * SEED SKILLS
-             * 
-             * Property explanations:
-             * - IconClass: Bootstrap Icon class (e.g., "bi-filetype-cs")
-             * - CustomIconPath: Use for non-Bootstrap icons (e.g., "~/images/lua.png")
-             * - YearStarted: When you began learning (newest appear first)
-             * - ProficiencyLevel: 1=Beginner to 5=Expert
-             * - ShowOnHomePage/ShowOnAboutPage: Control visibility on each page
-             */
             builder.Entity<Skill>().HasData(
-                // 2025 Skills (most recent - appear first)
                 new Skill 
                 { 
                     Id = 1, 
@@ -140,8 +89,6 @@ namespace WebApp_Portfolio.Data
                     ShowOnAboutPage = true,
                     IsPublished = true
                 },
-                
-                // 2024 Skills
                 new Skill 
                 { 
                     Id = 3, 
@@ -181,8 +128,6 @@ namespace WebApp_Portfolio.Data
                     ShowOnAboutPage = true,
                     IsPublished = true
                 },
-                
-                // Earlier Skills
                 new Skill 
                 { 
                     Id = 6, 
@@ -224,7 +169,6 @@ namespace WebApp_Portfolio.Data
                 }
             );
 
-            // Seed Blog Posts - using fixed dates
             builder.Entity<BlogPost>().HasData(
                 new BlogPost
                 {
@@ -236,7 +180,7 @@ namespace WebApp_Portfolio.Data
                     Author = "Zayne Dockery",
                     PublishedDate = new DateTime(2025, 1, 15, 0, 0, 0, DateTimeKind.Utc),
                     IsPublished = true,
-                    CreatedAt = new DateTime(2025, 1, 15, 0, 0, 0, DateTimeKind.Utc)  // Fixed date
+                    CreatedAt = new DateTime(2025, 1, 15, 0, 0, 0, DateTimeKind.Utc)
                 },
                 new BlogPost
                 {
@@ -248,7 +192,7 @@ namespace WebApp_Portfolio.Data
                     Author = "Zayne Dockery",
                     PublishedDate = new DateTime(2025, 1, 10, 0, 0, 0, DateTimeKind.Utc),
                     IsPublished = true,
-                    CreatedAt = new DateTime(2025, 1, 10, 0, 0, 0, DateTimeKind.Utc)  // Fixed date
+                    CreatedAt = new DateTime(2025, 1, 10, 0, 0, 0, DateTimeKind.Utc)
                 },
                 new BlogPost
                 {
@@ -260,7 +204,7 @@ namespace WebApp_Portfolio.Data
                     Author = "Zayne Dockery",
                     PublishedDate = new DateTime(2025, 1, 5, 0, 0, 0, DateTimeKind.Utc),
                     IsPublished = true,
-                    CreatedAt = new DateTime(2025, 1, 5, 0, 0, 0, DateTimeKind.Utc)  // Fixed date
+                    CreatedAt = new DateTime(2025, 1, 5, 0, 0, 0, DateTimeKind.Utc)
                 }
             );
         }

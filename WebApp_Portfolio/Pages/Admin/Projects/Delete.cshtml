@@ -1,0 +1,250 @@
+@page "{id:int}"
+@model WebApp_Portfolio.Pages.Admin.Projects.DeleteModel
+@{
+    ViewData["Title"] = "Delete Project";
+}
+
+<div class="admin-delete-confirm">
+    <div class="page-header">
+        <h1 class="page-title">Delete Project</h1>
+    </div>
+    
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <a asp-page="/Admin/Index">Dashboard</a>
+        <span class="separator">/</span>
+        <a asp-page="/Admin/Projects/Index">Projects</a>
+        <span class="separator">/</span>
+        <span>Delete</span>
+    </nav>
+    
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-error">
+            <i class="bi bi-exclamation-circle"></i> @Model.ErrorMessage
+        </div>
+    }
+    
+    @if (Model.Project != null)
+    {
+        <div class="delete-card">
+            <div class="warning-icon">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            
+            <h2>Are you sure you want to delete this project?</h2>
+            <p class="warning-text">This action cannot be undone. The project will be permanently removed.</p>
+            
+            <div class="project-preview">
+                <div class="preview-item">
+                    <span class="preview-label">Title</span>
+                    <span class="preview-value">@Model.Project.Title</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Description</span>
+                    <span class="preview-value">@Model.Project.Description</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Year</span>
+                    <span class="preview-value">@Model.Project.GetYearDisplay()</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Status</span>
+                    <span class="preview-value">
+                        @if (Model.Project.IsPublished)
+                        {
+                            <span class="status-badge published">Published</span>
+                        }
+                        else
+                        {
+                            <span class="status-badge draft">Draft</span>
+                        }
+                    </span>
+                </div>
+            </div>
+            
+            <form method="post" class="delete-actions">
+                <button type="submit" class="btn-danger">
+                    <i class="bi bi-trash"></i> Delete Project
+                </button>
+                <a asp-page="/Admin/Projects/Index" class="btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    }
+</div>
+
+<style>
+    .admin-delete-confirm {
+        width: 100%;
+        max-width: 600px;
+    }
+    
+    .page-header {
+        margin-bottom: 0.5rem;
+    }
+    
+    .page-title {
+        font-size: 1.75rem;
+        margin: 0;
+        color: var(--text-primary);
+    }
+    
+    .breadcrumb-nav {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-nav a {
+        color: var(--accent-primary);
+        text-decoration: none;
+    }
+    
+    .breadcrumb-nav a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .breadcrumb-nav .separator {
+        margin: 0 0.5rem;
+    }
+    
+    .alert {
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .alert-error {
+        background: rgba(220, 53, 69, 0.15);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #dc3545;
+    }
+    
+    .delete-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .warning-icon {
+        font-size: 3rem;
+        color: #dc3545;
+        margin-bottom: 1rem;
+    }
+    
+    .delete-card h2 {
+        font-size: 1.25rem;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .warning-text {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    .project-preview {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: var(--radius-sm);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        text-align: left;
+    }
+    
+    .preview-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .preview-item:last-child {
+        border-bottom: none;
+    }
+    
+    .preview-label {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+    
+    .preview-value {
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        text-align: right;
+        max-width: 60%;
+    }
+    
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+    
+    .status-badge.published {
+        background: rgba(40, 167, 69, 0.15);
+        color: #28a745;
+    }
+    
+    .status-badge.draft {
+        background: rgba(255, 193, 7, 0.15);
+        color: #ffc107;
+    }
+    
+    .delete-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+    
+    .btn-danger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background: #dc3545;
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-danger:hover {
+        background: #c82333;
+        transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+    }
+</style>

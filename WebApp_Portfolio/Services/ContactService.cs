@@ -1,11 +1,8 @@
 /*
  * ContactService.cs - Service class for ContactMessage data access
  * 
- * Handles contact form operations:
- * - Saving messages from the contact form
- * - Retrieving messages (for future admin panel)
- * 
- * FUTURE: Add email notification integration here
+ * Handles contact form operations including saving messages and
+ * retrieving them for the admin panel.
  */
 
 using Microsoft.EntityFrameworkCore;
@@ -23,13 +20,6 @@ namespace WebApp_Portfolio.Services
             _context = context;
         }
 
-        /*
-         * SubmitMessageAsync - Save a contact form submission to the database
-         * Returns the saved message with its generated ID
-         * 
-         * FUTURE: Add email notification here:
-         *   await _emailService.SendNotificationAsync(message);
-         */
         public async Task<ContactMessage> SubmitMessageAsync(ContactMessage message)
         {
             message.SubmittedAt = DateTime.UtcNow;
@@ -41,10 +31,6 @@ namespace WebApp_Portfolio.Services
             return message;
         }
 
-        /*
-         * GetAllMessagesAsync - Get all contact messages (for admin panel)
-         * Sorted by submission date, newest first
-         */
         public async Task<List<ContactMessage>> GetAllMessagesAsync()
         {
             return await _context.ContactMessages
@@ -52,9 +38,6 @@ namespace WebApp_Portfolio.Services
                 .ToListAsync();
         }
 
-        /*
-         * GetUnreadMessagesAsync - Get only unread messages
-         */
         public async Task<List<ContactMessage>> GetUnreadMessagesAsync()
         {
             return await _context.ContactMessages
@@ -63,18 +46,12 @@ namespace WebApp_Portfolio.Services
                 .ToListAsync();
         }
 
-        /*
-         * GetUnreadCountAsync - Get count of unread messages (for badge display)
-         */
         public async Task<int> GetUnreadCountAsync()
         {
             return await _context.ContactMessages
                 .CountAsync(m => !m.IsRead);
         }
 
-        /*
-         * MarkAsReadAsync - Mark a message as read
-         */
         public async Task MarkAsReadAsync(int id)
         {
             var message = await _context.ContactMessages.FindAsync(id);
@@ -85,9 +62,6 @@ namespace WebApp_Portfolio.Services
             }
         }
 
-        /*
-         * DeleteMessageAsync - Delete a message
-         */
         public async Task DeleteMessageAsync(int id)
         {
             var message = await _context.ContactMessages.FindAsync(id);
@@ -98,9 +72,6 @@ namespace WebApp_Portfolio.Services
             }
         }
 
-        /*
-         * MarkAsImportantAsync - Toggle the important status of a message
-         */
         public async Task MarkAsImportantAsync(int id, bool isImportant)
         {
             var message = await _context.ContactMessages.FindAsync(id);
@@ -111,17 +82,11 @@ namespace WebApp_Portfolio.Services
             }
         }
 
-        /*
-         * GetMessageByIdAsync - Get a single message by ID
-         */
         public async Task<ContactMessage?> GetMessageByIdAsync(int id)
         {
             return await _context.ContactMessages.FindAsync(id);
         }
 
-        /*
-         * GetImportantMessagesAsync - Get all messages marked as important
-         */
         public async Task<List<ContactMessage>> GetImportantMessagesAsync()
         {
             return await _context.ContactMessages

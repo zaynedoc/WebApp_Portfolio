@@ -1,13 +1,4 @@
-﻿@* 
-    Index.cshtml - Your HOME PAGE
-    
-    NOW WITH DYNAMIC DATA FROM DATABASE!
-    
-    Data is loaded in Index.cshtml.cs and accessed via:
-    - Model.Skills - List of skills
-    - Model.FeaturedProjects - Featured projects
-    - Model.RecentPosts - Recent blog posts
-*@
+﻿@* Index.cshtml - Home page with skills, projects, and blog posts *@
 @page
 @model IndexModel
 
@@ -15,7 +6,6 @@
     ViewData["Title"] = "Home";
 }
 
-@* ===== HERO/WELCOME SECTION ===== *@
 <section class="hero-section">
     <div class="hero-content">
         
@@ -27,8 +17,8 @@
         </p>
         
         <p class="hero-description">
-            I'm passionate about building software solutions and learning new technologies.
-            Currently focused on web development with ASP.NET Core, C#, and modern front-end tools.
+            I'm always excited in building software solutions and learning new technologies.
+            Currently focusing on ASP.NET Core with Razor Pages and Atlassian product automation with Groovy.
         </p>
         
         <div class="hero-buttons">
@@ -39,22 +29,13 @@
     </div>
 </section>
 
-@* ===== SKILLS SECTION - NOW DYNAMIC WITH INFINITE SCROLL! ===== *@
 <section class="skills-section">
     <h2>Skills & Technologies</h2>
     
-    @* 
-        INFINITE SCROLLING CONTAINER
-        - skills-scroll-wrapper: Contains the fade overlays
-        - skills-scroll-track: The scrolling container
-        - We duplicate the skills list to create seamless infinite loop
-    *@
     <div class="skills-scroll-wrapper">
-        @* Left fade overlay *@
         <div class="skills-fade skills-fade-left"></div>
         
         <div class="skills-scroll-track">
-            @* First set of skills *@
             <div class="skills-scroll-content">
                 @foreach (var skill in Model.Skills)
                 {
@@ -76,7 +57,6 @@
                 }
             </div>
             
-            @* Duplicate set for seamless infinite scroll loop *@
             <div class="skills-scroll-content" aria-hidden="true">
                 @foreach (var skill in Model.Skills)
                 {
@@ -99,55 +79,86 @@
             </div>
         </div>
         
-        @* Right fade overlay *@
         <div class="skills-fade skills-fade-right"></div>
     </div>
 </section>
 
-@* ===== RECENT PROJECTS PREVIEW - NOW DYNAMIC! ===== *@
 <section class="projects-preview">
     <div class="section-header">
         <h2>Recent Projects</h2>
         <a asp-page="/Projects" class="see-all-link">View All Projects →</a>
     </div>
     
-    <div class="projects-grid">
-        @* 
-            DYNAMIC PROJECTS FROM DATABASE
-            Loop through Model.FeaturedProjects (projects with IsPublished = true, sorted by DisplayOrder)
-        *@
-        @foreach (var project in Model.FeaturedProjects)
-        {
-            <div class="project-card">
-                <div class="project-image">
-                    @* 
-                        Use Url.Content() to resolve ~/ paths from database
-                    *@
-                    @if (!string.IsNullOrEmpty(project.ImageUrl))
-                    {
-                        <img src="@Url.Content(project.ImageUrl)" alt="@project.Title" />
-                    }
-                    else
-                    {
-                        <img src="https://via.placeholder.com/400x250" alt="@project.Title" />
-                    }
-                </div>
-                <div class="project-info">
-                    <h3>@project.Title</h3>
-                    <p class="project-date">@project.GetYearDisplay()</p>
-                </div>
-            </div>
-        }
+    <div class="projects-scroll-wrapper">
+        <button class="projects-scroll-btn projects-scroll-btn-left" onclick="scrollProjects('left')" aria-label="Scroll left">
+            <i class="bi bi-chevron-left"></i>
+        </button>
         
-        @* Show message if no projects *@
-        @if (!Model.FeaturedProjects.Any())
-        {
-            <p class="text-muted">No projects yet. Check back soon!</p>
-        }
+        <div class="projects-fade projects-fade-left"></div>
+        
+        <div class="projects-scroll-track" id="projectsScrollTrack">
+            @foreach (var project in Model.FeaturedProjects)
+            {
+                var projectLink = !string.IsNullOrEmpty(project.LiveUrl) 
+                    ? project.LiveUrl 
+                    : project.GitHubUrl;
+                
+                if (!string.IsNullOrEmpty(projectLink))
+                {
+                    <a href="@projectLink" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                        <div class="project-card">
+                            <div class="project-image">
+                                @if (!string.IsNullOrEmpty(project.ImageUrl))
+                                {
+                                    <img src="@Url.Content(project.ImageUrl)" alt="@project.Title" />
+                                }
+                                else
+                                {
+                                    <img src="https://via.placeholder.com/400x250" alt="@project.Title" />
+                                }
+                            </div>
+                            <div class="project-info">
+                                <h3>@project.Title</h3>
+                                <p class="project-date">@project.GetYearDisplay()</p>
+                            </div>
+                        </div>
+                    </a>
+                }
+                else
+                {
+                    <div class="project-card">
+                        <div class="project-image">
+                            @if (!string.IsNullOrEmpty(project.ImageUrl))
+                            {
+                                <img src="@Url.Content(project.ImageUrl)" alt="@project.Title" />
+                            }
+                            else
+                            {
+                                <img src="https://via.placeholder.com/400x250" alt="@project.Title" />
+                            }
+                        </div>
+                        <div class="project-info">
+                            <h3>@project.Title</h3>
+                            <p class="project-date">@project.GetYearDisplay()</p>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        
+        <div class="projects-fade projects-fade-right"></div>
+        
+        <button class="projects-scroll-btn projects-scroll-btn-right" onclick="scrollProjects('right')" aria-label="Scroll right">
+            <i class="bi bi-chevron-right"></i>
+        </button>
     </div>
+    
+    @if (!Model.FeaturedProjects.Any())
+    {
+        <p class="text-muted">No projects yet. Check back soon!</p>
+    }
 </section>
 
-@* ===== RECENT BLOG POSTS PREVIEW - NOW DYNAMIC! ===== *@
 <section class="blog-preview">
     <div class="section-header">
         <h2>Latest Posts</h2>
@@ -155,28 +166,18 @@
     </div>
     
     <div class="blog-list">
-        @* 
-            DYNAMIC BLOG POSTS FROM DATABASE
-            Loop through Model.RecentPosts (3 most recent published posts)
-        *@
         @foreach (var post in Model.RecentPosts)
         {
             <article class="blog-card">
                 <div class="blog-meta">
-                    @* Use GetFormattedDate() helper method for nice date display *@
                     <span class="blog-date">@post.GetFormattedDate()</span>
                 </div>
                 <h3>@post.Title</h3>
                 <p>@post.Excerpt</p>
-                @* 
-                    Link to individual blog post using slug
-                    URL will be: /BlogPost/getting-started-with-razor-pages
-                *@
                 <a asp-page="/BlogPost" asp-route-slug="@post.Slug" class="read-more">Read →</a>
             </article>
         }
         
-        @* Show message if no posts *@
         @if (!Model.RecentPosts.Any())
         {
             <p class="text-muted">No blog posts yet. Check back soon!</p>

@@ -693,6 +693,169 @@ textarea.form-control {
     animation-play-state: paused;
 }
 
+/* ============================================
+   HORIZONTAL SCROLLING PROJECTS (Home Page)
+   ============================================
+   Creates a horizontally scrollable projects section
+   with fade effects on left/right edges.
+   User scrolls manually (no auto-scroll).
+*/
+
+/*
+ * WRAPPER - Contains the scroll track, fade overlays, and scroll buttons
+ * Position: relative to allow absolute positioning of children
+ * Max-width: 800px matches the "Got Questions?" footer width
+ */
+.projects-scroll-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/*
+ * SCROLL TRACK - The scrollable container
+ * User scrolls horizontally (overflow-x: auto)
+ * Scrollbar is hidden for cleaner look
+ */
+.projects-scroll-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0;            /* Padding for card hover effect */
+    scroll-behavior: smooth;
+    
+    /* Hide scrollbar - Webkit browsers */
+    -ms-overflow-style: none;     /* IE and Edge */
+    scrollbar-width: none;        /* Firefox */
+}
+
+.projects-scroll-track::-webkit-scrollbar {
+    display: none;                /* Chrome, Safari, Opera */
+}
+
+/*
+ * PROJECT CARD SIZING - Fixed width for horizontal scroll
+ * Ensures cards are same size and don't stretch
+ * Width matches the original 2-column grid sizing (~380px each)
+ */
+.projects-scroll-track .project-card {
+    flex-shrink: 0;               /* Prevent shrinking */
+    width: 380px;                 /* Wider to match original grid size */
+}
+
+/*
+ * PROJECT CARD LINK - Wrapper for clickable cards
+ * Removes default link styling
+ */
+.project-card-link {
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0;
+}
+
+.project-card-link:hover {
+    color: inherit;
+}
+
+.project-card-link .project-card {
+    width: 380px;                 /* Match the non-linked card width */
+    cursor: pointer;
+}
+
+/*
+ * FADE OVERLAYS - Create gradient fade effect on edges
+ * Uses background color gradients matching the primary background
+ * Positioned absolutely over the scroll content
+ */
+.projects-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;                  /* Width of fade effect */
+    z-index: 10;                  /* Above scroll content */
+    pointer-events: none;         /* Allow clicks/scrolls through */
+}
+
+.projects-fade-left {
+    left: 0;
+    background: linear-gradient(
+        to right,
+        var(--bg-primary) 0%,
+        rgba(10, 10, 10, 0) 100%
+    );
+}
+
+.projects-fade-right {
+    right: 0;
+    background: linear-gradient(
+        to left,
+        var(--bg-primary) 0%,
+        rgba(10, 10, 10, 0) 100%
+    );
+}
+
+/*
+ * SCROLL BUTTONS - Discrete arrow buttons for scrolling projects
+ * Positioned on left/right edges, vertically centered
+ * Subtle styling that becomes more visible on hover
+ */
+.projects-scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;                  /* Above fade overlays */
+    
+    /* Sizing */
+    width: 40px;
+    height: 40px;
+    
+    /* Styling - subtle and discrete */
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    
+    /* Interaction */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    /* Center the icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.projects-scroll-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.projects-scroll-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.projects-scroll-btn i {
+    font-size: 1.25rem;
+}
+
+.projects-scroll-btn-left {
+    left: -50px;                  /* Position outside wrapper */
+}
+
+.projects-scroll-btn-right {
+    right: -50px;                 /* Position outside wrapper */
+}
+
+/* Hide buttons on mobile - touch scroll works naturally */
+@media (max-width: 768px) {
+    .projects-scroll-btn {
+        display: none;
+    }
+}
+
 
 /* ============================================
    7. PAGE-SPECIFIC STYLES
