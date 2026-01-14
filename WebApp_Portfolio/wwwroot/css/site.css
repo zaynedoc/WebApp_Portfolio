@@ -588,6 +588,8 @@ textarea.form-control {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     text-align: center;
+    flex-shrink: 0;               /* Prevent shrinking in scroll container */
+    min-width: 120px;             /* Ensure consistent size in scroll */
 }
 
 .skill-card i {
@@ -598,6 +600,97 @@ textarea.form-control {
 .skill-card span {
     font-size: 0.875rem;
     color: var(--text-secondary);
+}
+
+/* ============================================
+   INFINITE SCROLLING SKILLS (Home Page)
+   ============================================
+   Creates a horizontally scrolling skills section
+   with fade effects on left/right edges.
+*/
+
+/*
+ * WRAPPER - Contains the scroll track and fade overlays
+ * Position: relative to allow absolute positioning of fades
+ * Max-width: 800px matches the "Got Questions?" footer width
+ */
+.skills-scroll-wrapper {
+    position: relative;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/*
+ * SCROLL TRACK - The container that scrolls horizontally
+ * Uses CSS animation for smooth infinite scroll
+ */
+.skills-scroll-track {
+    display: flex;
+    width: max-content;
+    animation: scroll-skills 30s linear infinite;
+}
+
+/*
+ * SCROLL CONTENT - Each set of skills (we have 2 for seamless loop)
+ * Flex layout with gap for spacing between cards
+ */
+.skills-scroll-content {
+    display: flex;
+    gap: 1rem;
+    padding-right: 1rem;          /* Gap between duplicate sets */
+}
+
+/*
+ * KEYFRAME ANIMATION - Scrolls the track by exactly 50%
+ * Since we have 2 identical sets, scrolling 50% creates seamless loop
+ */
+@keyframes scroll-skills {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/*
+ * FADE OVERLAYS - Create gradient fade effect on edges
+ * Uses background color gradients matching the primary background
+ * Positioned absolutely over the scroll content
+ */
+.skills-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;                  /* Width of fade effect */
+    z-index: 10;                  /* Above scroll content */
+    pointer-events: none;         /* Allow clicks through */
+}
+
+.skills-fade-left {
+    left: 0;
+    background: linear-gradient(
+        to right,
+        var(--bg-primary) 0%,
+        rgba(10, 10, 10, 0) 100%
+    );
+}
+
+.skills-fade-right {
+    right: 0;
+    background: linear-gradient(
+        to left,
+        var(--bg-primary) 0%,
+        rgba(10, 10, 10, 0) 100%
+    );
+}
+
+/*
+ * PAUSE ON HOVER - Better UX for reading skill names
+ */
+.skills-scroll-wrapper:hover .skills-scroll-track {
+    animation-play-state: paused;
 }
 
 

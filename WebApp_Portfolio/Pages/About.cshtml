@@ -83,98 +83,45 @@
     </div>
 </section>
 
-@* ===== TOOLS & TECHNOLOGIES ===== *@
+@* ===== TOOLS & TECHNOLOGIES - NOW DYNAMIC FROM DATABASE! ===== *@
 <section class="tools-section">
     <h2>Tools & Technologies</h2>
     
     <div class="tools-grid">
         @* 
-            Tools/Tech I use or am learning
-            I'm using Bootstrap Icons where available, custom images where not
-            Browse available icons: https://icons.getbootstrap.com/
+            DYNAMIC SKILLS FROM DATABASE
+            Loop through Model.Skills which is loaded from the database.
+            Skills are filtered by ShowOnAboutPage flag and sorted by YearStarted.
         *@
+        @foreach (var skill in Model.Skills)
+        {
+            <div class="tool-item">
+                @* 
+                    Check if icon is Bootstrap Icon or custom image
+                    HasBootstrapIcon returns true if IconClass is set
+                *@
+                @if (skill.HasBootstrapIcon)
+                {
+                    <i class="@skill.GetFullIconClass()"></i>
+                }
+                else if (skill.HasCustomIcon)
+                {
+                    @* Use Url.Content() to resolve ~/ paths *@
+                    <img class="icon-inline" src="@Url.Content(skill.CustomIconPath)" alt="@skill.Name" />
+                }
+                else
+                {
+                    <i class="bi bi-code-slash"></i>
+                }
+                <span>@skill.Name</span>
+            </div>
+        }
         
-        @* --- Version Control --- *@
-        <div class="tool-item">
-            <i class="bi bi-git"></i>
-            <span>Git</span>
-        </div>
-        
-        <div class="tool-item">
-            <i class="bi bi-github"></i>
-            <span>GitHub</span>
-        </div>
-
-        @* --- IDEs/Editors --- *@
-        <div class="tool-item">
-            <img class="icon-inline" src="~/images/vs.png" alt="Visual Studio" />
-            <span>Visual Studio</span>
-        </div>
-
-        @* --- Languages --- *@
-        <div class="tool-item">
-            <img class="icon-inline" src="~/images/c.png" alt="C" />
-            <span>C</span>
-        </div>
-
-        <div class="tool-item">
-            <i class="bi bi-filetype-cs"></i>
-            <span>C#</span>
-        </div>
-
-        <div class="tool-item">
-            <i class="bi bi-filetype-java"></i>
-            <span>Java</span>
-        </div>
-
-        <div class="tool-item">
-            <i class="bi bi-filetype-js"></i>
-            <span>JavaScript</span>
-        </div>
-
-        <div class="tool-item">
-            <img class="icon-inline" src="~/images/lua.png" alt="Lua" />
-            <span>Lua</span>
-        </div>
-
-        <div class="tool-item">
-            <i class="bi bi-filetype-py"></i>
-            <span>Python</span>
-        </div>
-
-        <div class="tool-item">
-            <i class="bi bi-filetype-tsx"></i>
-            <span>TypeScript</span>
-        </div>
-
-        @* --- Databases --- *@
-        <div class="tool-item">
-            <i class="bi bi-database"></i>
-            <span>SQL Server</span>
-        </div>
-
-        @* --- Frameworks --- *@
-        <div class="tool-item">
-            <i class="bi bi-code-slash"></i>
-            <span>ASP.NET Core</span>
-        </div>
-
-        <div class="tool-item">
-            <img class="icon-inline" src="~/images/react.png" alt="React" />
-            <span>React</span>
-        </div>
-
-        <div class="tool-item">
-            <i class="bi bi-code-slash"></i>
-            <span>Next.js</span>
-        </div>
-
-        @* --- Game Dev --- *@
-        <div class="tool-item">
-            <img class="icon-inline" src="~/images/roblox-logo.png" alt="Roblox Studio" />
-            <span>Roblox Studio</span>
-        </div>
-        
+        @* Show message if no skills *@
+        @if (!Model.Skills.Any())
+        {
+            <p class="text-muted">No tools configured yet.</p>
+        }
     </div>
 </section>
 

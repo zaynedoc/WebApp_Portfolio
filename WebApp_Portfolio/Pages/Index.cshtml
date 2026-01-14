@@ -39,39 +39,68 @@
     </div>
 </section>
 
-@* ===== SKILLS SECTION - NOW DYNAMIC! ===== *@
+@* ===== SKILLS SECTION - NOW DYNAMIC WITH INFINITE SCROLL! ===== *@
 <section class="skills-section">
     <h2>Skills & Technologies</h2>
     
-    <div class="skills-grid">
-        @* 
-            DYNAMIC SKILLS FROM DATABASE
-            Loop through Model.Skills which is loaded from the database.
-            Skills are sorted by YearStarted (newest first) in the service.
-        *@
-        @foreach (var skill in Model.Skills)
-        {
-            <div class="skill-card">
-                @* 
-                    Check if icon is Bootstrap Icon or custom image
-                    HasBootstrapIcon returns true if IconClass is set
-                *@
-                @if (skill.HasBootstrapIcon)
+    @* 
+        INFINITE SCROLLING CONTAINER
+        - skills-scroll-wrapper: Contains the fade overlays
+        - skills-scroll-track: The scrolling container
+        - We duplicate the skills list to create seamless infinite loop
+    *@
+    <div class="skills-scroll-wrapper">
+        @* Left fade overlay *@
+        <div class="skills-fade skills-fade-left"></div>
+        
+        <div class="skills-scroll-track">
+            @* First set of skills *@
+            <div class="skills-scroll-content">
+                @foreach (var skill in Model.Skills)
                 {
-                    <i class="@skill.GetFullIconClass()"></i>
+                    <div class="skill-card">
+                        @if (skill.HasBootstrapIcon)
+                        {
+                            <i class="@skill.GetFullIconClass()"></i>
+                        }
+                        else if (skill.HasCustomIcon)
+                        {
+                            <img src="@Url.Content(skill.CustomIconPath)" alt="@skill.Name" class="icon-inline" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-code-slash"></i>
+                        }
+                        <span>@skill.Name</span>
+                    </div>
                 }
-                else if (skill.HasCustomIcon)
-                {
-                    @* Use Url.Content() to resolve ~/ paths *@
-                    <img src="@Url.Content(skill.CustomIconPath)" alt="@skill.Name" class="icon-inline" />
-                }
-                else
-                {
-                    <i class="bi bi-code-slash"></i>
-                }
-                <span>@skill.Name</span>
             </div>
-        }
+            
+            @* Duplicate set for seamless infinite scroll loop *@
+            <div class="skills-scroll-content" aria-hidden="true">
+                @foreach (var skill in Model.Skills)
+                {
+                    <div class="skill-card">
+                        @if (skill.HasBootstrapIcon)
+                        {
+                            <i class="@skill.GetFullIconClass()"></i>
+                        }
+                        else if (skill.HasCustomIcon)
+                        {
+                            <img src="@Url.Content(skill.CustomIconPath)" alt="@skill.Name" class="icon-inline" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-code-slash"></i>
+                        }
+                        <span>@skill.Name</span>
+                    </div>
+                }
+            </div>
+        </div>
+        
+        @* Right fade overlay *@
+        <div class="skills-fade skills-fade-right"></div>
     </div>
 </section>
 
