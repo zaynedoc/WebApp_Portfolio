@@ -1,0 +1,330 @@
+@page
+@model WebApp_Portfolio.Pages.Admin.Blog.IndexModel
+@{
+    ViewData["Title"] = "Manage Blog Posts";
+}
+
+<div class="admin-blog-list">
+    <div class="page-header">
+        <h1 class="page-title">Manage Blog Posts</h1>
+    </div>
+    
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <a asp-page="/Admin/Index">Dashboard</a>
+        <span class="separator">/</span>
+        <span>Blog Posts</span>
+    </nav>
+    
+    <!-- Messages -->
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle"></i> @Model.SuccessMessage
+        </div>
+    }
+    
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-error">
+            <i class="bi bi-exclamation-circle"></i> @Model.ErrorMessage
+        </div>
+    }
+    
+    <!-- Blog Posts Table -->
+    @if (Model.BlogPosts.Any())
+    {
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var post in Model.BlogPosts)
+                    {
+                        <tr>
+                            <td>
+                                <div class="post-title">@post.Title</div>
+                                <div class="post-slug">/@post.Slug</div>
+                            </td>
+                            <td>
+                                @if (post.IsPublished)
+                                {
+                                    <span class="status-badge published">
+                                        <i class="bi bi-check-circle"></i> Published
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge draft">
+                                        <i class="bi bi-pencil"></i> Draft
+                                    </span>
+                                }
+                            </td>
+                            <td class="date-cell">
+                                @post.CreatedAt.ToString("MMM d, yyyy")
+                            </td>
+                            <td class="actions-cell">
+                                <div class="action-buttons">
+                                    <a asp-page="/Admin/Blog/Edit" asp-route-id="@post.Id" 
+                                       class="btn-icon" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    
+                                    <form method="post" asp-page-handler="TogglePublish" asp-route-id="@post.Id" 
+                                          style="display: inline;">
+                                        <button type="submit" class="btn-icon" 
+                                                title="@(post.IsPublished ? "Unpublish" : "Publish")">
+                                            <i class="bi @(post.IsPublished ? "bi-eye-slash" : "bi-eye")"></i>
+                                        </button>
+                                    </form>
+                                    
+                                    <a asp-page="/Admin/Blog/Delete" asp-route-id="@post.Id" 
+                                       class="btn-icon btn-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-journal-x"></i>
+            <h3>No blog posts yet</h3>
+            <p>Create your first blog post to get started.</p>
+            <a asp-page="/Admin/Blog/Create" class="btn-primary">
+                <i class="bi bi-plus-circle"></i> Create Post
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    .admin-blog-list {
+        width: 100%;
+        max-width: 800px;
+    }
+    
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .page-title {
+        font-size: 1.75rem;
+        margin: 0;
+        color: var(--text-primary);
+    }
+    
+    .page-title i {
+        color: var(--accent-primary);
+    }
+    
+    .breadcrumb-nav {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-nav a {
+        color: var(--accent-primary);
+        text-decoration: none;
+    }
+    
+    .breadcrumb-nav a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .breadcrumb-nav .separator {
+        margin: 0 0.5rem;
+    }
+    
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        background: var(--accent-primary);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px);
+        color: #fff;
+    }
+    
+    .alert {
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .alert-success {
+        background: rgba(40, 167, 69, 0.15);
+        border: 1px solid rgba(40, 167, 69, 0.3);
+        color: #28a745;
+    }
+    
+    .alert-error {
+        background: rgba(220, 53, 69, 0.15);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #dc3545;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+    }
+    
+    .admin-table th,
+    .admin-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .admin-table th {
+        background: rgba(0, 0, 0, 0.2);
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .admin-table tbody tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+    }
+    
+    .admin-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .post-title {
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+    
+    .post-slug {
+        font-size: 0.85rem;
+        font-family: monospace;
+        color: var(--text-muted);
+    }
+    
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .status-badge.published {
+        background: rgba(40, 167, 69, 0.15);
+        color: #28a745;
+    }
+    
+    .status-badge.draft {
+        background: rgba(255, 193, 7, 0.15);
+        color: #ffc107;
+    }
+    
+    .date-cell {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+    
+    .actions-cell {
+        white-space: nowrap;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .btn-icon {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-icon:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--accent-primary);
+        color: var(--accent-primary);
+    }
+    
+    .btn-icon.btn-danger:hover {
+        border-color: #dc3545;
+        color: #dc3545;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+    }
+    
+    .empty-state i {
+        font-size: 4rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+    }
+    
+    .empty-state h3 {
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .empty-state p {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+</style>

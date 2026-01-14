@@ -77,6 +77,13 @@ namespace WebApp_Portfolio.Models
         public bool IsRead { get; set; } = false;
 
         /*
+         * IS IMPORTANT - Has the message been marked as important?
+         * 
+         * Allows you to flag important messages for follow-up.
+         */
+        public bool IsImportant { get; set; } = false;
+
+        /*
          * IS REPLIED - Have you responded to this message?
          * 
          * Helps track which messages still need a response.

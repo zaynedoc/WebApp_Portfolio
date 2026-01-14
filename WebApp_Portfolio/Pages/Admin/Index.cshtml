@@ -1,0 +1,189 @@
+@page
+@model WebApp_Portfolio.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-dashboard">
+    <h1 class="page-title">Admin Dashboard</h1>
+    
+    <p class="welcome-text">Welcome back! Here's an overview of your portfolio content:</p>
+    
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-journal-text"></i>
+            </div>
+            <div class="stat-content">
+                <h3>@Model.TotalBlogPosts</h3>
+                <p>Total Blog Posts</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-folder"></i>
+            </div>
+            <div class="stat-content">
+                <h3>@Model.TotalProjects</h3>
+                <p>Projects</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-envelope"></i>
+            </div>
+            <div class="stat-content">
+                <h3>@Model.UnreadMessages</h3>
+                <p>Unread Mail</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <h2 class="section-title">Quick Actions</h2>
+    
+    <div class="quick-actions">
+        <a asp-page="/Admin/Blog/Index" class="action-card">
+            <i class="bi bi-journal-text"></i>
+            <span>Manage Blog Posts</span>
+        </a>
+        
+        <a asp-page="/Admin/Blog/Create" class="action-card">
+            <i class="bi bi-plus-circle"></i>
+            <span>New Blog Post</span>
+        </a>
+        
+        <a asp-page="/Admin/Mail/Index" class="action-card">
+            <i class="bi bi-envelope"></i>
+            <span>Manage Mail</span>
+            @if (Model.UnreadMessages > 0)
+            {
+                <span class="badge">@Model.UnreadMessages</span>
+            }
+        </a>
+    </div>
+</div>
+
+<style>
+    .admin-dashboard {
+        width: 100%;
+        max-width: 800px;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+    }
+    
+    .page-title i {
+        color: var(--accent-primary);
+    }
+    
+    .welcome-text {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+    
+    .stat-card {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border: 1px solid var(--border-color);
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        background: var(--accent-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #fff;
+    }
+    
+    .stat-content h3 {
+        font-size: 1.75rem;
+        margin: 0;
+        color: var(--text-primary);
+    }
+    
+    .stat-content p {
+        margin: 0;
+        color: var(--text-secondary);
+    }
+    
+    .stat-content small {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+    
+    .section-title {
+        font-size: 1.25rem;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+    
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .action-card {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        text-align: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .action-card:hover {
+        border-color: var(--accent-primary);
+        transform: translateY(-3px);
+        color: var(--accent-hover);
+    }
+    
+    .action-card i {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--accent-primary);
+    }
+    
+    .action-card span {
+        font-weight: 500;
+    }
+    
+    .action-card .badge {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background: var(--accent-primary);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.2rem 0.5rem;
+        border-radius: 10px;
+        min-width: 20px;
+    }
+</style>

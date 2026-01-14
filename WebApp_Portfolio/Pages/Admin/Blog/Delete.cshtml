@@ -1,0 +1,220 @@
+@page "{id:int}"
+@model WebApp_Portfolio.Pages.Admin.Blog.DeleteModel
+@{
+    ViewData["Title"] = "Delete Blog Post";
+}
+
+<div class="admin-delete">
+    <div class="page-header">
+        <h1 class="page-title">Delete Blog Post</h1>
+    </div>
+    
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <a asp-page="/Admin/Index">Dashboard</a>
+        <span class="separator">/</span>
+        <a asp-page="/Admin/Blog/Index">Blog Posts</a>
+        <span class="separator">/</span>
+        <span>Delete</span>
+    </nav>
+    
+    @if (Model.BlogPost != null)
+    {
+        <div class="delete-card">
+            <div class="warning-icon">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            
+            <h2>Are you sure you want to delete this post?</h2>
+            <p class="warning-text">This action cannot be undone. The following post will be permanently deleted:</p>
+            
+            <div class="post-preview">
+                <h3>@Model.BlogPost.Title</h3>
+                <p class="excerpt">@Model.BlogPost.Excerpt</p>
+                <div class="meta">
+                    <span><i class="bi bi-person"></i> @Model.BlogPost.Author</span>
+                    <span><i class="bi bi-calendar"></i> @Model.BlogPost.CreatedAt.ToString("MMM d, yyyy")</span>
+                    <span>
+                        @if (Model.BlogPost.IsPublished)
+                        {
+                            <i class="bi bi-check-circle text-success"></i> <span>Published</span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-pencil text-warning"></i> <span>Draft</span>
+                        }
+                    </span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <form method="post" asp-route-id="@Model.BlogPost.Id">
+                    <button type="submit" class="btn-danger">
+                        <i class="bi bi-trash"></i> Yes, Delete Post
+                    </button>
+                </form>
+                <a asp-page="/Admin/Blog/Index" class="btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .admin-delete {
+        width: 100%;
+        max-width: 800px;
+    }
+    
+    .page-header {
+        margin-bottom: 0.5rem;
+    }
+    
+    .page-title {
+        font-size: 1.75rem;
+        margin: 0;
+        color: var(--text-primary);
+    }
+    
+    .page-title i {
+        color: #dc3545;
+    }
+    
+    .breadcrumb-nav {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-nav a {
+        color: var(--accent-primary);
+        text-decoration: none;
+    }
+    
+    .breadcrumb-nav a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .breadcrumb-nav .separator {
+        margin: 0 0.5rem;
+    }
+    
+    .delete-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .warning-icon {
+        font-size: 4rem;
+        color: #ffc107;
+        margin-bottom: 1rem;
+    }
+    
+    .delete-card h2 {
+        color: var(--text-primary);
+        margin: 0 0 0.5rem 0;
+        font-size: 1.5rem;
+    }
+    
+    .warning-text {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    .post-preview {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        padding: 1.25rem;
+        text-align: left;
+        margin-bottom: 1.5rem;
+    }
+    
+    .post-preview h3 {
+        color: var(--text-primary);
+        margin: 0 0 0.5rem 0;
+        font-size: 1.1rem;
+    }
+    
+    .post-preview .excerpt {
+        color: var(--text-secondary);
+        margin: 0 0 1rem 0;
+        font-size: 0.9rem;
+    }
+    
+    .post-preview .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+    
+    .post-preview .meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    
+    .text-success {
+        color: #28a745;
+    }
+    
+    .text-warning {
+        color: #ffc107;
+    }
+    
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .btn-danger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        background: #dc3545;
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-danger:hover {
+        background: #c82333;
+        transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.5rem;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+    }
+</style>

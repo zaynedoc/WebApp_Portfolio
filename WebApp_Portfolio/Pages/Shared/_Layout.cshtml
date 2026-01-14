@@ -52,8 +52,12 @@
             @* This is where each page's content appears *@
             @RenderBody()
             
-            @* "Got Questions?" footer appears on every page *@
-            <partial name="_GotQuestions" />
+            @* "Got Questions?" footer appears on every page, but Contact page *@
+            @if (!string.Equals((string?)ViewData["Title"], "Contact", StringComparison.Ordinal))
+            {
+                <partial name="_GotQuestions" />
+            }
+            
             
         </main>
         

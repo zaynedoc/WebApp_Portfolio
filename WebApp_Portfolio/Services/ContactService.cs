@@ -97,5 +97,37 @@ namespace WebApp_Portfolio.Services
                 await _context.SaveChangesAsync();
             }
         }
+
+        /*
+         * MarkAsImportantAsync - Toggle the important status of a message
+         */
+        public async Task MarkAsImportantAsync(int id, bool isImportant)
+        {
+            var message = await _context.ContactMessages.FindAsync(id);
+            if (message != null)
+            {
+                message.IsImportant = isImportant;
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        /*
+         * GetMessageByIdAsync - Get a single message by ID
+         */
+        public async Task<ContactMessage?> GetMessageByIdAsync(int id)
+        {
+            return await _context.ContactMessages.FindAsync(id);
+        }
+
+        /*
+         * GetImportantMessagesAsync - Get all messages marked as important
+         */
+        public async Task<List<ContactMessage>> GetImportantMessagesAsync()
+        {
+            return await _context.ContactMessages
+                .Where(m => m.IsImportant)
+                .OrderByDescending(m => m.SubmittedAt)
+                .ToListAsync();
+        }
     }
 }
