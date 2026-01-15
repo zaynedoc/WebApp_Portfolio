@@ -1659,7 +1659,7 @@ a:hover .icon-inline {
    ============================================
 */
 .got-questions {
-    margin-top: 4rem;
+    margin-top: 2rem;
     padding: 2rem;
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
