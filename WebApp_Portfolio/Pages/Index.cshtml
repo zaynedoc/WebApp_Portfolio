@@ -17,8 +17,7 @@
         </p>
         
         <p class="hero-description">
-            I'm always excited in building software solutions and learning new technologies.
-            Currently focusing on ASP.NET Core with Razor Pages and Atlassian product automation with Groovy.
+            Welcome to my personal website! Explore as you please.
         </p>
         
         <div class="hero-buttons">
@@ -31,7 +30,6 @@
 
 <section class="skills-section">
     <h2>Skills & Technologies</h2>
-    
     <div class="skills-scroll-wrapper">
         <div class="skills-scroll-track">
             <div class="skills-scroll-content">
@@ -82,7 +80,7 @@
 <section class="projects-preview">
     <div class="section-header">
         <h2>Recent Projects</h2>
-        <a asp-page="/Projects" class="see-all-link">View All Projects →</a>
+        <a asp-page="/Projects" class="see-all-link">Explore All Projects <i class="bi bi-arrow-right"></i></a>
     </div>
     
     <div class="projects-scroll-wrapper">
@@ -154,20 +152,21 @@
 <section class="blog-preview">
     <div class="section-header">
         <h2>Latest Posts</h2>
-        <a asp-page="/Blog" class="see-all-link">View All Posts →</a>
+        <a asp-page="/Blog" class="see-all-link">Browse All Posts <i class="bi bi-arrow-right"></i></a>
     </div>
     
     <div class="blog-list">
         @foreach (var post in Model.RecentPosts)
         {
-            <article class="blog-card">
-                <div class="blog-meta">
-                    <span class="blog-date">@post.GetFormattedDate()</span>
-                </div>
-                <h3>@post.Title</h3>
-                <p>@post.Excerpt</p>
-                <a asp-page="/BlogPost" asp-route-slug="@post.Slug" class="read-more">Read →</a>
-            </article>
+            <a asp-page="/BlogPost" asp-route-slug="@post.Slug" class="blog-card-link">
+                <article class="blog-card">
+                    <div class="blog-meta">
+                        <span class="blog-date">@post.GetFormattedDate()</span>
+                    </div>
+                    <h3>@post.Title</h3>
+                    <p>@post.Excerpt</p>
+                </article>
+            </a>
         }
         
         @if (!Model.RecentPosts.Any())

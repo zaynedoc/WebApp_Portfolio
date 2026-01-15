@@ -19,24 +19,50 @@
         </div>
     </div>
     
-    @* Bio paragraphs below the hero *@
-    <div class="about-bio">
-        <p>
-            I'm a student at UCF with aspirations in becoming a software engineer, 
-            helping to create efficient and user-friendly applications. Right now, 
-            I'm focused on learning web development with ASP.NET Core and C#, as 
-            well as utilizing Groovy scripting for Jira and Confluence Cloud automation.
-        </p>
-        <p>
-            Ever since elementary school, I've had a great interest in the learning
-            process in using software to create games and applications as a medium
-            of expressing my creativity. This portfolio is one of my current learning
-            projects, helping me practice creating pages with ASP.NET Core MVC and 
-            managing a SQL database on Azure.
-        </p>
-        <p>
-            When I'm not coding, you can find me in the gym or on UCF campus.
-        </p>
+    @* Bio section - styled as cards with icons for visual interest *@
+    <div class="about-bio-cards">
+        <div class="bio-card">
+            <div class="bio-card-icon">
+                <i class="bi bi-rocket-takeoff"></i>
+            </div>
+            <div class="bio-card-content">
+                <h3>Current Focus</h3>
+                <p>
+                    I'm a student at UCF with aspirations in becoming a software engineer, 
+                    helping to create efficient and user-friendly applications. Right now, 
+                    I'm focused on learning web development with ASP.NET Core and C#, as 
+                    well as utilizing Groovy scripting for Jira and Confluence Cloud automation.
+                </p>
+            </div>
+        </div>
+
+        <div class="bio-card">
+            <div class="bio-card-icon">
+                <i class="bi bi-lightbulb"></i>
+            </div>
+            <div class="bio-card-content">
+                <h3>My Journey</h3>
+                <p>
+                    Ever since elementary school, I've had a great interest in the learning
+                    process in using software to create games and applications as a medium
+                    of expressing my creativity. This portfolio is one of my current learning
+                    projects, helping me practice creating pages with ASP.NET Core MVC and 
+                    managing a SQL database on Azure.
+                </p>
+            </div>
+        </div>
+
+        <div class="bio-card">
+            <div class="bio-card-icon">
+                <i class="bi bi-person-arms-up"></i>
+            </div>
+            <div class="bio-card-content">
+                <h3>Beyond Code</h3>
+                <p>
+                    When I'm not coding, you can find me in the gym or on UCF campus.
+                </p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -105,36 +131,36 @@
 
     <div class="education-list">
         <div class="education-item">
-            <div class="education-header">
-                <h3>
-                    <img class="icon-inline" src="~/images/adobe.png" alt="Adobe" />
-                    Adobe
-                </h3>
-                <span class="education-date">2022</span>
+            <div class="education-info">
+                <img class="icon-inline" src="~/images/adobe.png" alt="Adobe" />
+                <div class="education-details">
+                    <span class="education-name">Adobe</span>
+                    <span class="education-description">After Effects, Dimension, Photoshop, and Premiere Pro</span>
+                </div>
             </div>
-            <p>After Effects, Dimension, Photoshop, and Premiere Pro </p>
+            <span class="education-date">2022</span>
         </div>
 
         <div class="education-item">
-            <div class="education-header">
-                <h3>
-                    <img class="icon-inline" src="~/images/atlassian.png" alt="Atlassian" />
-                    Atlassian
-                </h3>
-                <span class="education-date">2025</span>
+            <div class="education-info">
+                <img class="icon-inline" src="~/images/atlassian.png" alt="Atlassian" />
+                <div class="education-details">
+                    <span class="education-name">Atlassian</span>
+                    <span class="education-description">Confluence, Jira, and ScriptRunner</span>
+                </div>
             </div>
-            <p>Confluence, Jira, and ScriptRunner</p>
+            <span class="education-date">2025</span>
         </div>
 
         <div class="education-item">
-            <div class="education-header">
-                <h3>
-                    <i class="bi bi-microsoft"></i>
-                    Microsoft
-                </h3>
-                <span class="education-date">2018</span>
+            <div class="education-info">
+                <i class="bi bi-microsoft"></i>
+                <div class="education-details">
+                    <span class="education-name">Microsoft</span>
+                    <span class="education-description">Excel, Form, PowerPoint, Visio, and Word</span>
+                </div>
             </div>
-            <p>Excel, Form, PowerPoint, Visio, and Word</p>
+            <span class="education-date">2018</span>
         </div>
     </div>
 </section>
@@ -145,38 +171,47 @@
     <div class="education-list">
         
         <div class="education-item">
-            <div class="education-header">
-                <h3>University of Central Florida</h3>
-                <span class="education-date">2024 - Present</span>
+            <div class="education-info">
+                <i class="bi bi-mortarboard"></i>
+                <div class="education-details">
+                    <span class="education-name">University of Central Florida</span>
+                    <span class="education-description">Information Technology, B.S. · Cybersecurity, Minor</span>
+                </div>
             </div>
-            <p>Information Technology, B.S.</p>
-            <p>Cybersecurity, Minor</p>
+            <span class="education-date">2024 - Present</span>
         </div>
 
         <div class="education-item">
-            <div class="education-header">
-                <h3>Knights Hacks</h3>
-                <span class="education-date">2025 - Present</span>
+            <div class="education-info">
+                <i class="bi bi-code-slash"></i>
+                <div class="education-details">
+                    <span class="education-name">Knights Hacks</span>
+                    <span class="education-description">General Student Member · Hackathons and Workshops</span>
+                </div>
             </div>
-            <p>General Student Member</p>
-            <p>Hackathons and Workshops</p>
+            <span class="education-date">2025 - Present</span>
         </div>
 
         <div class="education-item">
-            <div class="education-header">
-                <h3>VASA Philanthropy</h3>
-                <span class="education-date">2025 - Present</span>
+            <div class="education-info">
+                <i class="bi bi-people"></i>
+                <div class="education-details">
+                    <span class="education-name">VASA Philanthropy</span>
+                    <span class="education-description">Vietnamese-American Student Association · Philanthropy Committee</span>
+                </div>
             </div>
-            <p>General Student Member</p>
-            <p>Philanthropy Committee of the Vietnamese-American Student Assocation</p>
+            <span class="education-date">2025 - Present</span>
         </div>
         
         <div class="education-item">
-            <div class="education-header">
-                <h3>Self-Learning</h3>
-                <span class="education-date">Ongoing</span>
+            <div class="education-info">
+                <i class="bi bi-book"></i>
+                <div class="education-details">
+                    <span class="education-name">Self-Learning</span>
+                    <span class="education-description">Microsoft Learn, Codecademy, Documentation Reading, Building Projects</span>
+                </div>
             </div>
-            <p>Microsoft Learn, Codecademy, Documentation Reading, Building Projects</p>
+            <span class="education-date">Ongoing</span>
         </div>
         
     </div>

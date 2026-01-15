@@ -36,8 +36,8 @@
     
     /* Text colors */
     --text-primary: #ffffff;       /* Main text - white */
-    --text-secondary: #a0a0a0;     /* Muted text - gray */
-    --text-muted: #666666;         /* Very muted text */
+    --text-secondary: #b8b8b8;     /* Muted text - lighter gray for better readability */
+    --text-muted: #888888;         /* Very muted text - brightened for readability */
     
     /* Accent colors */
     --accent-primary: #6800FD;     /* Blourple - links, buttons */
@@ -51,6 +51,11 @@
     
     /* Border colors */
     --border-color: rgba(100, 80, 140, 0.3);  /* Subtle purple-tinted borders */
+    
+    /* Drop shadow for cards and elements */
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --card-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.5);
+    --text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     
     /* Spacing */
     --sidebar-width: 280px;        /* Fixed sidebar width */
@@ -355,6 +360,14 @@ section {
     margin-bottom: 3rem;
 }
 
+/* Add subtle text shadow to main content paragraphs for readability */
+.main-content p,
+.hero-description,
+.page-description,
+.about-bio p {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
 .page-header {
     margin-bottom: 2rem;
 }
@@ -383,12 +396,16 @@ section {
 .see-all-link {
     font-size: 0.875rem;
     color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: all 0.2s ease;
 }
 
 .see-all-link:hover {
-    color: var(--text-primary);
+    color: var(--accent-primary);
+    gap: 0.5rem;
 }
-
 
 /* ============================================
    6. COMPONENTS
@@ -410,24 +427,23 @@ section {
 }
 
 .btn-primary {
-    background-color: var(--text-primary);
-    color: var(--bg-primary);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
     cursor: pointer;
+    box-shadow: var(--card-shadow);
 }
 
 .btn-primary:hover {
-    background-color: var(--text-secondary);
-    color: var(--bg-primary);
-}
-
-.btn-outline {
-    background-color: transparent;
-    color: var(--text-primary);
-    border: 1px solid var(--border-color);
-}
-
-.btn-outline:hover {
     background-color: var(--bg-tertiary);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.98);
 }
 
 /* --- CARDS --- */
@@ -439,6 +455,7 @@ section {
     border-radius: var(--radius-md);
     overflow: hidden;
     transition: all 0.2s ease;
+    box-shadow: var(--card-shadow);
 }
 
 .project-card:hover,
@@ -446,6 +463,7 @@ section {
 .blog-card-full:hover {
     border-color: var(--text-muted);
     transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover);
 }
 
 /* ========================================
@@ -514,7 +532,7 @@ section {
 
 .project-description {
     font-size: 0.875rem;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     margin-bottom: 1rem;
 }
 
@@ -558,6 +576,7 @@ section {
 
 .blog-card {
     padding: 1.25rem;
+    cursor: pointer;
 }
 
 .blog-card h3 {
@@ -576,22 +595,30 @@ section {
 
 .blog-card p {
     font-size: 0.875rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0;
 }
 
-.read-more {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+/* Blog card link wrapper - makes entire card clickable */
+.blog-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
 }
 
-.read-more:hover {
-    color: var(--text-primary);
+.blog-card-link:hover {
+    color: inherit;
+}
+
+.blog-card-link .blog-card,
+.blog-card-link .blog-card-full {
+    cursor: pointer;
 }
 
 .blog-card-full {
     display: grid;
     grid-template-columns: 200px 1fr;
     gap: 0;
+    cursor: pointer;
 }
 
 .blog-card-full .blog-image img {
@@ -602,6 +629,10 @@ section {
 
 .blog-card-full .blog-content {
     padding: 1.5rem;
+}
+
+.blog-card-full .blog-content p {
+    margin-bottom: 0;
 }
 
 .blog-card-full h2 {
@@ -631,12 +662,14 @@ section {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--card-shadow);
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--accent-primary);
+    box-shadow: var(--card-shadow), 0 0 0 2px rgba(104, 0, 253, 0.2);
 }
 
 .form-control::placeholder {
@@ -678,18 +711,15 @@ textarea.form-control {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     text-align: center;
-    flex-shrink: 0;               /* Prevent shrinking in scroll container */
-    min-width: 120px;             /* Ensure consistent size in scroll */
+    flex-shrink: 0;
+    min-width: 120px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
 }
 
-.skill-card i {
-    font-size: 1.5rem;
-    color: var(--text-secondary);
-}
-
-.skill-card span {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+.skill-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
 }
 
 /* ============================================
@@ -871,6 +901,7 @@ textarea.form-control {
     border: 1px solid var(--border-color);
     border-radius: 50%;
     color: var(--text-secondary);
+    box-shadow: var(--card-shadow);
     
     /* Interaction */
     cursor: pointer;
@@ -887,6 +918,7 @@ textarea.form-control {
     border-color: var(--accent-primary);
     color: var(--accent-primary);
     transform: translateY(-50%) scale(1.1);
+    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
 }
 
 .projects-scroll-btn:active {
@@ -913,7 +945,7 @@ textarea.form-control {
 }
 
 
-# ============================================
+/* ============================================
    7. PAGE-SPECIFIC STYLES
    ============================================
 
@@ -994,6 +1026,57 @@ textarea.form-control {
     line-height: 1.7;
 }
 
+/* About Bio Cards - Visual interest for bio section */
+.about-bio-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.bio-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+
+.bio-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
+}
+
+.bio-card-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+}
+
+.bio-card-content h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.bio-card-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
 /* Legacy support - remove old styles */
 .about-header {
     display: grid;
@@ -1027,6 +1110,13 @@ textarea.form-control {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+
+.service-item:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
 }
 
 .service-info {
@@ -1063,6 +1153,13 @@ textarea.form-control {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+
+.tool-item:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
 }
 
 .tool-item i {
@@ -1075,312 +1172,228 @@ textarea.form-control {
     font-size: 0.875rem;
 }
 
-/* Education Section */
-.education-list {
+/* ============================================
+   INFINITE SCROLLING SKILLS (Home Page)
+   ============================================
+   Creates a horizontally scrolling skills section
+   with fade effects on left/right edges using CSS masks.
+*/
+
+/*
+ * WRAPPER - Contains the scroll track
+ * Uses CSS mask for seamless edge fading that works with any background
+ */
+.skills-scroll-wrapper {
+    position: relative;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+    
+    /* CSS Mask for seamless edge fading */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+    );
+}
+
+/*
+ * SCROLL TRACK - The container that scrolls horizontally
+ * Uses CSS animation for smooth infinite scroll
+ */
+.skills-scroll-track {
     display: flex;
-    flex-direction: column;
+    width: max-content;
+    animation: scroll-skills 30s linear infinite;
+}
+
+/*
+ * SCROLL CONTENT - Each set of skills (we have 2 for seamless loop)
+ * Flex layout with gap for spacing between cards
+ */
+.skills-scroll-content {
+    display: flex;
     gap: 1rem;
+    padding-right: 1rem;          /* Gap between duplicate sets */
 }
 
-.education-item {
-    padding: 1.25rem;
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
+/*
+ * KEYFRAME ANIMATION - Scrolls the track by exactly 50%
+ * Since we have 2 identical sets, scrolling 50% creates seamless loop
+ */
+@keyframes scroll-skills {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
-.education-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
+/*
+ * PAUSE ON HOVER - Better UX for reading skill names
+ */
+.skills-scroll-wrapper:hover .skills-scroll-track {
+    animation-play-state: paused;
 }
 
-.education-header h3 {
-    margin: 0;
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;           /* Space between icon and text */
-}
+/* ============================================
+   HORIZONTAL SCROLLING PROJECTS (Home Page)
+   ============================================
+   Creates a horizontally scrollable projects section
+   with fade effects on left/right edges using CSS masks.
+   User scrolls manually (no auto-scroll).
+*/
 
-/* Icons inside education headers (for Software Products section) */
-.education-header h3 .icon-inline {
-    width: 1.25rem;
-    height: 1.25rem;
-    filter: grayscale(100%) brightness(1.5);
-    opacity: 0.85;
-}
-
-.education-header h3 i {
-    font-size: 1.25rem;
-    color: var(--text-secondary);
-}
-
-.education-date {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-}
-
-.education-item p {
-    margin: 0;
-    font-size: 0.875rem;
-}
-
-
-/* Contact Page */
-.contact-info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
-
-.contact-info-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem;
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-}
-
-.contact-info-item i {
-    font-size: 1.5rem;
-    color: var(--text-secondary);
-}
-
-.contact-info-item .label {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-bottom: 0.25rem;
-}
-
-.contact-info-item a,
-.contact-info-item span {
-    font-size: 0.875rem;
-    color: var(--text-primary);
-}
-
-.contact-form {
-    max-width: 500px;
+/*
+ * WRAPPER - Contains the scroll track and scroll buttons
+ * Position: relative to allow absolute positioning of buttons
+ */
+.projects-scroll-wrapper {
+    position: relative;
+    max-width: 800px;
     margin: 0 auto;
 }
 
-/* Got Questions Footer */
-.got-questions {
-    margin-top: 4rem;
-    padding: 2rem;
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-}
-
-.got-questions h3 {
-    margin-bottom: 0.5rem;
-}
-
-.got-questions > p {
-    margin-bottom: 1.5rem;
-}
-
-.contact-methods {
+/*
+ * SCROLL TRACK - The scrollable container with mask fade
+ * User scrolls horizontally (overflow-x: auto)
+ * Scrollbar is hidden for cleaner look
+ */
+.projects-scroll-track {
     display: flex;
-    flex-wrap: wrap;
     gap: 1.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0;            /* Padding for card hover effect */
+    scroll-behavior: smooth;
+    
+    /* CSS Mask for seamless edge fading */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+    
+    /* Hide scrollbar - Webkit browsers */
+    -ms-overflow-style: none;     /* IE and Edge */
+    scrollbar-width: none;        /* Firefox */
 }
 
-.contact-item {
+.projects-scroll-track::-webkit-scrollbar {
+    display: none;                /* Chrome, Safari, Opera */
+}
+
+/*
+ * PROJECT CARD SIZING - Fixed width for horizontal scroll
+ * Ensures cards are same size and don't stretch
+ * Width matches the original 2-column grid sizing (~380px each)
+ */
+.projects-scroll-track .project-card {
+    flex-shrink: 0;               /* Prevent shrinking */
+    width: 380px;                 /* Wider to match original grid size */
+}
+
+/*
+ * PROJECT CARD LINK - Wrapper for clickable cards
+ * Removes default link styling
+ */
+.project-card-link {
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0;
+}
+
+.project-card-link:hover {
+    color: inherit;
+}
+
+.project-card-link .project-card {
+    width: 380px;                 /* Match the non-linked card width */
+    cursor: pointer;
+}
+
+/*
+ * SCROLL BUTTONS - Discrete arrow buttons for scrolling projects
+ * Positioned on left/right edges, vertically centered
+ * Subtle styling that becomes more visible on hover
+ */
+.projects-scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;                  /* Above content */
+    
+    /* Sizing */
+    width: 40px;
+    height: 40px;
+    
+    /* Styling - subtle and discrete */
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
+    
+    /* Interaction */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    /* Center the icon */
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: center;
 }
 
-.contact-item i {
+.projects-scroll-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
+}
+
+.projects-scroll-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.projects-scroll-btn i {
     font-size: 1.25rem;
-    color: var(--text-secondary);
 }
 
-.contact-label {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--text-muted);
+.projects-scroll-btn-left {
+    left: -50px;                  /* Position outside wrapper */
 }
 
-.contact-item a {
-    font-size: 0.875rem;
+.projects-scroll-btn-right {
+    right: -50px;                 /* Position outside wrapper */
 }
 
-/* Alert Messages */
-.alert {
-    padding: 1rem 1.25rem;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.alert-success {
-    background-color: rgba(34, 197, 94, 0.1);
-    border: 1px solid rgba(34, 197, 94, 0.3);
-    color: #22c55e;
-}
-
-
- /* ============================================
-   8. UTILITY CLASSES
-   ============================================
-*/
-.mt-3 { margin-top: 1rem; }
-.mb-3 { margin-bottom: 1rem; }
-
-/*
- * INLINE ICON - For custom icons/logos not in Bootstrap Icons
- * Use with <img> tags to make them behave like font icons
- * Example: <img src="~/images/roblox-logo.svg" class="icon-inline" />
- */
-.icon-inline {
-    width: 1em;               /* Match surrounding text size */
-    height: 1em;
-    vertical-align: -0.125em; /* Align with text baseline */
-    display: inline-block;
-}
-
-/* Gray style for icon-inline in links (like project links) */
-a .icon-inline,
-.project-link .icon-inline {
-    filter: grayscale(100%) brightness(1.5);
-    transition: filter 0.2s ease;
-}
-
-/* On hover, show original colors or brighten */
-a:hover .icon-inline {
-    filter: grayscale(0%) brightness(1);
-}
-
-/*
- * TOOL ITEM ICONS - Make custom images match Bootstrap Icons style
- * Used in the "Tools & Technologies" section on About page
- */
-.tool-item .icon-inline {
-    width: 1.25rem;
-    height: 1.25rem;
-    filter: grayscale(100%) brightness(1.5);  /* Gray to match Bootstrap Icons */
-    opacity: 0.85;
-}
-
-/*
- * SERVICE ITEM ICONS - Make custom images match Bootstrap Icons style
- * Used in the "What I Do" section on About page
- */
-.service-info .icon-inline {
-    width: 1em;
-    height: 1em;
-    filter: grayscale(100%) brightness(1.5);  /* Gray to match Bootstrap Icons */
-    opacity: 0.85;
-    vertical-align: middle;
-}
-
-
- /* ============================================
-   9. RESPONSIVE DESIGN
-   ============================================
-   Adjust layout for smaller screens
-*/
-@media (max-width: 992px) {
-    .sidebar {
-        width: 240px;
-    }
-    
-    .main-content {
-        margin-left: 240px;
-    }
-    
-    :root {
-        --sidebar-width: 240px;
-    }
-}
-
+/* Hide buttons on mobile - touch scroll works naturally */
 @media (max-width: 768px) {
-    /* Stack sidebar on top for mobile */
-    .layout-container {
-        flex-direction: column;
-    }
-    
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-    }
-    
-    .sidebar-content {
-        padding: 1.5rem;
-    }
-    
-    .main-content {
-        margin-left: 0;
-        padding: 1.5rem;
-    }
-    
-    /* Adjust grids */
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .blog-card-full {
-        grid-template-columns: 1fr;
-    }
-    
-    .blog-card-full .blog-image img {
-        height: 200px;
-    }
-    
-    /* About page hero - stack on mobile */
-    .about-hero {
-        flex-direction: column-reverse;
-        text-align: center;
-    }
-    
-    .about-hero-text {
-        min-height: auto;
-        align-items: center;
-    }
-    
-    .about-hero-text h1 {
-        font-size: 2.25rem;
-    }
-    
-    .about-hero-text .subtitle {
-        font-size: 1.25rem;
-    }
-    
-    .about-image img {
-        width: 180px;
-        height: 180px;
-    }
-    
-    .hero-content h1 {
-        font-size: 2rem;
+    .projects-scroll-btn {
+        display: none;
     }
 }
 
-@media (max-width: 480px) {
-    .hero-buttons {
-        flex-direction: column;
-    }
-    
-    .contact-methods {
-        flex-direction: column;
-    }
-    
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
 
 /* ============================================
    AURORA TEXT - Color-shifting glow effect
@@ -1463,6 +1476,11 @@ a:hover .icon-inline {
 /* Bold headers styling */
 h1, h2 {
     font-weight: 700;
+    text-shadow: var(--text-shadow);
+}
+
+h3 {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 /* Sidebar toggle button */
@@ -1472,23 +1490,30 @@ h1, h2 {
     top: 50%;
     transform: translateY(-50%);
     z-index: 200;
-    width: 52px;
-    height: 52px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.04);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.2s ease;
+    box-shadow: var(--card-shadow);
 }
 
 .sidebar-toggle:hover {
-    color: var(--text-primary);
-    transform: translateY(-50%) scale(1.03);
-    box-shadow: 0 6px 20px rgba(100,0,253,0.12);
+    background: var(--bg-tertiary);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
+}
+
+.sidebar-toggle:active {
+    transform: translateY(-50%) scale(0.95);
 }
 
 /* transition variables for sidebar interactions */
@@ -1510,53 +1535,183 @@ h1, h2 {
     will-change: margin-left, transform;
 }
 
-/* ensure nav inside sidebar also eases (keeps visual smoothness) */
-.nav-menu {
-    transition: transform var(--sidebar-transition-duration) var(--sidebar-ease),
-                opacity var(--sidebar-transition-duration) var(--sidebar-ease);
-    will-change: transform, opacity;
+/* Education Section - Matches service-item styling */
+.education-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
-/* sidebar toggle button should move at same speed */
-.sidebar-toggle {
-    transition: left var(--sidebar-transition-duration) var(--sidebar-ease),
-                transform var(--sidebar-transition-duration) var(--sidebar-ease),
-                box-shadow var(--sidebar-transition-duration) var(--sidebar-ease);
+.education-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
 }
 
-.sidebar-toggle:hover {
+.education-item:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
+}
+
+.education-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.education-info i {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.education-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.education-name {
     color: var(--text-primary);
-    transform: translateY(-50%) scale(1.03);
-    box-shadow: 0 6px 20px rgba(100,0,253,0.12);
+    font-weight: 500;
 }
 
-/* when collapsing, give nav slight parallax but move at same speed */
-body.sidebar-collapsed .nav-menu {
-    transform: translateX(-8%);
-    opacity: 0.98;
+.education-description {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
 }
 
-body.sidebar-collapsed .sidebar {
-    transform: translateX(-100%);
-    opacity: 0;
+.education-date {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
 }
 
-body.sidebar-collapsed .main-content {
-    margin-left: 0 !important;
+/* ============================================
+   INLINE ICONS - Custom icons matching Bootstrap Icons
+   ============================================
+   Makes custom logo images (like Atlassian, Adobe) display 
+   at the same size as Bootstrap Icons with grayscale filter.
+*/
+
+.icon-inline {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    max-width: 1.25rem !important;
+    max-height: 1.25rem !important;
+    object-fit: contain;
+    vertical-align: middle;
+    display: inline-block;
+    flex-shrink: 0;
+    filter: grayscale(100%) brightness(1.5);
+    opacity: 0.85;
 }
 
-body.sidebar-collapsed .sidebar-toggle {
-    left: 8px;
+/* Gray style for icon-inline in links */
+a .icon-inline,
+.project-link .icon-inline {
+    filter: grayscale(100%) brightness(1.5);
+    transition: filter 0.2s ease;
 }
 
-/* Style the toggle icon a bit wider */
-.sidebar-toggle i {
-    font-size: 1.15rem;
+/* On hover, show original colors */
+a:hover .icon-inline {
+    filter: grayscale(0%) brightness(1);
 }
 
-/* Adapt toggle for small screens */
-@media (max-width: 992px) {
-    .sidebar-toggle {
-        left: 16px;
+/* Service info icons */
+.service-info .icon-inline {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    max-width: 1.25rem !important;
+    max-height: 1.25rem !important;
+    filter: grayscale(100%) brightness(1.5);
+    opacity: 0.85;
+}
+
+/* Tool item icons */
+.tool-item .icon-inline {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    max-width: 1.25rem !important;
+    max-height: 1.25rem !important;
+    filter: grayscale(100%) brightness(1.5);
+    opacity: 0.85;
+}
+
+/* Education info icons */
+.education-info .icon-inline {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    max-width: 1.25rem !important;
+    max-height: 1.25rem !important;
+    filter: grayscale(100%) brightness(1.5);
+    opacity: 0.85;
+}
+
+/* ============================================
+   GOT QUESTIONS FOOTER
+   ============================================
+*/
+.got-questions {
+    margin-top: 4rem;
+    padding: 2rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+
+.got-questions:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   CONTACT METHODS - Footer contact section
+   ============================================
+*/
+
+.contact-methods {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.contact-item i {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.contact-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.contact-item a {
+    font-size: 0.875rem;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 480px) {
+    .contact-methods {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
     }
 }

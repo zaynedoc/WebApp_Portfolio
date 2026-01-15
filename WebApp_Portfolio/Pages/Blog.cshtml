@@ -34,29 +34,26 @@
         *@
         @foreach (var post in Model.Posts)
         {
-            <article class="blog-card-full">
-                <div class="blog-image">
-                    @if (!string.IsNullOrEmpty(post.ImageUrl))
-                    {
-                        <img src="@Url.Content(post.ImageUrl)" alt="@post.Title" />
-                    }
-                    else
-                    {
-                        <img src="https://via.placeholder.com/400x250" alt="@post.Title" />
-                    }
-                </div>
-                <div class="blog-content">
-                    @* Use the helper method for formatted date *@
-                    <span class="blog-date">@post.GetFormattedDate()</span>
-                    <h2>@post.Title</h2>
-                    <p>@post.Excerpt</p>
-                    @* 
-                        Link to individual blog post using slug
-                        URL will be: /BlogPost/getting-started-with-razor-pages
-                    *@
-                    <a asp-page="/BlogPost" asp-route-slug="@post.Slug" class="read-more">Read →</a>
-                </div>
-            </article>
+            <a asp-page="/BlogPost" asp-route-slug="@post.Slug" class="blog-card-link">
+                <article class="blog-card-full">
+                    <div class="blog-image">
+                        @if (!string.IsNullOrEmpty(post.ImageUrl))
+                        {
+                            <img src="@Url.Content(post.ImageUrl)" alt="@post.Title" />
+                        }
+                        else
+                        {
+                            <img src="https://via.placeholder.com/400x250" alt="@post.Title" />
+                        }
+                    </div>
+                    <div class="blog-content">
+                        @* Use the helper method for formatted date *@
+                        <span class="blog-date">@post.GetFormattedDate()</span>
+                        <h2>@post.Title</h2>
+                        <p>@post.Excerpt</p>
+                    </div>
+                </article>
+            </a>
         }
         
         @* Show message if no posts *@
