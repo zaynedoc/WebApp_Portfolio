@@ -1571,6 +1571,7 @@ h3 {
 }
 
 .education-details {
+    font-size: 0.9rem;
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
@@ -1714,4 +1715,31 @@ a:hover .icon-inline {
         align-items: flex-start;
         gap: 1rem;
     }
+}
+
+/* Sidebar toggle button transition */
+.sidebar-toggle {
+    transition: all 0.2s ease, left var(--sidebar-transition-duration) var(--sidebar-ease);
+}
+
+/* ============================================
+   SIDEBAR COLLAPSED STATE
+   ============================================
+   When body has .sidebar-collapsed class:
+   - Sidebar slides off-screen to the left
+   - Main content expands to full width
+   - Toggle button moves to left edge
+*/
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: 0;
+}
+
+body.sidebar-collapsed .sidebar-toggle {
+    left: 8px;
 }
