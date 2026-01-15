@@ -7,19 +7,25 @@
     
 <title>@ViewData["Title"] - Portfolio</title>
     
+@{
+    var baseUrl = $"{Context.Request.Scheme}://{Context.Request.Host}";
+    var ogImage = ViewData["OgImage"] as string ?? "/images/og-default.png";
+    var ogImageUrl = ogImage.StartsWith("http") ? ogImage : $"{baseUrl}{Url.Content(ogImage)}";
+}
+
 @* Open Graph Meta Tags for Link Embeds *@
 <meta property="og:title" content="@ViewData["Title"] - Portfolio" />
-<meta property="og:description" content="@(ViewData["Description"] ?? "Zayne's Website: My Journey as a Developer")" />
+<meta property="og:description" content="@(ViewData["Description"] ?? "Zayne's Portfolio Website: My Journey as a Developer")" />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="@(ViewData["OgImage"] ?? "~/images/og-default.png")" />
-<meta property="og:url" content="@Context.Request.Scheme://@Context.Request.Host@Context.Request.Path" />
+<meta property="og:image" content="@ogImageUrl" />
+<meta property="og:url" content="@baseUrl@Context.Request.Path" />
 <meta property="og:site_name" content="Portfolio" />
     
 @* Twitter Card Meta Tags *@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="@ViewData["Title"] - Portfolio" />
-    <meta name="twitter:description" content="@(ViewData["Description"] ?? "Zayne's Website: My Journey as a Developer")" />
-<meta name="twitter:image" content="@(ViewData["OgImage"] ?? "~/images/og-default.png")" />
+    <meta name="twitter:description" content="@(ViewData["Description"] ?? "Zayne's Portfolio Website: My Journey as a Developer")" />
+<meta name="twitter:image" content="@ogImageUrl" />
     
 <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
