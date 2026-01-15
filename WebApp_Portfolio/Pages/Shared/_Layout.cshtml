@@ -2,12 +2,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <title>@ViewData["Title"] - Portfolio</title>
+<title>@ViewData["Title"] - Portfolio</title>
     
-    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+@* Open Graph Meta Tags for Link Embeds *@
+<meta property="og:title" content="@ViewData["Title"] - Portfolio" />
+<meta property="og:description" content="@(ViewData["Description"] ?? "Zayne's Website: My Journey as a Developer")" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="@(ViewData["OgImage"] ?? "~/images/og-default.png")" />
+<meta property="og:url" content="@Context.Request.Scheme://@Context.Request.Host@Context.Request.Path" />
+<meta property="og:site_name" content="Portfolio" />
+    
+@* Twitter Card Meta Tags *@
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="@ViewData["Title"] - Portfolio" />
+    <meta name="twitter:description" content="@(ViewData["Description"] ?? "Zayne's Website: My Journey as a Developer")" />
+<meta name="twitter:image" content="@(ViewData["OgImage"] ?? "~/images/og-default.png")" />
+    
+<link rel="icon" type="image/x-icon" href="~/favicon.ico" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
