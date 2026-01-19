@@ -63,18 +63,15 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     
-    @* Parallax glow effect - moves subtly as user scrolls (clamped to stay in frame) *@
     <script>
         (function() {
             const glow = document.getElementById('backgroundGlow');
             const glowSecondary = document.getElementById('backgroundGlowSecondary');
             
             if (glow && glowSecondary) {
-                // Parallax factor - smaller = more subtle movement
                 const parallaxFactor = 0.06;
                 const parallaxFactorSecondary = 0.04;
                 
-                // Maximum movement in pixels (prevents glow from going off-frame)
                 const maxOffset = 150;
                 const maxOffsetSecondary = 100;
                 
@@ -85,13 +82,10 @@
                         window.requestAnimationFrame(function() {
                             const scrollY = window.scrollY;
                             
-                            // Calculate offset with clamping to prevent going off-frame
                             const offsetY = Math.min(scrollY * parallaxFactor, maxOffset);
                             const offsetYSecondary = Math.min(scrollY * parallaxFactorSecondary, maxOffsetSecondary);
                             const offsetXSecondary = Math.min(scrollY * 0.015, 50);
                             
-                            // Move glow in opposite direction of scroll for depth effect
-                            // Like distant objects appearing to move slower
                             glow.style.transform = `translateY(${offsetY}px)`;
                             glowSecondary.style.transform = `translateY(${-offsetYSecondary}px) translateX(${offsetXSecondary}px)`;
                             
