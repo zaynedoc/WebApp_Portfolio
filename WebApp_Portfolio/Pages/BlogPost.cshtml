@@ -42,7 +42,7 @@
         }
         
         <div class="blog-post-content">
-            @Html.Raw(Model.Post.Content)
+            @Html.Raw(Model.HtmlContent)
         </div>
         
         <footer class="blog-post-footer">
@@ -190,6 +190,36 @@ else
         margin: 1.5rem 0;
         font-style: italic;
         color: var(--text-secondary, #888);
+    }
+    
+    .blog-post-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .blog-post-content th,
+    .blog-post-content td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .blog-post-content th {
+        background: rgba(255, 255, 255, 0.08);
+        font-weight: 600;
+        color: var(--text-primary, #fff);
+    }
+    
+    .blog-post-content tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .blog-post-content tr:hover {
+        background: rgba(255, 255, 255, 0.05);
     }
     
     .blog-post-content a {

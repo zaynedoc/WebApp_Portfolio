@@ -38,6 +38,7 @@ builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<SkillService>();
 builder.Services.AddScoped<ContactService>();
+builder.Services.AddSingleton<MarkdownService>();
 
 builder.Services.AddRazorPages(options =>
 {
