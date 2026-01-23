@@ -7,11 +7,11 @@
 }
 
 <section class="hero-section">
-    <div class="hero-content">
+    <div class="hero-content hero-content-centered">
         
-        <h1>
-            Hello! I'm <span class="aurora-text"><span class="aurora-text-inner">Zayne</span></span>
-        </h1>
+        @* ASCII Text Component Container - replaces "Hello! I'm Zayne" *@
+        <div id="ascii-text-container" class="ascii-text-container"></div>
+        
         <p class="hero-subtitle">
             <span class="aurora-text"><span class="aurora-text-inner">Software Engineer</span></span> &#128205; Orlando, FL
         </p>
@@ -175,3 +175,22 @@
         }
     </div>
 </section>
+
+@section Scripts {
+    @* Three.js for ASCII text effect *@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="~/js/ascii-text.js" asp-append-version="true"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize ASCII Text component with settings from component file
+            window.initASCIIText('ascii-text-container', {
+                text: 'zaynedoc.dev',
+                enableWaves: false,
+                asciiFontSize: 6,
+                textFontSize: 1000,
+                textColor: '#fdf9f3',
+                planeBaseHeight: 10
+            });
+        });
+    </script>
+}

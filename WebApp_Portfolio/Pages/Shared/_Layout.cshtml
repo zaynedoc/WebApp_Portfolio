@@ -28,19 +28,22 @@
 <meta name="twitter:image" content="@ogImageUrl" />
     
 <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    @* Background with animated grid pattern and parallax glow *@
-    <div class="background-wrapper">
-        <div class="background-grid"></div>
-        <div class="background-glow" id="backgroundGlow"></div>
-        <div class="background-glow-secondary" id="backgroundGlowSecondary"></div>
-    </div>
+@* Background with animated squares canvas and parallax glow *@
+<div class="background-wrapper">
+    <canvas id="squaresBackground" class="squares-canvas"></canvas>
+    <div class="background-glow" id="backgroundGlow"></div>
+    <div class="background-glow-secondary" id="backgroundGlowSecondary"></div>
+</div>
     
-    <div class="layout-container">
+<div class="layout-container">
         
         <aside class="sidebar">
             <partial name="_Sidebar" />
@@ -62,9 +65,19 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/squares-background.js" asp-append-version="true"></script>
     
     <script>
         (function() {
+            // Initialize Squares Background with settings from component file
+            window.initSquaresBackground('squaresBackground', {
+                speed: 0.1,
+                squareSize: 53,
+                direction: 'diagonal',
+                borderColor: '#271E37',
+                hoverFillColor: '#1c0529'
+            });
+            
             const glow = document.getElementById('backgroundGlow');
             const glowSecondary = document.getElementById('backgroundGlowSecondary');
             

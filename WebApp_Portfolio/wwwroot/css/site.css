@@ -112,6 +112,7 @@ body {
 }
 
 /* Animated Grid Pattern - scrolls diagonally (northeast) */
+/* Note: This is kept for fallback; squares canvas is now used */
 .background-grid {
     position: absolute;
     top: -100%;
@@ -123,6 +124,17 @@ body {
         linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
     background-size: 6rem 4rem;
     animation: scroll-grid-diagonal 80s linear infinite;
+}
+
+/* Squares Canvas Background - replaces CSS grid */
+.squares-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
 }
 
 /* Grid scroll animation - moves northeast (up and right) */
@@ -144,7 +156,7 @@ body {
     height: 200%;
     background: radial-gradient(
         circle 1200px at 80% 30%,
-        rgba(213, 197, 255, 0.3),
+        rgba(213, 197, 255, 0.1),
         transparent 70%
     );
     transition: transform 0.1s ease-out;
@@ -959,6 +971,68 @@ textarea.form-control {
     margin-bottom: 0.5rem;
 }
 
+/* Centered hero content for ASCII text layout */
+.hero-content-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content-centered .hero-subtitle,
+.hero-content-centered .hero-description {
+    text-align: center;
+}
+
+.hero-content-centered .hero-buttons {
+    justify-content: center;
+}
+
+/* ASCII Text Container */
+.ascii-text-container {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    min-height: 150px;
+    max-width: 800px;           /* Match section width */
+    margin-top: 2rem;           /* Space from top of page */
+    margin-bottom: 2rem;        /* Space before subtitle */
+    overflow: hidden;
+    
+    /* CSS Mask for seamless edge fading (like skills section) */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 10%,
+        black 90%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 10%,
+        black 90%,
+        transparent 100%
+    );
+}
+
+.ascii-text-container > div {
+    overflow: hidden !important;
+}
+
+.ascii-text-container pre {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    background: transparent;
+    white-space: pre;
+    letter-spacing: 0;
+    line-height: 1em;
+    overflow: hidden;
+}
+
+.ascii-text-container pre span {
+    display: inline;
+}
+
 .highlight {
     color: var(--accent-primary);
 }
@@ -1007,6 +1081,11 @@ textarea.form-control {
     line-height: 1.3;
 }
 
+.about-image {
+    position: relative;
+    perspective: 800px;
+}
+
 .about-image img {
     width: 250px;
     height: 250px;
@@ -1014,6 +1093,8 @@ textarea.form-control {
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     flex-shrink: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
 }
 
 .about-bio {
