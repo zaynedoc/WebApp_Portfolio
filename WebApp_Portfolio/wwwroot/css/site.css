@@ -156,7 +156,7 @@ body {
     height: 200%;
     background: radial-gradient(
         circle 1200px at 80% 30%,
-        rgba(213, 197, 255, 0.1),
+        rgba(255, 100, 255, 0.05),
         transparent 70%
     );
     transition: transform 0.1s ease-out;
