@@ -21,6 +21,8 @@
             
             this.gridOffset = { x: 0, y: 0 };
             this.hoveredSquare = null;
+            this.mousePosition = null; // Track actual mouse position for proximity effect
+            this.proximityRadius = options.proximityRadius || 2.5; // Radius in squares (5 squares diameter)
             this.animationFrameId = null;
             this.numSquaresX = 0;
             this.numSquaresY = 0;
@@ -34,8 +36,9 @@
         init() {
             this.resizeCanvas();
             window.addEventListener('resize', this.resizeCanvas);
-            this.canvas.addEventListener('mousemove', this.handleMouseMove);
-            this.canvas.addEventListener('mouseleave', this.handleMouseLeave);
+            // Listen on document instead of canvas to work through overlaying content
+            document.addEventListener('mousemove', this.handleMouseMove);
+            document.addEventListener('mouseleave', this.handleMouseLeave);
             this.animationFrameId = requestAnimationFrame(this.updateAnimation);
         }
 
@@ -59,13 +62,30 @@
                     const squareX = x - (this.gridOffset.x % this.squareSize);
                     const squareY = y - (this.gridOffset.y % this.squareSize);
 
-                    if (
-                        this.hoveredSquare &&
-                        Math.floor((x - startX) / this.squareSize) === this.hoveredSquare.x &&
-                        Math.floor((y - startY) / this.squareSize) === this.hoveredSquare.y
-                    ) {
-                        this.ctx.fillStyle = this.hoverFillColor;
-                        this.ctx.fillRect(squareX, squareY, this.squareSize, this.squareSize);
+                    // Calculate proximity-based highlight
+                    if (this.mousePosition) {
+                        const squareCenterX = squareX + this.squareSize / 2;
+                        const squareCenterY = squareY + this.squareSize / 2;
+                        
+                        // Distance from mouse to square center in pixels
+                        const dx = this.mousePosition.x - squareCenterX;
+                        const dy = this.mousePosition.y - squareCenterY;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        // Convert to "squares" distance and check if within proximity radius
+                        const distanceInSquares = distance / this.squareSize;
+                        
+                        if (distanceInSquares < this.proximityRadius) {
+                            // Calculate opacity based on distance (1 at center, 0 at edge)
+                            const intensity = 1 - (distanceInSquares / this.proximityRadius);
+                            // Apply easing for smoother falloff
+                            const easedIntensity = intensity * intensity;
+                            
+                            // Use a bright purple glow color for visibility
+                            const alpha = easedIntensity * 1.0; // Full alpha at center
+                            this.ctx.fillStyle = `rgba(138, 43, 226, ${alpha * 0.6})`; // Bright purple glow
+                            this.ctx.fillRect(squareX, squareY, this.squareSize, this.squareSize);
+                        }
                     }
 
                     this.ctx.strokeStyle = this.borderColor;
@@ -87,6 +107,18 @@
 
             this.ctx.fillStyle = gradient;
             this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+
+        // Helper to convert hex color to rgba
+        hexToRgba(hex, alpha) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            if (result) {
+                const r = parseInt(result[1], 16);
+                const g = parseInt(result[2], 16);
+                const b = parseInt(result[3], 16);
+                return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            }
+            return hex;
         }
 
         updateAnimation() {
@@ -120,6 +152,9 @@
             const mouseX = event.clientX - rect.left;
             const mouseY = event.clientY - rect.top;
 
+            // Store actual mouse position for proximity effect
+            this.mousePosition = { x: mouseX, y: mouseY };
+
             const startX = Math.floor(this.gridOffset.x / this.squareSize) * this.squareSize;
             const startY = Math.floor(this.gridOffset.y / this.squareSize) * this.squareSize;
 
@@ -137,12 +172,13 @@
 
         handleMouseLeave() {
             this.hoveredSquare = null;
+            this.mousePosition = null;
         }
 
         dispose() {
             window.removeEventListener('resize', this.resizeCanvas);
-            this.canvas.removeEventListener('mousemove', this.handleMouseMove);
-            this.canvas.removeEventListener('mouseleave', this.handleMouseLeave);
+            document.removeEventListener('mousemove', this.handleMouseMove);
+            document.removeEventListener('mouseleave', this.handleMouseLeave);
             if (this.animationFrameId) {
                 cancelAnimationFrame(this.animationFrameId);
             }
@@ -159,7 +195,8 @@
             squareSize: 53,
             direction: 'diagonal',
             borderColor: '#271E37',
-            hoverFillColor: '#1c0529'
+            hoverFillColor: '#1c0529',
+            proximityRadius: 2.5 // Radius in squares (5 squares diameter)
         };
 
         const config = { ...defaults, ...options };
