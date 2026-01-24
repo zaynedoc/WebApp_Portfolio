@@ -1,11 +1,109 @@
 /**
  * Squares Background Component - Vanilla JavaScript version
- * Ported from React-bits Squares component
+ * Ported from React-bits Squares component with Dither effect integration
  * Settings: speed = 0.1, direction = "diagonal", borderColor = "#271E37", hoverFillColor = "#1c0529", squareSize = 53
  */
 
 (function () {
     'use strict';
+
+    // ============================================
+    // PERLIN NOISE & DITHER UTILITIES
+    // ============================================
+    
+    // Permutation table for Perlin noise
+    const permutation = [];
+    for (let i = 0; i < 256; i++) permutation[i] = i;
+    for (let i = 255; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [permutation[i], permutation[j]] = [permutation[j], permutation[i]];
+    }
+    const perm = [...permutation, ...permutation];
+
+    function fade(t) {
+        return t * t * t * (t * (t * 6 - 15) + 10);
+    }
+
+    function lerp(a, b, t) {
+        return a + t * (b - a);
+    }
+
+    function grad(hash, x, y) {
+        const h = hash & 3;
+        const u = h < 2 ? x : y;
+        const v = h < 2 ? y : x;
+        return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+    }
+
+    function perlin(x, y) {
+        const X = Math.floor(x) & 255;
+        const Y = Math.floor(y) & 255;
+        const xf = x - Math.floor(x);
+        const yf = y - Math.floor(y);
+        const u = fade(xf);
+        const v = fade(yf);
+        const aa = perm[perm[X] + Y];
+        const ab = perm[perm[X] + Y + 1];
+        const ba = perm[perm[X + 1] + Y];
+        const bb = perm[perm[X + 1] + Y + 1];
+        return lerp(
+            lerp(grad(aa, xf, yf), grad(ba, xf - 1, yf), u),
+            lerp(grad(ab, xf, yf - 1), grad(bb, xf - 1, yf - 1), u),
+            v
+        );
+    }
+
+    // Fractal Brownian Motion for organic noise patterns
+    function fbm(x, y, octaves, frequency, amplitude) {
+        let value = 0;
+        let amp = 1;
+        let freq = frequency;
+        for (let i = 0; i < octaves; i++) {
+            value += amp * Math.abs(perlin(x * freq, y * freq));
+            freq *= 2;
+            amp *= amplitude;
+        }
+        return value;
+    }
+
+    // Animated pattern using FBM
+    function ditherPattern(x, y, time, waveSpeed, waveFrequency, waveAmplitude) {
+        const p1x = x - time * waveSpeed;
+        const p1y = y - time * waveSpeed;
+        const fbm1 = fbm(p1x, p1y, 4, waveFrequency, waveAmplitude);
+        return fbm(x + fbm1, y + fbm1, 4, waveFrequency, waveAmplitude);
+    }
+
+    // 8x8 Bayer matrix for ordered dithering
+    const bayerMatrix8x8 = [
+        0/64, 48/64, 12/64, 60/64,  3/64, 51/64, 15/64, 63/64,
+        32/64, 16/64, 44/64, 28/64, 35/64, 19/64, 47/64, 31/64,
+        8/64, 56/64,  4/64, 52/64, 11/64, 59/64,  7/64, 55/64,
+        40/64, 24/64, 36/64, 20/64, 43/64, 27/64, 39/64, 23/64,
+        2/64, 50/64, 14/64, 62/64,  1/64, 49/64, 13/64, 61/64,
+        34/64, 18/64, 46/64, 30/64, 33/64, 17/64, 45/64, 29/64,
+        10/64, 58/64,  6/64, 54/64,  9/64, 57/64,  5/64, 53/64,
+        42/64, 26/64, 38/64, 22/64, 41/64, 25/64, 37/64, 21/64
+    ];
+
+    function getBayerThreshold(x, y) {
+        const bx = Math.floor(x) % 8;
+        const by = Math.floor(y) % 8;
+        return bayerMatrix8x8[by * 8 + bx];
+    }
+
+    // Apply dithering to a value
+    function dither(value, x, y, colorNum) {
+        const threshold = getBayerThreshold(x, y) - 0.25;
+        const step = 1.0 / (colorNum - 1);
+        value += threshold * step;
+        value = Math.max(0, Math.min(1, value - 0.2)); // bias
+        return Math.floor(value * (colorNum - 1) + 0.5) / (colorNum - 1);
+    }
+
+    // ============================================
+    // SQUARES BACKGROUND CLASS
+    // ============================================
 
     class SquaresBackground {
         constructor(canvas, options = {}) {
@@ -26,6 +124,15 @@
             this.animationFrameId = null;
             this.numSquaresX = 0;
             this.numSquaresY = 0;
+            
+            // Dither effect settings
+            this.ditherTime = 0;
+            this.waveSpeed = options.waveSpeed !== undefined ? options.waveSpeed : 0.1;
+            this.waveFrequency = options.waveFrequency !== undefined ? options.waveFrequency : 0.9;
+            this.waveAmplitude = options.waveAmplitude !== undefined ? options.waveAmplitude : 0.68;
+            this.waveColor = options.waveColor || [0.5, 0, 0.6]; // RGB 0-1 range (purple)
+            this.colorNum = options.colorNum !== undefined ? options.colorNum : 7.3;
+            this.pixelSize = options.pixelSize !== undefined ? options.pixelSize : 2;
 
             this.handleMouseMove = this.handleMouseMove.bind(this);
             this.handleMouseLeave = this.handleMouseLeave.bind(this);
@@ -49,6 +156,47 @@
             this.numSquaresY = Math.ceil(this.canvas.height / this.squareSize) + 1;
         }
 
+        // Draw dithered pattern within a single square
+        drawDitheredSquare(squareX, squareY, intensity) {
+            const ctx = this.ctx;
+            const size = this.squareSize;
+            const pixelSize = this.pixelSize;
+            
+            // Loop through pixels within the square
+            for (let px = 0; px < size; px += pixelSize) {
+                for (let py = 0; py < size; py += pixelSize) {
+                    const worldX = squareX + px;
+                    const worldY = squareY + py;
+                    
+                    // Normalize coordinates for pattern generation
+                    const normX = worldX / this.canvas.width - 0.5;
+                    const normY = worldY / this.canvas.height - 0.5;
+                    
+                    // Get the animated pattern value
+                    let patternValue = ditherPattern(
+                        normX * 4, normY * 4,
+                        this.ditherTime,
+                        this.waveSpeed,
+                        this.waveFrequency,
+                        this.waveAmplitude
+                    );
+                    
+                    // Apply dithering
+                    const ditheredValue = dither(patternValue, worldX / pixelSize, worldY / pixelSize, this.colorNum);
+                    
+                    // Calculate color with proximity-based intensity falloff
+                    const r = Math.floor(this.waveColor[0] * ditheredValue * 255 * intensity);
+                    const g = Math.floor(this.waveColor[1] * ditheredValue * 255 * intensity);
+                    const b = Math.floor(this.waveColor[2] * ditheredValue * 255 * intensity);
+                    
+                    if (r > 0 || g > 0 || b > 0) {
+                        ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+                        ctx.fillRect(squareX + px, squareY + py, pixelSize, pixelSize);
+                    }
+                }
+            }
+        }
+
         drawGrid() {
             if (!this.ctx) return;
 
@@ -62,7 +210,7 @@
                     const squareX = x - (this.gridOffset.x % this.squareSize);
                     const squareY = y - (this.gridOffset.y % this.squareSize);
 
-                    // Calculate proximity-based highlight
+                    // Calculate proximity-based highlight with dither effect
                     if (this.mousePosition) {
                         const squareCenterX = squareX + this.squareSize / 2;
                         const squareCenterY = squareY + this.squareSize / 2;
@@ -76,15 +224,19 @@
                         const distanceInSquares = distance / this.squareSize;
                         
                         if (distanceInSquares < this.proximityRadius) {
-                            // Calculate opacity based on distance (1 at center, 0 at edge)
-                            const intensity = 1 - (distanceInSquares / this.proximityRadius);
-                            // Apply easing for smoother falloff
-                            const easedIntensity = intensity * intensity;
+                            // Normalized distance (0 at center, 1 at edge)
+                            const normalizedDist = distanceInSquares / this.proximityRadius;
                             
-                            // Use a bright purple glow color for visibility
-                            const alpha = easedIntensity * 1.0; // Full alpha at center
-                            this.ctx.fillStyle = `rgba(138, 43, 226, ${alpha * 0.6})`; // Bright purple glow
-                            this.ctx.fillRect(squareX, squareY, this.squareSize, this.squareSize);
+                            // Smoothstep for gradual fade at edges (S-curve easing)
+                            // This creates a gentle transition that blends with the background
+                            const smoothed = normalizedDist * normalizedDist * (3 - 2 * normalizedDist);
+                            const intensity = 1 - smoothed;
+                            
+                            // Apply additional cubic easing for even softer edges
+                            const easedIntensity = intensity * intensity * intensity;
+                            
+                            // Draw dithered pattern inside this square with proximity falloff
+                            this.drawDitheredSquare(squareX, squareY, easedIntensity);
                         }
                     }
 
@@ -123,6 +275,9 @@
 
         updateAnimation() {
             const effectiveSpeed = Math.max(this.speed, 0.1);
+            
+            // Update dither animation time
+            this.ditherTime += 0.016; // ~60fps increment
             
             switch (this.direction) {
                 case 'right':
@@ -196,7 +351,14 @@
             direction: 'diagonal',
             borderColor: '#271E37',
             hoverFillColor: '#1c0529',
-            proximityRadius: 2.5 // Radius in squares (5 squares diameter)
+            proximityRadius: 5, // Radius in squares (5 squares diameter)
+            // Dither effect settings
+            waveSpeed: 0.1,
+            waveFrequency: 0.5,
+            waveAmplitude: 0.5,
+            waveColor: [0.5, 0, 0.6], // RGB 0-1 range (purple)
+            colorNum: 7.3,
+            pixelSize: 4
         };
 
         const config = { ...defaults, ...options };
