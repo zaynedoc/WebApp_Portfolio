@@ -26,13 +26,17 @@
    Makes it easy to change the theme later!
 */
 :root {
-    /* Background colors - Dark purple theme */
-    --bg-primary: #0a0a12;         /* Main background - deep dark purple-black */
-    --bg-secondary: rgba(20, 20, 35, 0.6);  /* Sidebar, cards - translucent dark purple */
-    --bg-tertiary: rgba(30, 30, 50, 0.8);   /* Hover states, borders */
+/* Background colors - Dark purple theme */
+--bg-primary: #0a0a12;         /* Main background - deep dark purple-black */
+--bg-secondary: rgba(20, 20, 35, 0.5);  /* Sidebar, cards - translucent dark purple (glass effect) */
+--bg-tertiary: rgba(30, 30, 50, 0.6);   /* Hover states, borders */
     
-    /* Grid pattern color */
-    --grid-color: rgba(100, 80, 140, 0.15);
+    /* Glass blur effect values */
+    --glass-blur: blur(2px);
+    --glass-blur-hover: blur(6px);
+    
+/* Grid pattern color */
+--grid-color: rgba(100, 80, 140, 0.15);
     
     /* Text colors */
     --text-primary: #ffffff;       /* Main text - white */
@@ -55,6 +59,8 @@
     /* Drop shadow for cards and elements */
     --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     --card-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.5);
+    --card-shadow-pop: 6px 6px 25px rgba(0, 0, 0, 0.5);  /* Southeast offset for pop-forward effect */
+    --card-shadow-pop-glow: 6px 6px 25px rgba(104, 0, 253, 0.3);  /* Purple glow version for clickable cards */
     --text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     
     /* Spacing */
@@ -172,7 +178,7 @@ body {
     height: 200%;
     background: radial-gradient(
         circle 1000px at 20% 70%,
-        rgba(100, 0, 253, 0.15),
+        rgba(100, 0, 253, 0.1),
         transparent 70%
     );
     transition: transform 0.15s ease-out;
@@ -201,8 +207,8 @@ body {
     
     /* Glass/Liquid UI Effect */
     background: rgba(15, 15, 25, 0.65);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(6px) saturate(180%);
+    -webkit-backdrop-filter: blur(6px) saturate(180%);
     border-right: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 
         0 0 40px rgba(100, 0, 253, 0.1),
@@ -444,14 +450,17 @@ section {
     border: 1px solid var(--border-color);
     cursor: pointer;
     box-shadow: var(--card-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .btn-primary:hover {
     background-color: var(--bg-tertiary);
     border-color: var(--accent-primary);
     color: var(--accent-primary);
-    transform: translateY(-2px);
-    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
+    box-shadow: var(--card-shadow-pop), var(--card-shadow-pop-glow);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
 }
 
 .btn-primary:active {
@@ -459,6 +468,7 @@ section {
 }
 
 /* --- CARDS --- */
+.skill-card,
 .project-card,
 .blog-card,
 .blog-card-full {
@@ -468,14 +478,17 @@ section {
     overflow: hidden;
     transition: all 0.2s ease;
     box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
 }
 
 .project-card:hover,
 .blog-card:hover,
 .blog-card-full:hover {
-    border-color: var(--text-muted);
-    transform: translateY(-2px);
-    box-shadow: var(--card-shadow-hover);
+    border-color: var(--accent-primary);
+    box-shadow: var(--card-shadow-pop), var(--card-shadow-pop-glow);
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    backdrop-filter: blur(6px) saturate(150%);
 }
 
 /* ========================================
@@ -727,233 +740,14 @@ textarea.form-control {
     min-width: 120px;
     box-shadow: var(--card-shadow);
     transition: all 0.2s ease;
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
 }
 
 .skill-card:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-1px);
-}
-
-/* ============================================
-   INFINITE SCROLLING SKILLS (Home Page)
-   ============================================
-   Creates a horizontally scrolling skills section
-   with fade effects on left/right edges using CSS masks.
-*/
-
-/*
- * WRAPPER - Contains the scroll track
- * Uses CSS mask for seamless edge fading that works with any background
- */
-.skills-scroll-wrapper {
-    position: relative;
-    overflow: hidden;
-    max-width: 800px;
-    margin: 0 auto;
-    
-    /* CSS Mask for seamless edge fading */
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 8%,
-        black 92%,
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 8%,
-        black 92%,
-        transparent 100%
-    );
-}
-
-/*
- * SCROLL TRACK - The container that scrolls horizontally
- * Uses CSS animation for smooth infinite scroll
- */
-.skills-scroll-track {
-    display: flex;
-    width: max-content;
-    animation: scroll-skills 30s linear infinite;
-}
-
-/*
- * SCROLL CONTENT - Each set of skills (we have 2 for seamless loop)
- * Flex layout with gap for spacing between cards
- */
-.skills-scroll-content {
-    display: flex;
-    gap: 1rem;
-    padding-right: 1rem;          /* Gap between duplicate sets */
-}
-
-/*
- * KEYFRAME ANIMATION - Scrolls the track by exactly 50%
- * Since we have 2 identical sets, scrolling 50% creates seamless loop
- */
-@keyframes scroll-skills {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
-}
-
-/*
- * PAUSE ON HOVER - Better UX for reading skill names
- */
-.skills-scroll-wrapper:hover .skills-scroll-track {
-    animation-play-state: paused;
-}
-
-/* ============================================
-   HORIZONTAL SCROLLING PROJECTS (Home Page)
-   ============================================
-   Creates a horizontally scrollable projects section
-   with fade effects on left/right edges using CSS masks.
-   User scrolls manually (no auto-scroll).
-*/
-
-/*
- * WRAPPER - Contains the scroll track and scroll buttons
- * Position: relative to allow absolute positioning of buttons
- */
-.projects-scroll-wrapper {
-    position: relative;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-/*
- * SCROLL TRACK - The scrollable container with mask fade
- * User scrolls horizontally (overflow-x: auto)
- * Scrollbar is hidden for cleaner look
- */
-.projects-scroll-track {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0.5rem 0;            /* Padding for card hover effect */
-    scroll-behavior: smooth;
-    
-    /* CSS Mask for seamless edge fading */
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-    
-    /* Hide scrollbar - Webkit browsers */
-    -ms-overflow-style: none;     /* IE and Edge */
-    scrollbar-width: none;        /* Firefox */
-}
-
-.projects-scroll-track::-webkit-scrollbar {
-    display: none;                /* Chrome, Safari, Opera */
-}
-
-/*
- * PROJECT CARD SIZING - Fixed width for horizontal scroll
- * Ensures cards are same size and don't stretch
- * Width matches the original 2-column grid sizing (~380px each)
- */
-.projects-scroll-track .project-card {
-    flex-shrink: 0;               /* Prevent shrinking */
-    width: 380px;                 /* Wider to match original grid size */
-}
-
-/*
- * PROJECT CARD LINK - Wrapper for clickable cards
- * Removes default link styling
- */
-.project-card-link {
-    text-decoration: none;
-    color: inherit;
-    flex-shrink: 0;
-}
-
-.project-card-link:hover {
-    color: inherit;
-}
-
-.project-card-link .project-card {
-    width: 380px;                 /* Match the non-linked card width */
-    cursor: pointer;
-}
-
-/*
- * SCROLL BUTTONS - Discrete arrow buttons for scrolling projects
- * Positioned on left/right edges, vertically centered
- * Subtle styling that becomes more visible on hover
- */
-.projects-scroll-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 20;                  /* Above content */
-    
-    /* Sizing */
-    width: 40px;
-    height: 40px;
-    
-    /* Styling - subtle and discrete */
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 50%;
-    color: var(--text-secondary);
-    box-shadow: var(--card-shadow);
-    
-    /* Interaction */
-    cursor: pointer;
-    transition: all 0.2s ease;
-    
-    /* Center the icon */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.projects-scroll-btn:hover {
-    background: var(--bg-tertiary);
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
-    transform: translateY(-50%) scale(1.1);
-    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
-}
-
-.projects-scroll-btn:active {
-    transform: translateY(-50%) scale(0.95);
-}
-
-.projects-scroll-btn i {
-    font-size: 1.25rem;
-}
-
-.projects-scroll-btn-left {
-    left: -50px;                  /* Position outside wrapper */
-}
-
-.projects-scroll-btn-right {
-    right: -50px;                 /* Position outside wrapper */
-}
-
-/* Hide buttons on mobile - touch scroll works naturally */
-@media (max-width: 768px) {
-    .projects-scroll-btn {
-        display: none;
-    }
+    box-shadow: var(--card-shadow-pop);
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    backdrop-filter: blur(6px) saturate(150%);
 }
 
 
@@ -1125,11 +919,14 @@ textarea.form-control {
     border-radius: var(--radius-sm);
     box-shadow: var(--card-shadow);
     transition: all 0.2s ease;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .bio-card:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-1px);
+    box-shadow: var(--card-shadow-pop);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
 }
 
 .bio-card-icon {
@@ -1193,11 +990,14 @@ textarea.form-control {
     border-radius: var(--radius-sm);
     box-shadow: var(--card-shadow);
     transition: all 0.2s ease;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .service-item:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-1px);
+    box-shadow: var(--card-shadow-pop);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
 }
 
 .service-info {
@@ -1236,11 +1036,14 @@ textarea.form-control {
     border-radius: var(--radius-sm);
     box-shadow: var(--card-shadow);
     transition: all 0.2s ease;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .tool-item:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-1px);
+    box-shadow: var(--card-shadow-pop);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
 }
 
 .tool-item i {
@@ -1258,11 +1061,13 @@ textarea.form-control {
    ============================================
    Creates a horizontally scrolling skills section
    with fade effects on left/right edges using CSS masks.
+   NOTE: mask-image creates true opacity fade but disables 
+   backdrop-filter on child cards (acceptable tradeoff).
 */
 
 /*
  * WRAPPER - Contains the scroll track
- * Uses CSS mask for seamless edge fading that works with any background
+ * Uses CSS mask for seamless edge fading (true opacity fade)
  */
 .skills-scroll-wrapper {
     position: relative;
@@ -1270,7 +1075,7 @@ textarea.form-control {
     max-width: 800px;
     margin: 0 auto;
     
-    /* CSS Mask for seamless edge fading */
+    /* CSS Mask for true opacity edge fading */
     -webkit-mask-image: linear-gradient(
         to right,
         transparent 0%,
@@ -1285,6 +1090,9 @@ textarea.form-control {
         black 92%,
         transparent 100%
     );
+
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
 }
 
 /*
@@ -1305,6 +1113,17 @@ textarea.form-control {
     display: flex;
     gap: 1rem;
     padding-right: 1rem;          /* Gap between duplicate sets */
+}
+
+/* Glass blur for skill cards in scroll content */
+.skills-scroll-content .skill-card {
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
+}
+
+.skills-scroll-content .skill-card:hover {
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    backdrop-filter: blur(6px) saturate(150%);
 }
 
 /*
@@ -1333,6 +1152,8 @@ textarea.form-control {
    Creates a horizontally scrollable projects section
    with fade effects on left/right edges using CSS masks.
    User scrolls manually (no auto-scroll).
+   NOTE: mask-image creates true opacity fade but disables 
+   backdrop-filter on child cards (acceptable tradeoff).
 */
 
 /*
@@ -1355,28 +1176,16 @@ textarea.form-control {
     gap: 1.5rem;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0.5rem 0;            /* Padding for card hover effect */
+    padding: 0rem 0; /* Padding for card hover effect */
     scroll-behavior: smooth;
-    
-    /* CSS Mask for seamless edge fading */
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-    
+    /* CSS Mask for true opacity edge fading */
+    -webkit-mask-image: linear-gradient( to right, transparent 0%, black 5%, black 95%, transparent 100% );
+    mask-image: linear-gradient( to right, transparent 0%, black 5%, black 95%, transparent 100% );
     /* Hide scrollbar - Webkit browsers */
-    -ms-overflow-style: none;     /* IE and Edge */
-    scrollbar-width: none;        /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
 }
 
 .projects-scroll-track::-webkit-scrollbar {
@@ -1412,6 +1221,19 @@ textarea.form-control {
     cursor: pointer;
 }
 
+/* Glass blur for project cards in scroll track */
+.projects-scroll-track .project-card,
+.project-card-link .project-card {
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
+}
+
+.projects-scroll-track .project-card:hover,
+.project-card-link .project-card:hover {
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    backdrop-filter: blur(6px) saturate(150%);
+}
+
 /*
  * SCROLL BUTTONS - Discrete arrow buttons for scrolling projects
  * Positioned on left/right edges, vertically centered
@@ -1433,6 +1255,8 @@ textarea.form-control {
     border-radius: 50%;
     color: var(--text-primary);
     box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
     
     /* Interaction */
     cursor: pointer;
@@ -1448,8 +1272,10 @@ textarea.form-control {
     background: var(--bg-tertiary);
     border-color: var(--accent-primary);
     color: var(--accent-primary);
-    transform: translateY(-50%) scale(1.1);
-    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
+    transform: translateY(-50%);
+    box-shadow: var(--card-shadow-pop), var(--card-shadow-pop-glow);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
 }
 
 .projects-scroll-btn:active {
@@ -1549,7 +1375,7 @@ textarea.form-control {
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: blur(12px);
+    filter: blur(2px);
     opacity: 0.7;
     animation: aurora 8s ease-in-out infinite alternate;
 }
@@ -1583,14 +1409,18 @@ h3 {
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
 }
 
 .sidebar-toggle:hover {
     background: var(--bg-tertiary);
     border-color: var(--accent-primary);
     color: var(--accent-primary);
-    transform: translateY(-50%) scale(1.1);
-    box-shadow: var(--card-shadow-hover), 0 4px 15px rgba(100, 0, 253, 0.2);
+    transform: translateY(-50%);
+    box-shadow: var(--card-shadow-pop), var(--card-shadow-pop-glow);
+    -webkit-backdrop-filter: blur(6px) saturate(150%);
+    backdrop-filter: blur(6px) saturate(150%);
 }
 
 .sidebar-toggle:active {
@@ -1633,11 +1463,14 @@ h3 {
     border-radius: var(--radius-sm);
     box-shadow: var(--card-shadow);
     transition: all 0.2s ease;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .education-item:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-1px);
+    box-shadow: var(--card-shadow-pop);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
 }
 
 .education-info {
@@ -1748,11 +1581,15 @@ a:hover .icon-inline {
     border-radius: var(--radius-lg);
     box-shadow: var(--card-shadow);
     transition: all 0.2s ease;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .got-questions:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-1px);
+    border-color: var(--accent-primary);
+    box-shadow: var(--card-shadow-pop), var(--card-shadow-pop-glow);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
 }
 
 /* ============================================
