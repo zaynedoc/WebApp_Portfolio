@@ -1717,9 +1717,9 @@ h3 {
 
 .album-artist {
     font-size: 0.95rem;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     margin-bottom: 0;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 /* Opinion container - fixed height with centered content */
@@ -1733,10 +1733,9 @@ h3 {
 
 .album-opinion {
     font-size: 1rem;
-    color: var(--text-muted);
+    color: var(--text-primary);
     line-height: 1.7;
-    font-style: italic;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     margin: 0;
 }
 
