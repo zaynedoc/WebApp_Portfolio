@@ -66,39 +66,10 @@
     </div>
 </section>
 
-<section class="services-section">
-    <h2>My Specialties</h2>
-    
-    <div class="services-list">        
-        <div class="service-item">
-            <div class="service-info">
-                <i class="bi bi-window"></i>
-                <span class="service-name">Full-Stack Development</span>
-            </div>
-            <span class="service-note">Learning</span>
-        </div>
-
-        <div class="service-item">
-            <div class="service-info">
-                <img class="icon-inline" src="~/images/atlassian.png" alt="Atlassian" />
-                <span class="service-name">Atlassian Administration</span>
-            </div>
-            <span class="service-note">Learning</span>
-        </div>
-        
-        <div class="service-item">
-            <div class="service-info">
-                <i class="bi bi-database"></i>
-                <span class="service-name">Database Design</span>
-            </div>
-            <span class="service-note">Learning</span>
-        </div>
-        
-    </div>
-</section>
-
 <section class="tools-section">
-    <h2>Tools & Technologies</h2>
+    <div class="section-header">
+        <h2>Tools & Technologies</h2>
+    </div>
     
     <div class="tools-grid">
         @foreach (var tool in Model.ToolImages)
@@ -111,7 +82,9 @@
 </section>
 
 <section class="education-section">
-    <h2>Software Proficiency</h2>
+    <div class="section-header">
+        <h2>Software Proficiency</h2>
+    </div>
 
     <div class="education-list">
         <div class="education-item">
@@ -150,7 +123,9 @@
 </section>
 
 <section class="education-section">
-    <h2>Education & Extracurriculars</h2>
+    <div class="section-header">
+        <h2>Education</h2>
+    </div>
     
     <div class="education-list">
         
@@ -159,50 +134,150 @@
                 <i class="bi bi-mortarboard"></i>
                 <div class="education-details">
                     <span class="education-name">University of Central Florida</span>
-                    <span class="education-description">Information Technology, B.S. · Cybersecurity, Minor</span>
+                    <ul class="education-bullets">
+                        <li>Information Technology, B.S.</li>
+                        <li>Cybersecurity, Minor</li>
+                    </ul>
                 </div>
             </div>
-            <span class="education-date">2024 - Present</span>
+            <span class="education-date">Aug 2024 - May 2028</span>
         </div>
 
         <div class="education-item">
             <div class="education-info">
-                <i class="bi bi-code-slash"></i>
+                <i class="bi bi-mortarboard"></i>
                 <div class="education-details">
-                    <span class="education-name">Knights Hacks</span>
-                    <span class="education-description">Outreach Team · Projects, Networking, and Hackathons</span>
+                    <span class="education-name">Atlantic Coast High School</span>
+                    <ul class="education-bullets">
+                        <li>Weighted GPA: 4.568</li>
+                        <li>Ranked 19th out of 600 students</li>
+                    </ul>
                 </div>
             </div>
-            <span class="education-date">2025 - Present</span>
-        </div>
-
-        <div class="education-item"> 
-            <div class="education-info">
-                <i class="bi bi-people"></i>
-                <div class="education-details">
-                    <span class="education-name">VASA Philanthropy</span>
-                    <span class="education-description">Vietnamese-American Student Association · Philanthropy Committee</span>
-                </div>
-            </div>
-            <span class="education-date">2025 - Present</span>
-        </div>
-        
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-book"></i>
-                <div class="education-details">
-                    <span class="education-name">Self-Learning</span>
-                    <span class="education-description">Microsoft Learn, Codecademy, Documentation Reading, Building Projects</span>
-                </div>
-            </div>
-            <span class="education-date">Ongoing</span>
+            <span class="education-date">Aug 2020 - May 2024</span>
         </div>
         
     </div>
 </section>
 
 <section class="education-section">
-    <h2>Fun Facts About Me</h2>
+    <div class="section-header">
+        <h2>Extracurriculars</h2>
+    </div>
+    
+    <div class="education-list">
+
+        <div class="education-item">
+            <div class="education-info">
+                <i class="bi bi-code-slash"></i>
+                <div class="education-details">
+                    <span class="education-name">UCF Knight Hacks, Outreach Team Member</span>
+                    <ul class="education-bullets">
+                        <li>Attending multiple student organization events to promote Knight Hacks to new audiences</li>
+                        <li>Creating promotional material for Knight Hacks to encourage students to join</li>
+                        <li>Attending hackathon events to work with teams on creating a project</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="education-date">Jan 2025 - Present</span>
+        </div>
+
+        <div class="education-item">
+            <div class="education-info">
+                <i class="bi bi-controller"></i>
+                <div class="education-details">
+                    <span class="education-name">Moonstone Games, QA Tester</span>
+                    <ul class="education-bullets">
+                        <li>Executed detailed explanations to update and improve feedback</li>
+                        <li>Conducted bug testing leading to multiple positive improvements in gameplay experience</li>
+                        <li>Coordinated with other QA testers to improve the usability and overall experience quality</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="education-date">Oct 2024 - Dec 2025</span>
+        </div>
+
+        <div class="education-item"> 
+            <div class="education-info">
+                <i class="bi bi-people"></i>
+                <div class="education-details">
+                    <span class="education-name">Vietnamese-American Student Association (VASA), General Student Member</span>
+                    <ul class="education-bullets">
+                        <li>Philanthropy Committee</li>
+                        <li>Media Committee</li>
+                        <li>Decorations Committee</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="education-date">Aug 2024 - Present</span>
+        </div>
+
+        <div class="education-item">
+            <div class="education-info">
+                <i class="bi bi-key"></i>
+                <div class="education-details">
+                    <span class="education-name">Key Club, Secretary</span>
+                    <ul class="education-bullets">
+                        <li>Documented meeting minutes and maintained organized records</li>
+                        <li>Recruited new members and promoted volunteer initiatives</li>
+                        <li>Coordinated with leadership to plan community service events</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="education-date">Oct 2023 - May 2024</span>
+        </div>
+
+        <div class="education-item">
+            <div class="education-info">
+                <i class="bi bi-globe-asia-australia"></i>
+                <div class="education-details">
+                    <span class="education-name">Asian Student Association, Secretary</span>
+                    <ul class="education-bullets">
+                        <li>Recorded briefings and kept other members informed of events</li>
+                        <li>Promoted club to other students to increase membership</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="education-date">May 2023 - May 2024</span>
+        </div>
+
+        <div class="education-item">
+            <div class="education-info">
+                <i class="bi bi-tools"></i>
+                <div class="education-details">
+                    <span class="education-name">Skills USA, Secretary</span>
+                    <ul class="education-bullets">
+                        <li>Recorded briefings and kept other members informed of events</li>
+                        <li>Tracked membership participation through Excel spreadsheets</li>
+                        <li>Assisted in organizing meetings and readying members for competitions</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="education-date">Oct 2022 - May 2024</span>
+        </div>
+
+        <div class="education-item">
+            <div class="education-info">
+                <i class="bi bi-compass"></i>
+                <div class="education-details">
+                    <span class="education-name">North Florida Council of Venture Scouts, Vice President</span>
+                    <ul class="education-bullets">
+                        <li>Held weekly meetings with council</li>
+                        <li>Aided in planning events and campouts for aspiring venture scouts</li>
+                        <li>Accountable for leading meetings and decisions in absence of president</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="education-date">May 2022 - May 2023</span>
+        </div>
+        
+    </div>
+</section>
+
+<section class="education-section">
+    <div class="section-header">
+        <h2>Fun Facts</h2>
+    </div>
 
     <div class="education-list">
         <div class="education-item">

@@ -1521,6 +1521,18 @@ h3 {
     color: var(--text-secondary);
 }
 
+.education-bullets {
+    margin: 0.25rem 0 0 0;
+    padding-left: 1.25rem;
+    list-style-type: disc;
+}
+
+.education-bullets li {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
 .education-date {
     font-size: 0.875rem;
     color: var(--text-muted);
