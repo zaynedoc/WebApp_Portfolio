@@ -1540,6 +1540,295 @@ h3 {
 }
 
 /* ============================================
+   COLLAPSIBLE SECTIONS - Accordion with fade
+   ============================================
+   Expandable/collapsible content sections with
+   smooth height + opacity transitions.
+*/
+
+.collapsible-section {
+    margin-bottom: 0.5rem;
+    width: 100%;
+    max-width: 800px;  /* Match footer/content width */
+}
+
+.collapsible-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.collapsible-header:hover {
+    background-color: var(--bg-tertiary);
+    box-shadow: var(--card-shadow-pop);
+}
+
+.collapsible-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.collapsible-icon {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    transition: transform 0.3s ease;
+}
+
+.collapsible-section.is-open .collapsible-icon {
+    transform: rotate(180deg);
+}
+
+.collapsible-content {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.collapsible-content-inner {
+    padding: 1rem 0;
+}
+
+/* Remove margin from first/last children in collapsible */
+.collapsible-content-inner > *:first-child {
+    margin-top: 0;
+}
+
+.collapsible-content-inner > *:last-child {
+    margin-bottom: 0;
+}
+
+/* Nested sections inside collapsible don't need extra margin */
+.collapsible-content-inner .tools-section,
+.collapsible-content-inner .education-section {
+    margin-bottom: 1.5rem;
+}
+
+.collapsible-content-inner .tools-section:last-child,
+.collapsible-content-inner .education-section:last-child {
+    margin-bottom: 0;
+}
+
+/* Remove section header styling when inside collapsible */
+.collapsible-content-inner .section-header {
+    margin-bottom: 0.75rem;
+}
+
+.collapsible-content-inner .section-header h2 {
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   ALBUM TESTIMONIAL - Two-column layout like testimonials
+   ============================================
+*/
+
+.album-testimonial {
+    padding: 2rem 0;
+}
+
+.album-testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;  /* Align to top so text doesn't shift */
+}
+
+/* Image stack container */
+.album-image-stack {
+    position: relative;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.album-image-item {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.album-image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.album-image-item.active {
+    z-index: 10;
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+}
+
+.album-image-item.prev {
+    z-index: 5;
+    transform: rotate(-6deg) scale(0.95) translateX(-20px);
+    opacity: 0.7;
+}
+
+.album-image-item.next {
+    z-index: 5;
+    transform: rotate(6deg) scale(0.95) translateX(20px);
+    opacity: 0.7;
+}
+
+.album-image-item.hidden {
+    z-index: 1;
+    transform: scale(0.9);
+    opacity: 0;
+}
+
+/* Text content - fixed height layout to prevent shifting */
+.album-text-content {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+    min-height: 320px;  /* Match image stack height */
+}
+
+.album-text-header {
+    /* Fixed section for title and artist */
+    flex-shrink: 0;
+}
+
+.album-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.album-artist {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Opinion container - fixed height with centered content */
+.album-opinion-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 120px;  /* Fixed area for opinion text */
+    padding: 1.5rem 0;
+}
+
+.album-opinion {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-style: italic;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    margin: 0;
+}
+
+.album-opinion::before {
+    content: '"';
+}
+
+.album-opinion::after {
+    content: '"';
+}
+
+/* Navigation buttons - styled like Home page scroll buttons */
+.album-nav-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.album-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(2px) saturate(120%);
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+}
+
+.album-nav-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    box-shadow: var(--card-shadow-pop), var(--card-shadow-pop-glow);
+    backdrop-filter: var(--glass-blur-hover);
+    -webkit-backdrop-filter: var(--glass-blur-hover);
+}
+
+.album-nav-btn:active {
+    transform: scale(0.95);
+}
+
+.album-nav-btn i {
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+}
+
+.album-nav-btn.prev:hover i {
+    transform: translateX(-2px);
+}
+
+.album-nav-btn.next:hover i {
+    transform: translateX(2px);
+}
+
+/* Responsive: Stack on mobile */
+@media (max-width: 768px) {
+    .album-testimonial-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .album-image-stack {
+        height: 280px;
+    }
+    
+    .album-image-item {
+        width: 240px;
+        height: 240px;
+    }
+    
+    .album-text-content {
+        text-align: center;
+        min-height: auto;
+    }
+    
+    .album-opinion-container {
+        min-height: 100px;
+    }
+    
+    .album-nav-buttons {
+        justify-content: center;
+    }
+}
+
+/* ============================================
    INLINE ICONS - Custom icons matching Bootstrap Icons
    ============================================
    Makes custom logo images (like Atlassian, Adobe) display 

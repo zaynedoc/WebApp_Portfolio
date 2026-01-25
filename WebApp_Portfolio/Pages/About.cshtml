@@ -66,260 +66,309 @@
     </div>
 </section>
 
-<section class="tools-section">
-    <div class="section-header">
-        <h2>Tools & Technologies</h2>
+@* ===== SKILLS SECTION (Collapsible) ===== *@
+<div class="collapsible-section" data-collapsible data-accordion-group="about" data-default-open="true">
+    <div class="collapsible-header">
+        <h2>Skills</h2>
+        <i class="bi bi-chevron-down collapsible-icon"></i>
     </div>
-    
-    <div class="tools-grid">
-        @foreach (var tool in Model.ToolImages)
-        {
-            <div class="tool-card" data-tool-card>
-                <img src="@Url.Content(tool.Path)" alt="@tool.DisplayName" />
-            </div>
-        }
+    <div class="collapsible-content">
+        <div class="collapsible-content-inner">
+            
+            <section class="tools-section">
+                <div class="section-header">
+                    <h2>Tools & Technologies</h2>
+                </div>
+                <div class="tools-grid">
+                    @foreach (var tool in Model.ToolImages)
+                    {
+                        <div class="tool-card" data-tool-card>
+                            <img src="@Url.Content(tool.Path)" alt="@tool.DisplayName" />
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <section class="education-section">
+                <div class="section-header">
+                    <h2>Software Proficiency</h2>
+                </div>
+                <div class="education-list">
+                    <div class="education-item">
+                        <div class="education-info">
+                            <img class="icon-inline" src="~/images/adobe.png" alt="Adobe" />
+                            <div class="education-details">
+                                <span class="education-name">Adobe</span>
+                                <span class="education-description">After Effects, Dimension, Photoshop, and Premiere Pro</span>
+                            </div>
+                        </div>
+                        <span class="education-date">2022</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <img class="icon-inline" src="~/images/atlassian.png" alt="Atlassian" />
+                            <div class="education-details">
+                                <span class="education-name">Atlassian</span>
+                                <span class="education-description">Confluence, Jira, and ScriptRunner</span>
+                            </div>
+                        </div>
+                        <span class="education-date">2025</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-microsoft"></i>
+                            <div class="education-details">
+                                <span class="education-name">Microsoft</span>
+                                <span class="education-description">Excel, Form, PowerPoint, Visio, and Word</span>
+                            </div>
+                        </div>
+                        <span class="education-date">2018</span>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
     </div>
-</section>
+</div>
 
-<section class="education-section">
-    <div class="section-header">
-        <h2>Software Proficiency</h2>
+@* ===== MY JOURNEY SECTION (Collapsible) ===== *@
+<div class="collapsible-section" data-collapsible data-accordion-group="about">
+    <div class="collapsible-header">
+        <h2>My Journey</h2>
+        <i class="bi bi-chevron-down collapsible-icon"></i>
     </div>
-
-    <div class="education-list">
-        <div class="education-item">
-            <div class="education-info">
-                <img class="icon-inline" src="~/images/adobe.png" alt="Adobe" />
-                <div class="education-details">
-                    <span class="education-name">Adobe</span>
-                    <span class="education-description">After Effects, Dimension, Photoshop, and Premiere Pro</span>
+    <div class="collapsible-content">
+        <div class="collapsible-content-inner">
+            
+            <section class="education-section">
+                <div class="section-header">
+                    <h2>Education</h2>
                 </div>
-            </div>
-            <span class="education-date">2022</span>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <img class="icon-inline" src="~/images/atlassian.png" alt="Atlassian" />
-                <div class="education-details">
-                    <span class="education-name">Atlassian</span>
-                    <span class="education-description">Confluence, Jira, and ScriptRunner</span>
+                <div class="education-list">
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-mortarboard"></i>
+                            <div class="education-details">
+                                <span class="education-name">University of Central Florida</span>
+                                <ul class="education-bullets">
+                                    <li>Information Technology, B.S.</li>
+                                    <li>Cybersecurity, Minor</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">Aug 2024 - May 2028</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-mortarboard"></i>
+                            <div class="education-details">
+                                <span class="education-name">Atlantic Coast High School</span>
+                                <ul class="education-bullets">
+                                    <li>Weighted GPA: 4.568</li>
+                                    <li>Ranked 19th out of 600 students</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">Aug 2020 - May 2024</span>
+                    </div>
                 </div>
-            </div>
-            <span class="education-date">2025</span>
-        </div>
+            </section>
 
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-microsoft"></i>
-                <div class="education-details">
-                    <span class="education-name">Microsoft</span>
-                    <span class="education-description">Excel, Form, PowerPoint, Visio, and Word</span>
+            <section class="education-section">
+                <div class="section-header">
+                    <h2>Extracurriculars</h2>
                 </div>
-            </div>
-            <span class="education-date">2018</span>
+                <div class="education-list">
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-code-slash"></i>
+                            <div class="education-details">
+                                <span class="education-name">UCF Knight Hacks, Outreach Team Member</span>
+                                <ul class="education-bullets">
+                                    <li>Attending multiple student organization events to promote Knight Hacks to new audiences</li>
+                                    <li>Creating promotional material for Knight Hacks to encourage students to join</li>
+                                    <li>Attending hackathon events to work with teams on creating a project</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">Jan 2025 - Present</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-controller"></i>
+                            <div class="education-details">
+                                <span class="education-name">Moonstone Games, QA Tester</span>
+                                <ul class="education-bullets">
+                                    <li>Executed detailed explanations to update and improve feedback</li>
+                                    <li>Conducted bug testing leading to multiple positive improvements in gameplay experience</li>
+                                    <li>Coordinated with other QA testers to improve the usability and overall experience quality</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">Oct 2024 - Dec 2025</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-people"></i>
+                            <div class="education-details">
+                                <span class="education-name">Vietnamese-American Student Association (VASA), General Student Member</span>
+                                <ul class="education-bullets">
+                                    <li>Philanthropy Committee</li>
+                                    <li>Media Committee</li>
+                                    <li>Decorations Committee</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">Aug 2024 - Present</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-key"></i>
+                            <div class="education-details">
+                                <span class="education-name">Key Club, Secretary</span>
+                                <ul class="education-bullets">
+                                    <li>Documented meeting minutes and maintained organized records</li>
+                                    <li>Recruited new members and promoted volunteer initiatives</li>
+                                    <li>Coordinated with leadership to plan community service events</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">Oct 2023 - May 2024</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-globe-asia-australia"></i>
+                            <div class="education-details">
+                                <span class="education-name">Asian Student Association, Secretary</span>
+                                <ul class="education-bullets">
+                                    <li>Recorded briefings and kept other members informed of events</li>
+                                    <li>Promoted club to other students to increase membership</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">May 2023 - May 2024</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-tools"></i>
+                            <div class="education-details">
+                                <span class="education-name">Skills USA, Secretary</span>
+                                <ul class="education-bullets">
+                                    <li>Recorded briefings and kept other members informed of events</li>
+                                    <li>Tracked membership participation through Excel spreadsheets</li>
+                                    <li>Assisted in organizing meetings and readying members for competitions</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">Oct 2022 - May 2024</span>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-compass"></i>
+                            <div class="education-details">
+                                <span class="education-name">North Florida Council of Venture Scouts, Vice President</span>
+                                <ul class="education-bullets">
+                                    <li>Held weekly meetings with council</li>
+                                    <li>Aided in planning events and campouts for aspiring venture scouts</li>
+                                    <li>Accountable for leading meetings and decisions in absence of president</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="education-date">May 2022 - May 2023</span>
+                    </div>
+                </div>
+            </section>
+            
         </div>
     </div>
-</section>
+</div>
 
-<section class="education-section">
-    <div class="section-header">
-        <h2>Education</h2>
+@* ===== MORE ABOUT ME SECTION (Collapsible) ===== *@
+<div class="collapsible-section" data-collapsible data-accordion-group="about">
+    <div class="collapsible-header">
+        <h2>More About Me</h2>
+        <i class="bi bi-chevron-down collapsible-icon"></i>
     </div>
-    
-    <div class="education-list">
-        
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-mortarboard"></i>
-                <div class="education-details">
-                    <span class="education-name">University of Central Florida</span>
-                    <ul class="education-bullets">
-                        <li>Information Technology, B.S.</li>
-                        <li>Cybersecurity, Minor</li>
-                    </ul>
+    <div class="collapsible-content">
+        <div class="collapsible-content-inner">
+            
+            <section class="education-section">
+                <div class="section-header">
+                    <h2>Favorite Albums</h2>
                 </div>
-            </div>
-            <span class="education-date">Aug 2024 - May 2028</span>
-        </div>
+                <div class="album-testimonial" id="album-testimonial">
+                    <div class="album-testimonial-grid">
+                        <div class="album-image-stack" id="album-image-stack">
+                            <!-- Images will be positioned by JS -->
+                        </div>
+                        <div class="album-text-content">
+                            <div class="album-text-header">
+                                <h3 class="album-title" id="album-title"></h3>
+                                <p class="album-artist" id="album-artist"></p>
+                            </div>
+                            <div class="album-opinion-container">
+                                <p class="album-opinion" id="album-opinion"></p>
+                            </div>
+                            <div class="album-nav-buttons">
+                                <button class="album-nav-btn prev" onclick="prevAlbum()" aria-label="Previous album">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <button class="album-nav-btn next" onclick="nextAlbum()" aria-label="Next album">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-mortarboard"></i>
-                <div class="education-details">
-                    <span class="education-name">Atlantic Coast High School</span>
-                    <ul class="education-bullets">
-                        <li>Weighted GPA: 4.568</li>
-                        <li>Ranked 19th out of 600 students</li>
-                    </ul>
+            <section class="education-section">
+                <div class="section-header">
+                    <h2>Fun Facts</h2>
                 </div>
-            </div>
-            <span class="education-date">Aug 2020 - May 2024</span>
+                <div class="education-list">
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-geo"></i>
+                            <div class="education-details">
+                                UCF was my top option for college due to proximity
+                                to family and job opportunities. Living in Orlando
+                                was the bonus (if you ignore the traffic).
+                            </div>
+                        </div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-controller"></i>
+                            <div class="education-details">
+                                I have logged over 4,000 hours on Geometry Dash.
+                                I used to play it a lot back in high school,
+                                and it's one of my favorite video games of all time.
+                                It's one of the few games that inspired me to take
+                                a special interest in design when creating projects.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-info">
+                            <i class="bi bi-lightning-charge"></i>
+                            <div class="education-details">
+                                Although I'm extremely consistent with my gym program,
+                                from May to August of 2025, I did not miss a single day
+                                of lifting. The workouts averaged in over an hour in length.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
         </div>
-        
     </div>
-</section>
-
-<section class="education-section">
-    <div class="section-header">
-        <h2>Extracurriculars</h2>
-    </div>
-    
-    <div class="education-list">
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-code-slash"></i>
-                <div class="education-details">
-                    <span class="education-name">UCF Knight Hacks, Outreach Team Member</span>
-                    <ul class="education-bullets">
-                        <li>Attending multiple student organization events to promote Knight Hacks to new audiences</li>
-                        <li>Creating promotional material for Knight Hacks to encourage students to join</li>
-                        <li>Attending hackathon events to work with teams on creating a project</li>
-                    </ul>
-                </div>
-            </div>
-            <span class="education-date">Jan 2025 - Present</span>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-controller"></i>
-                <div class="education-details">
-                    <span class="education-name">Moonstone Games, QA Tester</span>
-                    <ul class="education-bullets">
-                        <li>Executed detailed explanations to update and improve feedback</li>
-                        <li>Conducted bug testing leading to multiple positive improvements in gameplay experience</li>
-                        <li>Coordinated with other QA testers to improve the usability and overall experience quality</li>
-                    </ul>
-                </div>
-            </div>
-            <span class="education-date">Oct 2024 - Dec 2025</span>
-        </div>
-
-        <div class="education-item"> 
-            <div class="education-info">
-                <i class="bi bi-people"></i>
-                <div class="education-details">
-                    <span class="education-name">Vietnamese-American Student Association (VASA), General Student Member</span>
-                    <ul class="education-bullets">
-                        <li>Philanthropy Committee</li>
-                        <li>Media Committee</li>
-                        <li>Decorations Committee</li>
-                    </ul>
-                </div>
-            </div>
-            <span class="education-date">Aug 2024 - Present</span>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-key"></i>
-                <div class="education-details">
-                    <span class="education-name">Key Club, Secretary</span>
-                    <ul class="education-bullets">
-                        <li>Documented meeting minutes and maintained organized records</li>
-                        <li>Recruited new members and promoted volunteer initiatives</li>
-                        <li>Coordinated with leadership to plan community service events</li>
-                    </ul>
-                </div>
-            </div>
-            <span class="education-date">Oct 2023 - May 2024</span>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-globe-asia-australia"></i>
-                <div class="education-details">
-                    <span class="education-name">Asian Student Association, Secretary</span>
-                    <ul class="education-bullets">
-                        <li>Recorded briefings and kept other members informed of events</li>
-                        <li>Promoted club to other students to increase membership</li>
-                    </ul>
-                </div>
-            </div>
-            <span class="education-date">May 2023 - May 2024</span>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-tools"></i>
-                <div class="education-details">
-                    <span class="education-name">Skills USA, Secretary</span>
-                    <ul class="education-bullets">
-                        <li>Recorded briefings and kept other members informed of events</li>
-                        <li>Tracked membership participation through Excel spreadsheets</li>
-                        <li>Assisted in organizing meetings and readying members for competitions</li>
-                    </ul>
-                </div>
-            </div>
-            <span class="education-date">Oct 2022 - May 2024</span>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-compass"></i>
-                <div class="education-details">
-                    <span class="education-name">North Florida Council of Venture Scouts, Vice President</span>
-                    <ul class="education-bullets">
-                        <li>Held weekly meetings with council</li>
-                        <li>Aided in planning events and campouts for aspiring venture scouts</li>
-                        <li>Accountable for leading meetings and decisions in absence of president</li>
-                    </ul>
-                </div>
-            </div>
-            <span class="education-date">May 2022 - May 2023</span>
-        </div>
-        
-    </div>
-</section>
-
-<section class="education-section">
-    <div class="section-header">
-        <h2>Fun Facts</h2>
-    </div>
-
-    <div class="education-list">
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-geo"></i>
-                <div class="education-details">
-                        UCF was my top option for college due to proximity
-                        to family and job opportunities. Living in Orlando
-                        was the bonus (if you ignore the traffic).
-                </div>
-            </div>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-controller"></i>
-                <div class="education-details">
-                        I have logged over 4,000 hours on Geometry Dash.
-                        I used to play it a lot back in high school,
-                        and it's one of my favorite video games of all time.
-                        It's one of the few games that inspired me to take
-                        a special interest in design when creating projects.
-                </div>
-            </div>
-        </div>
-
-        <div class="education-item">
-            <div class="education-info">
-                <i class="bi bi-lightning-charge"></i>
-                <div class="education-details">
-                        Although I'm extremely consistent with my gym program,
-                        from May to August of 2025, I did not miss a single day
-                        of lifting. The workouts averaged in over an hour in length.
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
+</div>
 
 @section Scripts {
     <script src="~/js/tilted-card.js" asp-append-version="true"></script>
+    <script src="~/js/collapsible-section.js" asp-append-version="true"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Initialize Tilted Card effect on profile photo
@@ -336,6 +385,107 @@
                 rotateAmplitude: 20,
                 scaleOnHover: 1.05
             });
+            
+            // Initialize collapsible sections (first one open by default)
+            window.initCollapsibleSections({
+                animationDuration: 400
+            });
+            
+            // Initialize album testimonial
+            initAlbumTestimonial();
         });
+        
+        // Album testimonial data and logic
+        const albums = [
+            {
+                title: "0.1 flaws and all.",
+                artist: "wave to earth",
+                opinion: "Favorite songs: homesick, so real, & sunny days. Reminds me of my freshman year of University, and I'm so glad I got the opportunity to watch this band perform live on June 2025!",
+                image: "@Url.Content("~/images/albums/0.1-flaws-and-all..jpg")"
+            },
+            {
+                title: "Nectar",
+                artist: "Joji",
+                opinion: "Favorite songs: Ew, NITROUS, & Pretty Boy. Very nice R&B album that brings me back to post-quarantine years. I've been a long-time fan of Joji before he became a musician, anticipating more music from him.",
+                image: "@Url.Content("~/images/albums/Nectar.jpg")"
+            },
+            {
+                title: "Parousia",
+                artist: "Yusuke Ishiwata (\"xi\")",
+                opinion: "Favorite songs: Ascension to Heaven, Halcyon, Freedom Dive, & Finders Keepers. Very great EDM album that I picked up from my time when I used to be really active on Geometry Dash.",
+                image: "@Url.Content("~/images/albums/Parousia.jpg")"
+            },
+            {
+                title: "Skool Luv Affair",
+                artist: "BTS",
+                opinion: "Favorite songs: Boy In Luv, Tomorrow, & Jump. I've always been a bigger fan of BTS's older works when they were heavier on rap and hip-hop. Also, Jump is severely underrated.",
+                image: "@Url.Content("~/images/albums/Skool-Luv-Affair.jpg")"
+            },
+            {
+                title: "Vessel",
+                artist: "twenty one pilots",
+                opinion: "Favorite songs: Ode to Sleep, Holding on to You, & Semi-Automatic. Absolute peak altnerative indie pop album. This is one of the few albums that I've consistently listened to for years (2017 to now).",
+                image: "@Url.Content("~/images/albums/Vessel.jpg")"
+            }
+        ];
+        
+        let currentAlbum = 0;
+        
+        function initAlbumTestimonial() {
+            const imageStack = document.getElementById('album-image-stack');
+            if (!imageStack) return;
+            
+            // Create image elements
+            albums.forEach((album, index) => {
+                const div = document.createElement('div');
+                div.className = 'album-image-item';
+                div.dataset.index = index;
+                div.innerHTML = `<img src="${album.image}" alt="${album.title}" />`;
+                div.addEventListener('click', () => goToAlbum(index));
+                imageStack.appendChild(div);
+            });
+            
+            updateAlbumDisplay();
+        }
+        
+        function updateAlbumDisplay() {
+            const album = albums[currentAlbum];
+            
+            // Update text
+            document.getElementById('album-title').textContent = album.title;
+            document.getElementById('album-artist').textContent = album.artist;
+            document.getElementById('album-opinion').textContent = album.opinion;
+            
+            // Update image positions
+            const items = document.querySelectorAll('.album-image-item');
+            items.forEach((item, index) => {
+                item.classList.remove('active', 'prev', 'next', 'hidden');
+                
+                if (index === currentAlbum) {
+                    item.classList.add('active');
+                } else if (index === (currentAlbum - 1 + albums.length) % albums.length) {
+                    item.classList.add('prev');
+                } else if (index === (currentAlbum + 1) % albums.length) {
+                    item.classList.add('next');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+        
+        function nextAlbum() {
+            currentAlbum = (currentAlbum + 1) % albums.length;
+            updateAlbumDisplay();
+        }
+        
+        function prevAlbum() {
+            currentAlbum = (currentAlbum - 1 + albums.length) % albums.length;
+            updateAlbumDisplay();
+        }
+        
+        function goToAlbum(index) {
+            currentAlbum = index;
+            updateAlbumDisplay();
+        }
     </script>
 }
