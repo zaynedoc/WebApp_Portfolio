@@ -101,27 +101,11 @@
     <h2>Tools & Technologies</h2>
     
     <div class="tools-grid">
-        @foreach (var skill in Model.Skills)
+        @foreach (var tool in Model.ToolImages)
         {
-            <div class="tool-item">
-                @if (skill.HasBootstrapIcon)
-                {
-                    <i class="@skill.GetFullIconClass()"></i>
-                }
-                else if (skill.HasCustomIcon)
-                {
-                    <img class="icon-inline" src="@Url.Content(skill.CustomIconPath)" alt="@skill.Name" />
-                }
-                else
-                {
-                    <i class="bi bi-code-slash"></i>
-                }
-                <span>@skill.Name</span>
+            <div class="tool-card" data-tool-card>
+                <img src="@Url.Content(tool.Path)" alt="@tool.DisplayName" />
             </div>
-        }
-        @if (!Model.Skills.Any())
-        {
-            <p class="text-muted">No tools configured yet.</p>
         }
     </div>
 </section>
@@ -192,7 +176,7 @@
             <span class="education-date">2025 - Present</span>
         </div>
 
-        <div class="education-item">
+        <div class="education-item"> 
             <div class="education-info">
                 <i class="bi bi-people"></i>
                 <div class="education-details">
@@ -263,13 +247,19 @@
     <script src="~/js/tilted-card.js" asp-append-version="true"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize Tilted Card effect with settings from component file
+            // Initialize Tilted Card effect on profile photo
             window.initTiltedCard('about-image-tilt', {
                 rotateAmplitude: 30,
                 scaleOnHover: 1,
                 showMobileWarning: false,
                 showTooltip: false,
                 displayOverlayContent: false
+            });
+            
+            // Initialize Tilted Card effect on all tool cards
+            window.initToolCards({
+                rotateAmplitude: 20,
+                scaleOnHover: 1.05
             });
         });
     </script>

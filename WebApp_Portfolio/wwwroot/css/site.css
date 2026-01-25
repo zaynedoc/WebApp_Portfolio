@@ -878,6 +878,7 @@ textarea.form-control {
 .about-image {
     position: relative;
     perspective: 800px;
+    cursor: pointer;
 }
 
 .about-image img {
@@ -1019,41 +1020,60 @@ textarea.form-control {
     color: var(--text-muted);
 }
 
-/* Tools Grid */
+/* Tools Grid - Flingable Cards */
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(5, 1fr);
     gap: 1rem;
 }
 
-.tool-item {
+.tool-card {
+    position: relative;
+    perspective: 800px;
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: center;
     padding: 1rem;
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     box-shadow: var(--card-shadow);
-    transition: all 0.2s ease;
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
+    overflow: visible;
 }
 
-.tool-item:hover {
-    box-shadow: var(--card-shadow-pop);
-    backdrop-filter: var(--glass-blur-hover);
-    -webkit-backdrop-filter: var(--glass-blur-hover);
+.tool-card img {
+    max-width: 70%;
+    max-height: 70%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-style: preserve-3d;
+    will-change: transform;
 }
 
-.tool-item i {
-    font-size: 1.25rem;
-    color: var(--text-secondary);
+/* Responsive: 4 columns on smaller screens */
+@media (max-width: 900px) {
+    .tools-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
-.tool-item span {
-    color: var(--text-primary);
-    font-size: 0.875rem;
+/* Responsive: 3 columns on tablet */
+@media (max-width: 700px) {
+    .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Responsive: 2 columns on mobile */
+@media (max-width: 480px) {
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* ============================================
