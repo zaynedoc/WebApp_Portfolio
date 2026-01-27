@@ -336,37 +336,137 @@ body {
     text-align: center;
 }
 
-/* Social Links - Bottom of sidebar */
-.social-links {
+/* Social Icons Component - Bottom of sidebar */
+.social-icons-container {
+    position: relative;
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 1rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 2px;
+    padding: 6px;
+    border-radius: 16px;
+    background: var(--bg-primary);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin: 0 auto;
+    width: fit-content;
 }
 
-.social-links a {
+.social-icons-gradient-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(to bottom, rgba(104, 0, 253, 0.06), transparent);
+    pointer-events: none;
+}
+
+.social-icon-link {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 40px;
     height: 40px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Reset button styles for social icon buttons */
+.social-icon-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+.social-icon-bg {
+    align-items: center;
+    position: absolute;
+    inset: 4px;
+    border-radius: 8px;
+    background: rgba(104, 0, 253, 0.15);
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon-link.hovered .social-icon-bg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.social-icon-svg {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.25s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.social-links a:hover {
+    .social-icon-svg svg {
+        align-items: center;
+        width: 18px;
+        height: 18px;
+    }
+
+.social-icon-link.hovered .social-icon-svg {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 4px 15px rgba(100, 0, 253, 0.2);
-    transform: translateY(-2px);
+    transform: scale(1.1);
 }
 
-.social-links a i {
-    font-size: 1.25rem;
+.social-icon-underline {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 2px;
+    width: 0;
+    border-radius: 2px;
+    background: var(--accent-primary);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon-link.hovered .social-icon-underline {
+    width: 12px;
+    opacity: 1;
+}
+
+.social-icon-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+}
+
+.social-icon-link.hovered .social-icon-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-arrow {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: var(--text-primary);
 }
 
 
