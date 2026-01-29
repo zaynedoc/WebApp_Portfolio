@@ -189,3 +189,99 @@
     });
 
 })();
+
+// Mobile Navigation Scroll Indicators
+// Shows fade gradients when nav menu is scrollable
+(function() {
+    function initMobileNavScroll() {
+        const navMenu = document.querySelector('.nav-menu');
+        const navList = document.querySelector('.nav-menu ul');
+        
+        if (!navMenu || !navList) return;
+        
+        function updateScrollIndicators() {
+            // Only apply on mobile
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('has-overflow', 'scrolled-start', 'scrolled-end');
+                return;
+            }
+            
+            const hasOverflow = navList.scrollWidth > navList.clientWidth;
+            const scrollLeft = navList.scrollLeft;
+            const maxScroll = navList.scrollWidth - navList.clientWidth;
+            
+            navMenu.classList.toggle('has-overflow', hasOverflow);
+            navMenu.classList.toggle('scrolled-start', scrollLeft > 10);
+            navMenu.classList.toggle('scrolled-end', scrollLeft >= maxScroll - 10);
+        }
+        
+        // Update on scroll
+        navList.addEventListener('scroll', updateScrollIndicators, { passive: true });
+        
+        // Update on resize
+        window.addEventListener('resize', updateScrollIndicators, { passive: true });
+        
+        // Initial check
+        updateScrollIndicators();
+        
+        // Re-check after fonts load
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(updateScrollIndicators);
+        }
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initMobileNavScroll);
+    } else {
+        initMobileNavScroll();
+    }
+})();
+
+// Social Icons Touch Support
+// Improves hover effects for touch devices
+(function() {
+    function initSocialIconsTouch() {
+        const container = document.getElementById('socialIconsContainer');
+        if (!container) return;
+        
+        const links = container.querySelectorAll('.social-icon-link');
+        
+        // Detect touch device
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        if (isTouchDevice) {
+            links.forEach(link => {
+                // On touch, briefly show hover state then navigate
+                link.addEventListener('touchstart', function() {
+                    this.classList.add('hovered');
+                }, { passive: true });
+                
+                link.addEventListener('touchend', function() {
+                    // Keep hover effect briefly for visual feedback
+                    setTimeout(() => {
+                        this.classList.remove('hovered');
+                    }, 150);
+                }, { passive: true });
+            });
+        } else {
+            // Mouse devices - use mouseenter/mouseleave
+            links.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.classList.add('hovered');
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.classList.remove('hovered');
+                });
+            });
+        }
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSocialIconsTouch);
+    } else {
+        initSocialIconsTouch();
+    }
+})();
