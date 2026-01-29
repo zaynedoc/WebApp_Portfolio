@@ -2139,10 +2139,10 @@ body.sidebar-collapsed .sidebar-toggle {
         padding: 0;
         flex-direction: column;
         height: auto;
-        position: relative; /* For absolute positioning of social icons */
+        position: relative; /* Positioning context for social icons */
     }
     
-    /* ===== MOBILE HEADER: Logo + Social Icons ===== */
+    /* ===== MOBILE HEADER: Logo ===== */
     .logo-section {
         display: flex;
         align-items: center;
@@ -2261,23 +2261,23 @@ body.sidebar-collapsed .sidebar-toggle {
     }
     
     /* ===== MOBILE SOCIAL ICONS: In Header Row ===== */
-    /* Position social icons absolutely within sidebar-content, aligned with logo */
+    /* Position social icons absolutely within the header row, parallel with logo */
     .social-icons-container {
         position: absolute;
         top: 0;
         right: 1rem;
-        height: var(--mobile-header-height);
+        height: var(--mobile-header-height); /* Match header height exactly */
         display: flex;
-        align-items: center;
-        padding: 4px;
-        gap: 1px;
-        border-radius: 10px;
+        align-items: center; /* Center vertically within header height */
+        padding: 6px 8px;
+        gap: 2px;
+        border-radius: 12px;
         margin: 0;
     }
     
     .social-icon-link {
-        width: 32px;
-        height: 32px;
+        width: 30px;
+        height: 30px;
         border-radius: 8px;
     }
     
@@ -2319,12 +2319,13 @@ body.sidebar-collapsed .sidebar-toggle {
 /* ===== EXTRA SMALL SCREENS (320px - 400px) ===== */
 @media (max-width: 400px) {
     .social-icons-container {
-        padding: 3px;
+        padding: 5px 6px; /* Slightly smaller but still uniform */
+        right: 0.75rem;
     }
     
     .social-icon-link {
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
     }
     
     .social-icon-svg svg {

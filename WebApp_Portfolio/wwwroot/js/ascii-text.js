@@ -262,8 +262,31 @@
             this.scene = new THREE.Scene();
             this.mouse = { x: this.width / 2, y: this.height / 2 };
             this.animationFrameId = 0;
+            
+            // Mobile optimization
+            this.mobileBreakpoint = options.mobileBreakpoint || 768;
+            this.isMobile = window.innerWidth <= this.mobileBreakpoint;
+            this.mobileRenderComplete = false;
+            this.checkMobileState = this.checkMobileState.bind(this);
+            window.addEventListener('resize', this.checkMobileState);
 
             this.onMouseMove = this.onMouseMove.bind(this);
+        }
+        
+        // Check if we've crossed the mobile breakpoint
+        checkMobileState() {
+            const wasMobile = this.isMobile;
+            this.isMobile = window.innerWidth <= this.mobileBreakpoint;
+            
+            // Transitioned between mobile/desktop - reset render state
+            if (wasMobile !== this.isMobile) {
+                this.mobileRenderComplete = false;
+                
+                // If transitioning to desktop, restore mouse to center initially
+                if (!this.isMobile) {
+                    this.mouse = { x: this.width / 2, y: this.height / 2 };
+                }
+            }
         }
 
         async init() {
@@ -342,6 +365,9 @@
         }
 
         onMouseMove(evt) {
+            // Skip mouse tracking on mobile - keep centered
+            if (this.isMobile) return;
+            
             const e = evt.touches ? evt.touches[0] : evt;
             const bounds = this.container.getBoundingClientRect();
             const x = e.clientX - bounds.left;
@@ -351,10 +377,40 @@
 
         animate() {
             const animateFrame = () => {
+                // Skip animation on mobile - keeps display static and saves resources
+                if (this.isMobile) {
+                    // Render once more to ensure final state, then stop
+                    if (!this.mobileRenderComplete) {
+                        this.renderStaticFrame();
+                        this.mobileRenderComplete = true;
+                    }
+                    this.animationFrameId = requestAnimationFrame(animateFrame);
+                    return;
+                }
+                
+                this.mobileRenderComplete = false;
                 this.animationFrameId = requestAnimationFrame(animateFrame);
                 this.render();
             };
             animateFrame();
+        }
+        
+        // Render a single static frame for mobile (centered, no animation)
+        renderStaticFrame() {
+            // Center the mouse position
+            this.mouse = { x: this.width / 2, y: this.height / 2 };
+            
+            // Reset mesh rotation to center
+            this.mesh.rotation.x = 0;
+            this.mesh.rotation.y = 0;
+            
+            // Set time to 0 for static display
+            this.mesh.material.uniforms.uTime.value = 0;
+            
+            // Render once
+            this.textCanvas.render();
+            this.texture.needsUpdate = true;
+            this.filter.render(this.scene, this.camera);
         }
 
         render() {
@@ -386,6 +442,7 @@
 
         dispose() {
             cancelAnimationFrame(this.animationFrameId);
+            window.removeEventListener('resize', this.checkMobileState);
             if (this.filter) {
                 this.filter.dispose();
                 if (this.filter.domElement.parentNode) {

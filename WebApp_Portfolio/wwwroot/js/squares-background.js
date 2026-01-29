@@ -134,19 +134,49 @@
             this.colorNum = options.colorNum !== undefined ? options.colorNum : 7.3;
             this.pixelSize = options.pixelSize !== undefined ? options.pixelSize : 2;
 
+            // Mobile optimization
+            this.mobileBreakpoint = options.mobileBreakpoint || 768;
+            this.isMobile = window.innerWidth <= this.mobileBreakpoint;
+            this.isPaused = false;
+
             this.handleMouseMove = this.handleMouseMove.bind(this);
             this.handleMouseLeave = this.handleMouseLeave.bind(this);
             this.resizeCanvas = this.resizeCanvas.bind(this);
             this.updateAnimation = this.updateAnimation.bind(this);
+            this.checkMobileState = this.checkMobileState.bind(this);
         }
 
         init() {
             this.resizeCanvas();
             window.addEventListener('resize', this.resizeCanvas);
-            // Listen on document instead of canvas to work through overlaying content
-            document.addEventListener('mousemove', this.handleMouseMove);
-            document.addEventListener('mouseleave', this.handleMouseLeave);
+            window.addEventListener('resize', this.checkMobileState);
+            
+            // Only add mouse listeners on desktop
+            if (!this.isMobile) {
+                document.addEventListener('mousemove', this.handleMouseMove);
+                document.addEventListener('mouseleave', this.handleMouseLeave);
+            }
+            
             this.animationFrameId = requestAnimationFrame(this.updateAnimation);
+        }
+        
+        // Check if we've crossed the mobile breakpoint
+        checkMobileState() {
+            const wasMobile = this.isMobile;
+            this.isMobile = window.innerWidth <= this.mobileBreakpoint;
+            
+            // Transitioned from desktop to mobile
+            if (!wasMobile && this.isMobile) {
+                document.removeEventListener('mousemove', this.handleMouseMove);
+                document.removeEventListener('mouseleave', this.handleMouseLeave);
+                this.hoveredSquare = null;
+                this.mousePosition = null;
+            }
+            // Transitioned from mobile to desktop
+            else if (wasMobile && !this.isMobile) {
+                document.addEventListener('mousemove', this.handleMouseMove);
+                document.addEventListener('mouseleave', this.handleMouseLeave);
+            }
         }
 
         resizeCanvas() {
@@ -332,6 +362,7 @@
 
         dispose() {
             window.removeEventListener('resize', this.resizeCanvas);
+            window.removeEventListener('resize', this.checkMobileState);
             document.removeEventListener('mousemove', this.handleMouseMove);
             document.removeEventListener('mouseleave', this.handleMouseLeave);
             if (this.animationFrameId) {
