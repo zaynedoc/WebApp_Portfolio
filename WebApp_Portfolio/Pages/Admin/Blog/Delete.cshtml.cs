@@ -13,10 +13,12 @@ namespace WebApp_Portfolio.Pages.Admin.Blog
     public class DeleteModel : PageModel
     {
         private readonly BlogService _blogService;
+        private readonly ISecurityEventLogger _securityEventLogger;
 
-        public DeleteModel(BlogService blogService)
+        public DeleteModel(BlogService blogService, ISecurityEventLogger securityEventLogger)
         {
             _blogService = blogService;
+            _securityEventLogger = securityEventLogger;
         }
 
         public BlogPost? BlogPost { get; set; }
@@ -50,6 +52,11 @@ namespace WebApp_Portfolio.Pages.Admin.Blog
             try
             {
                 await _blogService.DeletePostAsync(id);
+                await _securityEventLogger.LogAdminActionAsync(
+                    SecurityEventType.AdminContentDeleted,
+                    User.Identity?.Name ?? "Unknown",
+                    $"Deleted blog post: {postTitle}",
+                    new Dictionary<string, string> { { "PostId", id.ToString() } });
                 TempData["SuccessMessage"] = $"Blog post '{postTitle}' has been deleted.";
             }
             catch (Exception ex)

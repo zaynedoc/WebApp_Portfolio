@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
+using WebApp_Portfolio.Models;
 using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Pages.Admin.Projects
@@ -13,10 +14,12 @@ namespace WebApp_Portfolio.Pages.Admin.Projects
     public class EditModel : PageModel
     {
         private readonly ProjectService _projectService;
+        private readonly ISecurityEventLogger _securityEventLogger;
 
-        public EditModel(ProjectService projectService)
+        public EditModel(ProjectService projectService, ISecurityEventLogger securityEventLogger)
         {
             _projectService = projectService;
+            _securityEventLogger = securityEventLogger;
         }
 
         [BindProperty]
@@ -81,6 +84,11 @@ namespace WebApp_Portfolio.Pages.Admin.Projects
             try
             {
                 await _projectService.UpdateProjectAsync(project);
+                await _securityEventLogger.LogAdminActionAsync(
+                    SecurityEventType.AdminContentModified,
+                    User.Identity?.Name ?? "Unknown",
+                    $"Updated project: {project.Title}",
+                    new Dictionary<string, string> { { "ProjectId", project.Id.ToString() } });
                 TempData["SuccessMessage"] = $"Project '{project.Title}' has been updated successfully.";
                 return RedirectToPage("/Admin/Projects/Index");
             }

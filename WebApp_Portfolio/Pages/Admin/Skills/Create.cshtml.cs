@@ -14,10 +14,12 @@ namespace WebApp_Portfolio.Pages.Admin.Skills
     public class CreateModel : PageModel
     {
         private readonly SkillService _skillService;
+        private readonly ISecurityEventLogger _securityEventLogger;
 
-        public CreateModel(SkillService skillService)
+        public CreateModel(SkillService skillService, ISecurityEventLogger securityEventLogger)
         {
             _skillService = skillService;
+            _securityEventLogger = securityEventLogger;
         }
 
         [BindProperty]
@@ -64,6 +66,11 @@ namespace WebApp_Portfolio.Pages.Admin.Skills
             try
             {
                 await _skillService.CreateSkillAsync(skill);
+                await _securityEventLogger.LogAdminActionAsync(
+                    SecurityEventType.AdminContentCreated,
+                    User.Identity?.Name ?? "Unknown",
+                    $"Created skill: {skill.Name}",
+                    new Dictionary<string, string> { { "SkillId", skill.Id.ToString() } });
                 TempData["SuccessMessage"] = $"Skill '{skill.Name}' has been created successfully.";
                 return RedirectToPage("/Admin/Skills/Index");
             }

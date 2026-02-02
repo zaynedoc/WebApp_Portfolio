@@ -1,11 +1,54 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
+using Serilog.Events;
+using Serilog.Sinks.Http;
+using WebApp_Portfolio.Configuration;
 using WebApp_Portfolio.Data;
 using WebApp_Portfolio.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile("appsettings.Secrets.json", optional: true, reloadOnChange: true);
+
+// Configure Serilog for structured logging
+var siemSettings = builder.Configuration.GetSection(SiemSettings.SectionName).Get<SiemSettings>() ?? new SiemSettings();
+
+var loggerConfig = new LoggerConfiguration()
+.ReadFrom.Configuration(builder.Configuration)
+.Enrich.FromLogContext()
+.Enrich.WithProperty("Application", "WebApp_Portfolio")
+.Enrich.WithProperty("MachineName", Environment.MachineName);
+
+// Add HTTP sink for SIEM if enabled and endpoint is configured
+if (siemSettings.Enabled && !string.IsNullOrEmpty(siemSettings.EndpointUrl))
+{
+    loggerConfig.WriteTo.Http(
+        requestUri: siemSettings.EndpointUrl,
+        queueLimitBytes: null,
+        httpClient: new SiemHttpClient(Microsoft.Extensions.Options.Options.Create(siemSettings)),
+        restrictedToMinimumLevel: siemSettings.MinimumSeverity switch
+        {
+            "Debug" => LogEventLevel.Debug,
+            "Info" => LogEventLevel.Information,
+            "Medium" => LogEventLevel.Warning,
+            "High" => LogEventLevel.Error,
+            "Critical" => LogEventLevel.Fatal,
+            _ => LogEventLevel.Information
+        });
+}
+
+// Always log to console in development, file in production
+loggerConfig.WriteTo.Console()
+    .WriteTo.File(
+        path: "logs/security-.log",
+        rollingInterval: RollingInterval.Day,
+        retainedFileCountLimit: 30,
+        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}");
+
+Log.Logger = loggerConfig.CreateLogger();
+
+builder.Host.UseSerilog();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -16,9 +59,10 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 {
     options.SignIn.RequireConfirmedAccount = true;
     
-    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
-    options.Lockout.MaxFailedAccessAttempts = 5;
-    options.Lockout.AllowedForNewUsers = true;
+    // Disable ASP.NET Identity lockout - we use progressive cooldowns instead
+    // This prevents denial-of-service attacks where attackers lock out legitimate users
+    options.Lockout.AllowedForNewUsers = false;
+    options.Lockout.MaxFailedAccessAttempts = int.MaxValue; // Effectively disabled
     
     options.Password.RequireDigit = true;
     options.Password.RequireLowercase = true;
@@ -42,6 +86,14 @@ builder.Services.AddSingleton<MarkdownService>();
 
 // Register reCAPTCHA service with HttpClient
 builder.Services.AddHttpClient<RecaptchaService>();
+
+// Register SIEM integration services (Serilog handles HTTP forwarding)
+builder.Services.Configure<SiemSettings>(builder.Configuration.GetSection(SiemSettings.SectionName));
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ISecurityEventLogger, SecurityEventLogger>();
+
+// Register login cooldown service (singleton for in-memory state)
+builder.Services.AddSingleton<ILoginCooldownService, LoginCooldownService>();
 
 builder.Services.AddRazorPages(options =>
 {

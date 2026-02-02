@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Areas.Identity.Pages.Account.Manage;
 
@@ -8,13 +9,16 @@ public class GenerateRecoveryCodesModel : PageModel
 {
     private readonly UserManager<IdentityUser> _userManager;
     private readonly ILogger<GenerateRecoveryCodesModel> _logger;
+    private readonly ISecurityEventLogger _securityEventLogger;
 
     public GenerateRecoveryCodesModel(
         UserManager<IdentityUser> userManager,
-        ILogger<GenerateRecoveryCodesModel> logger)
+        ILogger<GenerateRecoveryCodesModel> logger,
+        ISecurityEventLogger securityEventLogger)
     {
         _userManager = userManager;
         _logger = logger;
+        _securityEventLogger = securityEventLogger;
     }
 
     [TempData]
@@ -58,6 +62,7 @@ public class GenerateRecoveryCodesModel : PageModel
         RecoveryCodes = recoveryCodes?.ToArray();
 
         _logger.LogInformation("User with ID '{UserId}' has generated new 2FA recovery codes.", user.Id);
+        await _securityEventLogger.LogRecoveryCodesGeneratedAsync(user.Email!, user.Id);
         StatusMessage = "You have generated new recovery codes.";
         
         return RedirectToPage("./ShowRecoveryCodes");

@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Areas.Identity.Pages.Account.Manage;
 
@@ -10,15 +11,18 @@ public class ChangePasswordModel : PageModel
     private readonly UserManager<IdentityUser> _userManager;
     private readonly SignInManager<IdentityUser> _signInManager;
     private readonly ILogger<ChangePasswordModel> _logger;
+    private readonly ISecurityEventLogger _securityEventLogger;
 
     public ChangePasswordModel(
         UserManager<IdentityUser> userManager,
         SignInManager<IdentityUser> signInManager,
-        ILogger<ChangePasswordModel> logger)
+        ILogger<ChangePasswordModel> logger,
+        ISecurityEventLogger securityEventLogger)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _logger = logger;
+        _securityEventLogger = securityEventLogger;
     }
 
     [BindProperty]
@@ -88,6 +92,7 @@ public class ChangePasswordModel : PageModel
 
         await _signInManager.RefreshSignInAsync(user);
         _logger.LogInformation("User changed their password successfully.");
+        await _securityEventLogger.LogPasswordChangedAsync(user.Email!, user.Id);
         StatusMessage = "Your password has been changed.";
 
         return RedirectToPage();

@@ -14,10 +14,12 @@ namespace WebApp_Portfolio.Pages.Admin.Projects
     public class CreateModel : PageModel
     {
         private readonly ProjectService _projectService;
+        private readonly ISecurityEventLogger _securityEventLogger;
 
-        public CreateModel(ProjectService projectService)
+        public CreateModel(ProjectService projectService, ISecurityEventLogger securityEventLogger)
         {
             _projectService = projectService;
+            _securityEventLogger = securityEventLogger;
         }
 
         [BindProperty]
@@ -60,6 +62,11 @@ namespace WebApp_Portfolio.Pages.Admin.Projects
             try
             {
                 await _projectService.CreateProjectAsync(project);
+                await _securityEventLogger.LogAdminActionAsync(
+                    SecurityEventType.AdminContentCreated,
+                    User.Identity?.Name ?? "Unknown",
+                    $"Created project: {project.Title}",
+                    new Dictionary<string, string> { { "ProjectId", project.Id.ToString() } });
                 TempData["SuccessMessage"] = $"Project '{project.Title}' has been created successfully.";
                 return RedirectToPage("/Admin/Projects/Index");
             }

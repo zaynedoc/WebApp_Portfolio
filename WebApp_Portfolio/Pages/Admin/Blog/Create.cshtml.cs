@@ -14,10 +14,12 @@ namespace WebApp_Portfolio.Pages.Admin.Blog
     public class CreateModel : PageModel
     {
         private readonly BlogService _blogService;
+        private readonly ISecurityEventLogger _securityEventLogger;
 
-        public CreateModel(BlogService blogService)
+        public CreateModel(BlogService blogService, ISecurityEventLogger securityEventLogger)
         {
             _blogService = blogService;
+            _securityEventLogger = securityEventLogger;
         }
 
         [BindProperty]
@@ -60,6 +62,11 @@ namespace WebApp_Portfolio.Pages.Admin.Blog
             try
             {
                 await _blogService.CreatePostAsync(post);
+                await _securityEventLogger.LogAdminActionAsync(
+                    SecurityEventType.AdminContentCreated,
+                    User.Identity?.Name ?? "Unknown",
+                    $"Created blog post: {post.Title}",
+                    new Dictionary<string, string> { { "PostId", post.Id.ToString() }, { "Slug", post.Slug } });
                 TempData["SuccessMessage"] = $"Blog post '{post.Title}' has been created successfully.";
                 return RedirectToPage("/Admin/Blog/Index");
             }

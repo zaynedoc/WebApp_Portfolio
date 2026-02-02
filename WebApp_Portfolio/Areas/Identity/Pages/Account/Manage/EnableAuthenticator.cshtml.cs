@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using QRCoder;
+using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Areas.Identity.Pages.Account.Manage;
 
@@ -15,17 +16,20 @@ public class EnableAuthenticatorModel : PageModel
     private readonly UserManager<IdentityUser> _userManager;
     private readonly ILogger<EnableAuthenticatorModel> _logger;
     private readonly UrlEncoder _urlEncoder;
+    private readonly ISecurityEventLogger _securityEventLogger;
 
     private const string AuthenticatorUriFormat = "otpauth://totp/{0}:{1}?secret={2}&issuer={0}&digits=6";
 
     public EnableAuthenticatorModel(
         UserManager<IdentityUser> userManager,
         ILogger<EnableAuthenticatorModel> logger,
-        UrlEncoder urlEncoder)
+        UrlEncoder urlEncoder,
+        ISecurityEventLogger securityEventLogger)
     {
         _userManager = userManager;
         _logger = logger;
         _urlEncoder = urlEncoder;
+        _securityEventLogger = securityEventLogger;
     }
 
     public string SharedKey { get; set; }
@@ -95,6 +99,7 @@ public class EnableAuthenticatorModel : PageModel
         await _userManager.SetTwoFactorEnabledAsync(user, true);
         var userId = await _userManager.GetUserIdAsync(user);
         _logger.LogInformation("User with ID '{UserId}' has enabled 2FA with an authenticator app.", userId);
+        await _securityEventLogger.LogTwoFactorEnabledAsync(user.Email, userId);
 
         StatusMessage = "Your authenticator app has been verified.";
 

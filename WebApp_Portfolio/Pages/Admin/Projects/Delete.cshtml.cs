@@ -13,10 +13,12 @@ namespace WebApp_Portfolio.Pages.Admin.Projects
     public class DeleteModel : PageModel
     {
         private readonly ProjectService _projectService;
+        private readonly ISecurityEventLogger _securityEventLogger;
 
-        public DeleteModel(ProjectService projectService)
+        public DeleteModel(ProjectService projectService, ISecurityEventLogger securityEventLogger)
         {
             _projectService = projectService;
+            _securityEventLogger = securityEventLogger;
         }
 
         public Project? Project { get; set; }
@@ -47,6 +49,11 @@ namespace WebApp_Portfolio.Pages.Admin.Projects
             {
                 var title = project.Title;
                 await _projectService.DeleteProjectAsync(id);
+                await _securityEventLogger.LogAdminActionAsync(
+                    SecurityEventType.AdminContentDeleted,
+                    User.Identity?.Name ?? "Unknown",
+                    $"Deleted project: {title}",
+                    new Dictionary<string, string> { { "ProjectId", id.ToString() } });
                 TempData["SuccessMessage"] = $"Project '{title}' has been deleted.";
                 return RedirectToPage("/Admin/Projects/Index");
             }

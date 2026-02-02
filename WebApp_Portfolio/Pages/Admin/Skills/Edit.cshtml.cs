@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
+using WebApp_Portfolio.Models;
 using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Pages.Admin.Skills
@@ -13,10 +14,12 @@ namespace WebApp_Portfolio.Pages.Admin.Skills
     public class EditModel : PageModel
     {
         private readonly SkillService _skillService;
+        private readonly ISecurityEventLogger _securityEventLogger;
 
-        public EditModel(SkillService skillService)
+        public EditModel(SkillService skillService, ISecurityEventLogger securityEventLogger)
         {
             _skillService = skillService;
+            _securityEventLogger = securityEventLogger;
         }
 
         [BindProperty]
@@ -81,6 +84,11 @@ namespace WebApp_Portfolio.Pages.Admin.Skills
             try
             {
                 await _skillService.UpdateSkillAsync(skill);
+                await _securityEventLogger.LogAdminActionAsync(
+                    SecurityEventType.AdminContentModified,
+                    User.Identity?.Name ?? "Unknown",
+                    $"Updated skill: {skill.Name}",
+                    new Dictionary<string, string> { { "SkillId", skill.Id.ToString() } });
                 TempData["SuccessMessage"] = $"Skill '{skill.Name}' has been updated successfully.";
                 return RedirectToPage("/Admin/Skills/Index");
             }
