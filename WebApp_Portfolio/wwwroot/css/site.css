@@ -321,13 +321,44 @@ body {
     box-shadow: 0 2px 12px rgba(100, 0, 253, 0.15);
 }
 
-/* Active nav link - same effect as hover but persistent */
+/* Active nav link - "cutout" effect revealing the animated grid background */
 .nav-menu .nav-link.active {
-    background: rgba(255, 255, 255, 0.08);
+    position: relative;
+    background: transparent;
     color: var(--text-primary);
-    box-shadow: 0 2px 12px rgba(100, 0, 253, 0.2);
+    border: 1px solid var(--border-color);
     border-left: 3px solid var(--accent-primary);
     padding-left: calc(1rem - 3px);  /* Compensate for border */
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Canvas container for the cutout grid effect */
+.nav-menu .nav-link .nav-cutout-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: var(--radius-sm);
+}
+
+.nav-menu .nav-link.active .nav-cutout-canvas {
+    opacity: 1;
+}
+
+/* Inset shadow overlay for depth effect - the "hole" looks recessed */
+.nav-menu .nav-link.active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6),
+                inset 0 4px 16px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .nav-menu .nav-link i {

@@ -68,18 +68,23 @@
     <script src="~/js/squares-background.js" asp-append-version="true"></script>
     
     <script>
-        (function() {
-            // Initialize Squares Background with settings from component file
-            window.initSquaresBackground('squaresBackground', {
-                speed: 0.1,
-                squareSize: 53,
-                direction: 'diagonal',
-                borderColor: '#271E37',
-                hoverFillColor: '#1c0529'
-            });
+    (function() {
+        // Initialize Squares Background with settings from component file
+        var squaresResult = window.initSquaresBackground('squaresBackground', {
+            speed: 0.1,
+            squareSize: 53,
+            direction: 'diagonal',
+            borderColor: '#271E37',
+            hoverFillColor: '#1c0529'
+        });
             
-            const glow = document.getElementById('backgroundGlow');
-            const glowSecondary = document.getElementById('backgroundGlowSecondary');
+        // Initialize nav cutout canvases for "hole in paper" effect
+        if (squaresResult && window.initNavCutoutCanvases) {
+            window.initNavCutoutCanvases(squaresResult);
+        }
+            
+        const glow = document.getElementById('backgroundGlow');
+        const glowSecondary = document.getElementById('backgroundGlowSecondary');
             
             if (glow && glowSecondary) {
                 const parallaxFactor = 0.06;

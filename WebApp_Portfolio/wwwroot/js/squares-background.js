@@ -398,7 +398,191 @@
 
         return {
             dispose: () => squares.dispose(),
-            instance: squares
-        };
+                    instance: squares,
+                    getGridOffset: () => ({ ...squares.gridOffset }),
+                    getSquareSize: () => squares.squareSize,
+                    getBorderColor: () => squares.borderColor
+                };
+            };
+
+            // ============================================
+            // NAV CUTOUT CANVAS - Synced grid for "hole in paper" effect
+            // ============================================
+    
+            class NavCutoutCanvas {
+                constructor(canvas, mainSquaresInstance) {
+                    this.canvas = canvas;
+                    this.ctx = canvas.getContext('2d');
+                    this.mainSquares = mainSquaresInstance;
+                    this.animationFrameId = null;
+                    this.isActive = false;
+                    this.isHovered = false;
+                    this.mousePosition = null;
+                    this.glowIntensity = 0; // For smooth fade in/out
+            
+                    this.resizeCanvas = this.resizeCanvas.bind(this);
+                    this.draw = this.draw.bind(this);
+                    this.handleMouseEnter = this.handleMouseEnter.bind(this);
+                    this.handleMouseLeave = this.handleMouseLeave.bind(this);
+                    this.handleMouseMove = this.handleMouseMove.bind(this);
+                }
+        
+                init() {
+                    this.resizeCanvas();
+                    window.addEventListener('resize', this.resizeCanvas);
+            
+                    // Add hover listeners to the parent nav link
+                    const navLink = this.canvas.parentElement;
+                    if (navLink) {
+                        navLink.addEventListener('mouseenter', this.handleMouseEnter);
+                        navLink.addEventListener('mouseleave', this.handleMouseLeave);
+                        navLink.addEventListener('mousemove', this.handleMouseMove);
+                    }
+            
+                    this.startAnimation();
+                }
+        
+                handleMouseEnter() {
+                    this.isHovered = true;
+                }
+        
+                handleMouseLeave() {
+                    this.isHovered = false;
+                    this.mousePosition = null;
+                }
+        
+                handleMouseMove(event) {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.mousePosition = {
+                        x: event.clientX - rect.left,
+                        y: event.clientY - rect.top
+                    };
+                }
+        
+                resizeCanvas() {
+                    const rect = this.canvas.parentElement.getBoundingClientRect();
+                    this.canvas.width = rect.width;
+                    this.canvas.height = rect.height;
+                }
+        
+                startAnimation() {
+                    this.isActive = true;
+                    this.draw();
+                }
+        
+                stopAnimation() {
+                    this.isActive = false;
+                    if (this.animationFrameId) {
+                        cancelAnimationFrame(this.animationFrameId);
+                        this.animationFrameId = null;
+                    }
+                }
+        
+                draw() {
+                    if (!this.isActive || !this.ctx || !this.mainSquares) return;
+            
+                    const squares = this.mainSquares;
+                    const ctx = this.ctx;
+                    const squareSize = squares.squareSize;
+                    const borderColor = squares.borderColor;
+                    const gridOffset = squares.gridOffset;
+            
+                    // Smooth glow intensity transition
+                    const targetIntensity = this.isHovered ? 1 : 0;
+                    this.glowIntensity += (targetIntensity - this.glowIntensity) * 0.15;
+            
+                    // Clear the canvas
+                    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+            
+                    // Get the nav link's position relative to the viewport
+                    const navRect = this.canvas.getBoundingClientRect();
+            
+                    // Calculate how the global grid would appear at this position
+                    const offsetX = navRect.left + (gridOffset.x % squareSize);
+                    const offsetY = navRect.top + (gridOffset.y % squareSize);
+            
+                    // Calculate starting position for grid lines within this canvas
+                    const startX = -(offsetX % squareSize);
+                    const startY = -(offsetY % squareSize);
+            
+                    // Draw hover glow effect on tiles if hovering
+                    if (this.glowIntensity > 0.01 && this.mousePosition) {
+                        const proximityRadius = 1.5; // Radius in squares for glow effect
+                
+                        // Draw glowing squares near the mouse
+                        for (let x = startX; x < this.canvas.width + squareSize; x += squareSize) {
+                            for (let y = startY; y < this.canvas.height + squareSize; y += squareSize) {
+                                const squareCenterX = x + squareSize / 2;
+                                const squareCenterY = y + squareSize / 2;
+                        
+                                const dx = this.mousePosition.x - squareCenterX;
+                                const dy = this.mousePosition.y - squareCenterY;
+                                const distance = Math.sqrt(dx * dx + dy * dy);
+                                const distanceInSquares = distance / squareSize;
+                        
+                                if (distanceInSquares < proximityRadius) {
+                                    const normalizedDist = distanceInSquares / proximityRadius;
+                                    const smoothed = normalizedDist * normalizedDist * (3 - 2 * normalizedDist);
+                                    const intensity = (1 - smoothed) * this.glowIntensity;
+                            
+                                    // Draw glowing fill for this square
+                                    const alpha = intensity * 0.4;
+                                ctx.fillStyle = `rgba(104, 0, 253, ${alpha})`;
+                            ctx.fillRect(x, y, squareSize, squareSize);
+                        }
+                    }
+                }
+            }
+            
+            // Draw the grid lines
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 1;
+            
+            // Vertical lines
+            for (let x = startX; x < this.canvas.width + squareSize; x += squareSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, this.canvas.height);
+                ctx.stroke();
+            }
+            
+            // Horizontal lines
+            for (let y = startY; y < this.canvas.height + squareSize; y += squareSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(this.canvas.width, y);
+                ctx.stroke();
+            }
+            
+            this.animationFrameId = requestAnimationFrame(this.draw);
+        }
+        
+        dispose() {
+            this.stopAnimation();
+            window.removeEventListener('resize', this.resizeCanvas);
+            
+            const navLink = this.canvas.parentElement;
+            if (navLink) {
+                navLink.removeEventListener('mouseenter', this.handleMouseEnter);
+                navLink.removeEventListener('mouseleave', this.handleMouseLeave);
+                navLink.removeEventListener('mousemove', this.handleMouseMove);
+            }
+        }
+    }
+    
+    // Initialize all nav cutout canvases
+    window.initNavCutoutCanvases = function(mainSquaresResult) {
+        if (!mainSquaresResult || !mainSquaresResult.instance) return [];
+        
+        const canvases = document.querySelectorAll('[data-nav-cutout]');
+        const instances = [];
+        
+        canvases.forEach(canvas => {
+            const cutout = new NavCutoutCanvas(canvas, mainSquaresResult.instance);
+            cutout.init();
+            instances.push(cutout);
+        });
+        
+        return instances;
     };
 })();

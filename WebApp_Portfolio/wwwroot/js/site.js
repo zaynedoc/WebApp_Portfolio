@@ -279,9 +279,102 @@
     }
     
     // Initialize when DOM is ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initSocialIconsTouch);
-    } else {
-        initSocialIconsTouch();
-    }
-})();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSocialIconsTouch);
+        } else {
+            initSocialIconsTouch();
+        }
+    })();
+
+    // ASCII Logo Toggle (LDM - Low Detail Mode)
+    // Controls visibility of the ASCII text effect on the home page
+    (function() {
+        const STORAGE_KEY = 'ascii-logo-enabled';
+        const MOBILE_BREAKPOINT = 768;
+    
+        let asciiToggle = null;
+        let isManualOverride = false;
+        let wasAutoDisabled = false;
+    
+        function isEnabled() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            // Default to enabled if not set
+            return stored === null ? true : stored === 'true';
+        }
+    
+        function setEnabled(enabled, isAuto = false) {
+            if (!isAuto) {
+                isManualOverride = true;
+                localStorage.setItem(STORAGE_KEY, enabled.toString());
+            }
+        
+            // Update toggle checkbox if it exists
+            if (asciiToggle) {
+                asciiToggle.checked = enabled;
+            }
+        
+            // Apply to ASCII container
+            const asciiContainer = document.getElementById('ascii-text-container');
+            if (asciiContainer) {
+                if (enabled) {
+                    asciiContainer.style.display = '';
+                    asciiContainer.classList.remove('ascii-disabled');
+                } else {
+                    asciiContainer.style.display = 'none';
+                    asciiContainer.classList.add('ascii-disabled');
+                }
+            }
+        
+            // Expose state globally for ascii-text.js to check
+            window.asciiLogoEnabled = enabled;
+        }
+    
+        function checkMobileAutoDisable() {
+            const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
+        
+            if (isMobile && !isManualOverride) {
+                // Auto-disable on mobile if user hasn't manually changed the setting
+                if (!wasAutoDisabled) {
+                    wasAutoDisabled = true;
+                    setEnabled(false, true);
+                }
+            } else if (!isMobile && wasAutoDisabled && !isManualOverride) {
+                // Re-enable when returning to desktop if it was auto-disabled
+                wasAutoDisabled = false;
+                setEnabled(isEnabled(), true);
+            }
+        }
+    
+        function initASCIIToggle() {
+            asciiToggle = document.getElementById('asciiToggle');
+        
+            if (asciiToggle) {
+                // Set initial state from localStorage
+                const enabled = isEnabled();
+                asciiToggle.checked = enabled;
+                setEnabled(enabled);
+            
+                // Handle toggle changes
+                asciiToggle.addEventListener('change', function() {
+                    setEnabled(this.checked);
+                });
+            }
+        
+            // Check mobile state on load
+            checkMobileAutoDisable();
+        
+            // Re-check on resize
+            window.addEventListener('resize', checkMobileAutoDisable, { passive: true });
+        }
+    
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initASCIIToggle);
+        } else {
+            initASCIIToggle();
+        }
+    
+        // Expose for external use
+        window.setASCIILogoEnabled = setEnabled;
+        window.isASCIILogoEnabled = isEnabled;
+    })();

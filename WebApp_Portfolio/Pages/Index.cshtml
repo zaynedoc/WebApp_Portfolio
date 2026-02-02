@@ -185,6 +185,14 @@
     <script src="~/js/ascii-text.js" asp-append-version="true"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Check if ASCII logo is enabled before initializing
+            var asciiEnabled = window.isASCIILogoEnabled ? window.isASCIILogoEnabled() : true;
+            var container = document.getElementById('ascii-text-container');
+            
+            if (!asciiEnabled && container) {
+                container.style.display = 'none';
+            }
+            
             // Initialize ASCII Text component with settings from component file
             window.initASCIIText('ascii-text-container', {
                 text: 'zaynedoc.dev',

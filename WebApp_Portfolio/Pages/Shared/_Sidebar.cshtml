@@ -25,35 +25,54 @@
         </a>
     </div>
     
+    @* ===== ASCII LOGO TOGGLE (LDM) ===== *@
+    <div class="ascii-toggle-section">
+        <div class="ascii-toggle-row">
+            <div class="ascii-toggle-label">
+                <i class="bi bi-code-slash"></i>
+                <span>ASCII Logo</span>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="asciiToggle" checked />
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </div>
+    
     @* ===== NAVIGATION MENU (Centered) ===== *@
     <nav class="nav-menu">
         <ul>
             <li>
                 <a asp-page="/Index" class="nav-link @(currentPage == "/Index" ? "active" : "")">
+                    <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
                     <i class="bi bi-house-door"></i>
                     <span>Home</span>
                 </a>
             </li>
             <li>
                 <a asp-page="/About" class="nav-link @(currentPage == "/About" ? "active" : "")">
+                    <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
                     <i class="bi bi-person"></i>
                     <span>About</span>
                 </a>
             </li>
             <li>
                 <a asp-page="/Projects" class="nav-link @(currentPage == "/Projects" ? "active" : "")">
+                    <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
                     <i class="bi bi-folder"></i>
                     <span>Projects</span>
                 </a>
             </li>
             <li>
                 <a asp-page="/Blog" class="nav-link @(currentPage == "/Blog" || currentPage == "/BlogPost" ? "active" : "")">
+                    <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
                     <i class="bi bi-journal-text"></i>
                     <span>Blog</span>
                 </a>
             </li>
             <li>
                 <a asp-page="/Contact" class="nav-link @(currentPage == "/Contact" ? "active" : "")">
+                    <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
                     <i class="bi bi-envelope"></i>
                     <span>Contact</span>
                 </a>
@@ -63,6 +82,7 @@
                 <li class="nav-divider"></li>
                 <li>
                     <a asp-page="/Admin/Index" class="nav-link admin-link @(currentPage?.StartsWith("/Admin") == true ? "active" : "")">
+                        <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
                         <i class="bi bi-speedometer2"></i>
                         <span>Admin</span>
                     </a>
@@ -134,7 +154,86 @@
     }
     
     .logout-link {
-        width: 100%;
-        justify-content: flex-start;
-    }
-</style>
+            width: 100%;
+            justify-content: flex-start;
+        }
+    
+        /* ASCII Toggle Section */
+        .ascii-toggle-section {
+            padding: 0 1rem;
+            margin-bottom: 1rem;
+        }
+    
+        .ascii-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 0.75rem;
+            background: var(--bg-primary, #0a0a12);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm, 8px);
+        }
+    
+        .ascii-toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary, #b8b8b8);
+            font-size: 0.85rem;
+        }
+    
+        .ascii-toggle-label i {
+            font-size: 0.9rem;
+        }
+    
+        /* Toggle Switch Styles */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+    
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+    
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 22px;
+            transition: all 0.3s ease;
+        }
+    
+        .toggle-slider::before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+    
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: var(--accent-primary, #6800FD);
+        }
+    
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(18px);
+        }
+    
+        .toggle-switch input:focus + .toggle-slider {
+            box-shadow: 0 0 0 2px rgba(104, 0, 253, 0.3);
+        }
+    </style>
