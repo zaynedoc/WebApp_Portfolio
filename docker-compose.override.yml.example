@@ -1,0 +1,25 @@
+# Docker Compose Override - SECRETS (DO NOT COMMIT!)
+# This file is gitignored - create it locally on each machine
+
+version: '3.8'
+
+services:
+  webapp:
+    environment:
+      # Database Connection
+      - ConnectionStrings__DefaultConnection=${DB_CONNECTION_STRING}
+      
+      # reCAPTCHA
+      - Recaptcha__SiteKey=${RECAPTCHA_SITE_KEY}
+      - Recaptcha__SecretKey=${RECAPTCHA_SECRET_KEY}
+      
+    # Uncomment for HTTPS with certificate
+    # volumes:
+    #   - ~/.aspnet/https:/https:ro
+    # environment:
+    #   - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+    #   - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERT_PASSWORD}
+
+  db:
+    environment:
+      - MSSQL_SA_PASSWORD=${DB_SA_PASSWORD}

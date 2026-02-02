@@ -1,0 +1,84 @@
+@page
+@model WebApp_Portfolio.Areas.Identity.Pages.Account.Manage.GenerateRecoveryCodesModel
+@{
+    ViewData["Title"] = "Generate Recovery Codes";
+}
+
+<div class="manage-container">
+    <div class="alert alert-warning">
+        <h3>?? Generate New Recovery Codes</h3>
+        <p>
+            Generating new recovery codes will invalidate all your existing recovery codes.
+            Make sure to save the new codes in a secure location.
+        </p>
+    </div>
+
+    <form method="post">
+        <p class="confirmation-text">Are you sure you want to generate new recovery codes?</p>
+        
+        <div class="button-group">
+            <a asp-page="./TwoFactorAuthentication" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Generate New Codes</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .manage-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    
+    .alert-warning {
+        background: rgba(234, 179, 8, 0.1);
+        border: 1px solid rgba(234, 179, 8, 0.3);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .alert-warning h3 {
+        color: #eab308;
+        margin-bottom: 0.75rem;
+    }
+    
+    .alert-warning p {
+        color: var(--text-secondary);
+    }
+    
+    .confirmation-text {
+        color: var(--text-primary);
+        margin-bottom: 1.5rem;
+    }
+    
+    .button-group {
+        display: flex;
+        gap: 1rem;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+    }
+    
+    .btn-secondary {
+        background: var(--bg-tertiary, #374151);
+        color: var(--text-primary);
+    }
+    
+    .btn-primary {
+        background: var(--accent-primary);
+        color: var(--bg-primary);
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+</style>

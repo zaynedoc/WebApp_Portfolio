@@ -40,9 +40,13 @@ builder.Services.AddScoped<SkillService>();
 builder.Services.AddScoped<ContactService>();
 builder.Services.AddSingleton<MarkdownService>();
 
+// Register reCAPTCHA service with HttpClient
+builder.Services.AddHttpClient<RecaptchaService>();
+
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizeFolder("/Admin", "RequireAdminRole");
+    options.Conventions.AuthorizeFolder("/Identity/Account/Manage", "RequireAdminRole");
 });
 
 builder.Services.AddControllersWithViews();

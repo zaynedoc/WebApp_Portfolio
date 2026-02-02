@@ -1,0 +1,324 @@
+@page
+@model WebApp_Portfolio.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = "Two-Factor Authentication";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<div class="manage-page">
+    <div class="page-header">
+        <h1>Manage your account</h1>
+        <h4>Change your account settings</h4>
+    </div>
+    
+    <nav class="breadcrumb-nav">
+        <a asp-page="/Admin/Index" asp-area="">Dashboard</a>
+        <span class="separator">/</span>
+        <a asp-area="Identity" asp-page="./Index">Account Settings</a>
+        <span class="separator">/</span>
+        <span>Two-Factor Authentication</span>
+    </nav>
+    
+    <div class="manage-content">
+        <div class="manage-sidebar">
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./Index">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.EmailNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./Email">Email</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./ChangePassword">Password</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./TwoFactorAuthentication">Two-factor authentication</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./PersonalData">Personal data</a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="manage-main">
+            <h3>Two-Factor Authentication (2FA)</h3>
+            
+            @if (Model.Is2faEnabled)
+            {
+                <div class="status-enabled">
+                    <span class="status-icon"><i class="bi bi-shield-check"></i></span>
+                    <span>Two-factor authentication is <strong>enabled</strong></span>
+                </div>
+                
+                <div class="actions-section">
+                    <h4>Manage 2FA</h4>
+                    
+                    @if (Model.RecoveryCodesLeft == 0)
+                    {
+                        <div class="alert alert-danger">
+                            <strong>Warning:</strong> You have no recovery codes left. 
+                            You must <a asp-page="./GenerateRecoveryCodes">generate a new set of recovery codes</a> 
+                            before you can log in with a recovery code.
+                        </div>
+                    }
+                    else if (Model.RecoveryCodesLeft == 1)
+                    {
+                        <div class="alert alert-warning">
+                            <strong>Warning:</strong> You have 1 recovery code left. 
+                            Consider <a asp-page="./GenerateRecoveryCodes">generating a new set of recovery codes</a>.
+                        </div>
+                    }
+                    else if (Model.RecoveryCodesLeft <= 3)
+                    {
+                        <div class="alert alert-warning">
+                            You have @Model.RecoveryCodesLeft recovery codes left. 
+                            Consider <a asp-page="./GenerateRecoveryCodes">generating a new set of recovery codes</a>.
+                        </div>
+                    }
+                    
+                    <div class="button-group">
+                        <a asp-page="./Disable2fa" class="btn btn-danger">Disable 2FA</a>
+                        <a asp-page="./GenerateRecoveryCodes" class="btn btn-secondary">Reset Recovery Codes</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="status-disabled">
+                    <span class="status-icon"><i class="bi bi-shield-exclamation"></i></span>
+                    <span>Two-factor authentication is <strong>not enabled</strong></span>
+                </div>
+                
+                <div class="setup-section">
+                    <p>Enhance your account security by enabling two-factor authentication with Microsoft Authenticator.</p>
+                    <a asp-page="./EnableAuthenticator" class="btn btn-primary">Enable 2FA</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .manage-page {
+        width: 100%;
+        max-width: 900px;
+    }
+    
+    .page-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+    
+    .page-header h4 {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        font-weight: 400;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
+    
+    .breadcrumb-nav {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-nav a {
+        color: var(--accent-primary);
+        text-decoration: none;
+    }
+    
+    .breadcrumb-nav a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .breadcrumb-nav .separator {
+        margin: 0 0.5rem;
+    }
+    
+    .manage-content {
+        display: flex;
+        gap: 2rem;
+    }
+    
+    .manage-sidebar {
+        min-width: 180px;
+    }
+    
+    .manage-sidebar .nav-pills {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .manage-sidebar .nav-link {
+        display: block;
+        padding: 0.75rem 1rem;
+        color: var(--accent-primary);
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+    }
+    
+    .manage-sidebar .nav-link:hover {
+        background: var(--bg-tertiary);
+        color: var(--accent-hover);
+    }
+    
+    .manage-sidebar .nav-link.active {
+        background: var(--accent-primary);
+        color: #fff;
+    }
+    
+    .manage-main {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .manage-main h3 {
+        font-size: 1.25rem;
+        color: var(--text-primary);
+        margin-bottom: 1.5rem;
+    }
+    
+    .status-enabled, .status-disabled {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+    }
+    
+    .status-enabled {
+        background: rgba(34, 197, 94, 0.1);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #22c55e;
+    }
+    
+    .status-disabled {
+        background: rgba(234, 179, 8, 0.1);
+        border: 1px solid rgba(234, 179, 8, 0.3);
+        color: #eab308;
+    }
+    
+    .status-icon {
+        font-size: 1.25rem;
+    }
+    
+    .actions-section, .setup-section {
+        background: var(--bg-secondary);
+        padding: 1.5rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-color);
+    }
+    
+    .actions-section h4 {
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        border: none;
+        padding: 0;
+    }
+    
+    .alert {
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1rem;
+    }
+    
+    .alert-danger {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #ef4444;
+    }
+    
+    .alert-warning {
+        background: rgba(234, 179, 8, 0.1);
+        border: 1px solid rgba(234, 179, 8, 0.3);
+        color: #eab308;
+    }
+    
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+    }
+    
+    .btn-primary {
+        background: var(--accent-primary);
+        color: #fff;
+    }
+    
+    .btn-primary:hover {
+        background: var(--accent-hover);
+    }
+    
+    .btn-secondary {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+    }
+    
+    .btn-danger {
+        background: rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+        border: 1px solid rgba(220, 53, 69, 0.3);
+    }
+    
+    .btn-danger:hover {
+        background: #dc3545;
+        color: #fff;
+    }
+    
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+    
+    .setup-section p {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    @@media (max-width: 768px) {
+        .manage-content {
+            flex-direction: column;
+        }
+        
+        .manage-sidebar {
+            min-width: auto;
+        }
+        
+        .manage-sidebar .nav-pills {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+        
+        .manage-sidebar .nav-link {
+            padding: 0.5rem 0.75rem;
+        }
+    }
+</style>

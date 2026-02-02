@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using WebApp_Portfolio.Services;
 
 namespace WebApp_Portfolio.Areas.Identity.Pages.Account
 {
@@ -12,12 +13,22 @@ namespace WebApp_Portfolio.Areas.Identity.Pages.Account
     {
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
+        private readonly RecaptchaService _recaptchaService;
+        private readonly IConfiguration _configuration;
 
-        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger)
+        public LoginModel(
+            SignInManager<IdentityUser> signInManager, 
+            ILogger<LoginModel> logger,
+            RecaptchaService recaptchaService,
+            IConfiguration configuration)
         {
             _signInManager = signInManager;
             _logger = logger;
+            _recaptchaService = recaptchaService;
+            _configuration = configuration;
         }
+
+        public string RecaptchaSiteKey => _configuration["Recaptcha:SiteKey"] ?? "";
 
         [BindProperty]
         public InputModel Input { get; set; }
@@ -61,6 +72,18 @@ namespace WebApp_Portfolio.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
+                // Validate reCAPTCHA first
+                var recaptchaToken = Request.Form["g-recaptcha-response"].ToString();
+                if (!string.IsNullOrEmpty(RecaptchaSiteKey))
+                {
+                    var isValidCaptcha = await _recaptchaService.ValidateAsync(recaptchaToken);
+                    if (!isValidCaptcha)
+                    {
+                        ModelState.AddModelError(string.Empty, "CAPTCHA validation failed. Please try again.");
+                        return Page();
+                    }
+                }
+
                 var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
                 if (result.Succeeded)
                 {

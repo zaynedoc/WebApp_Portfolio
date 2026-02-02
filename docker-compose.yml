@@ -1,0 +1,42 @@
+# Docker Compose - Base Configuration (Safe to commit)
+# Override secrets in docker-compose.override.yml (gitignored)
+
+version: '3.8'
+
+services:
+  webapp:
+    image: ${DOCKER_REGISTRY-}webapp-portfolio
+    build:
+      context: .
+      dockerfile: WebApp_Portfolio/Dockerfile
+    ports:
+      - "8080:80"
+      - "8081:443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+    depends_on:
+      - db
+    volumes:
+      - ./wwwroot:/app/wwwroot
+    networks:
+      - portfolio-network
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${DB_SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+    networks:
+      - portfolio-network
+
+volumes:
+  sqldata:
+
+networks:
+  portfolio-network:
+    driver: bridge

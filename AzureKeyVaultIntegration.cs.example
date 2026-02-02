@@ -1,0 +1,19 @@
+// Azure Key Vault Integration Example
+// Add this code to Program.cs AFTER builder.Configuration.AddJsonFile
+
+// Option 1: Using Managed Identity (recommended for Azure-hosted apps)
+var keyVaultEndpoint = builder.Configuration["AZURE_KEY_VAULT_ENDPOINT"];
+if (!string.IsNullOrEmpty(keyVaultEndpoint))
+{
+    builder.Configuration.AddAzureKeyVault(
+        new Uri(keyVaultEndpoint),
+        new DefaultAzureCredential());
+}
+
+// Option 2: Using Client ID/Secret (for development)
+// builder.Configuration.AddAzureKeyVault(
+//     new Uri(keyVaultEndpoint),
+//     new ClientSecretCredential(
+//         builder.Configuration["AZURE_TENANT_ID"],
+//         builder.Configuration["AZURE_CLIENT_ID"],
+//         builder.Configuration["AZURE_CLIENT_SECRET"]));

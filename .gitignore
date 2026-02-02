@@ -374,3 +374,22 @@ appsettings.Production.json
 # User secrets (ASP.NET Core)
 secrets.json
 **/secrets.json
+
+# ======================
+# DOCKER & ENVIRONMENT
+# ======================
+# Docker environment files with secrets
+.env
+.env.local
+.env.*.local
+docker-compose.override.yml
+**/docker-compose.override.yml
+
+# SSL Certificates
+*.pfx
+*.p12
+*.key
+*.crt
+*.pem
+# Except self-signed dev certs if you want to share them
+!**/dev-cert.*

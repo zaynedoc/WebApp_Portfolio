@@ -1,0 +1,227 @@
+@page
+@model WebApp_Portfolio.Areas.Identity.Pages.Account.Manage.PersonalDataModel
+@{
+    ViewData["Title"] = "Personal Data";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<div class="manage-page">
+    <div class="page-header">
+        <h1>Manage your account</h1>
+        <h4>Change your account settings</h4>
+    </div>
+    
+    <nav class="breadcrumb-nav">
+        <a asp-page="/Admin/Index" asp-area="">Dashboard</a>
+        <span class="separator">/</span>
+        <a asp-area="Identity" asp-page="./Index">Account Settings</a>
+        <span class="separator">/</span>
+        <span>Personal Data</span>
+    </nav>
+    
+    <div class="manage-content">
+        <div class="manage-sidebar">
+            <ul class="nav nav-pills flex-column">
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./Index">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.EmailNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./Email">Email</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./ChangePassword">Password</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./TwoFactorAuthentication">Two-factor authentication</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)" 
+                       asp-area="Identity" asp-page="./PersonalData">Personal data</a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="manage-main">
+            <h3>Personal Data</h3>
+            
+            <p class="text-secondary">Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
+            
+            <div class="alert alert-warning">
+                <strong>Warning:</strong> Deleting this data will permanently remove your account, and this cannot be recovered.
+            </div>
+            
+            <div class="button-group">
+                <form id="download-data" asp-page-handler="DownloadPersonalData" method="post">
+                    <button type="submit" class="btn btn-primary">Download</button>
+                </form>
+                
+                <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .manage-page {
+        width: 100%;
+        max-width: 900px;
+    }
+    
+    .page-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+    }
+    
+    .page-header h4 {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        font-weight: 400;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
+    
+    .breadcrumb-nav {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-nav a {
+        color: var(--accent-primary);
+        text-decoration: none;
+    }
+    
+    .breadcrumb-nav a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+    
+    .breadcrumb-nav .separator {
+        margin: 0 0.5rem;
+    }
+    
+    .manage-content {
+        display: flex;
+        gap: 2rem;
+    }
+    
+    .manage-sidebar {
+        min-width: 180px;
+    }
+    
+    .manage-sidebar .nav-pills {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .manage-sidebar .nav-link {
+        display: block;
+        padding: 0.75rem 1rem;
+        color: var(--accent-primary);
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+    }
+    
+    .manage-sidebar .nav-link:hover {
+        background: var(--bg-tertiary);
+        color: var(--accent-hover);
+    }
+    
+    .manage-sidebar .nav-link.active {
+        background: var(--accent-primary);
+        color: #fff;
+    }
+    
+    .manage-main {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .manage-main h3 {
+        font-size: 1.25rem;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+    
+    .text-secondary {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-primary {
+        background: var(--accent-primary);
+        color: #fff;
+        border: none;
+    }
+    
+    .btn-primary:hover {
+        background: var(--accent-hover);
+    }
+    
+    .btn-danger {
+        background: rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+        border: 1px solid rgba(220, 53, 69, 0.3);
+    }
+    
+    .btn-danger:hover {
+        background: #dc3545;
+        color: #fff;
+    }
+    
+    .alert-warning {
+        background: rgba(234, 179, 8, 0.1);
+        border: 1px solid rgba(234, 179, 8, 0.3);
+        color: #eab308;
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+    }
+    
+    @@media (max-width: 768px) {
+        .manage-content {
+            flex-direction: column;
+        }
+        
+        .manage-sidebar {
+            min-width: auto;
+        }
+        
+        .manage-sidebar .nav-pills {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+        
+        .manage-sidebar .nav-link {
+            padding: 0.5rem 0.75rem;
+        }
+    }
+</style>

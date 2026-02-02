@@ -1,0 +1,70 @@
+@page
+@model WebApp_Portfolio.Areas.Identity.Pages.Account.LockoutModel
+@{
+    ViewData["Title"] = "Locked Out";
+}
+
+<div class="lockout-container">
+    <div class="lockout-card">
+        <div class="lockout-icon">??</div>
+        <h2>Account Locked</h2>
+        <p>Your account has been locked due to too many failed login attempts.</p>
+        <p>Please try again later or contact support if you need immediate access.</p>
+        <a asp-page="/Index" class="btn btn-primary">Return Home</a>
+    </div>
+</div>
+
+<style>
+    .lockout-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 50vh;
+    }
+    
+    .lockout-card {
+        text-align: center;
+        background: var(--bg-secondary);
+        padding: 3rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-color);
+        max-width: 500px;
+    }
+    
+    .lockout-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+    
+    .lockout-card h2 {
+        color: #ef4444;
+        margin-bottom: 1rem;
+    }
+    
+    .lockout-card p {
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+    }
+    
+    .btn {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+    }
+    
+    .btn-primary {
+        background: var(--accent-primary);
+        color: var(--bg-primary);
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+</style>

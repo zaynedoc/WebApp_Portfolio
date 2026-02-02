@@ -1,0 +1,110 @@
+@page
+@model WebApp_Portfolio.Areas.Identity.Pages.Account.Manage.ShowRecoveryCodesModel
+@{
+    ViewData["Title"] = "Recovery Codes";
+}
+
+<div class="manage-container">
+    <div class="alert alert-warning">
+        <h3>?? Save Your Recovery Codes</h3>
+        <p>
+            These recovery codes can be used to access your account if you lose access to your authenticator app.
+            <strong>Each code can only be used once.</strong>
+        </p>
+        <p>Store them in a secure location, such as a password manager.</p>
+    </div>
+
+    <div class="recovery-codes-container">
+        @if (Model.RecoveryCodes != null && Model.RecoveryCodes.Length > 0)
+        {
+            <div class="recovery-codes-grid">
+                @foreach (var code in Model.RecoveryCodes)
+                {
+                    <code class="recovery-code">@code</code>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="actions">
+        <a asp-page="./TwoFactorAuthentication" class="btn btn-primary">Done</a>
+    </div>
+</div>
+
+<style>
+    .manage-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    
+    .alert-warning {
+        background: rgba(234, 179, 8, 0.1);
+        border: 1px solid rgba(234, 179, 8, 0.3);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .alert-warning h3 {
+        color: #eab308;
+        margin-bottom: 0.75rem;
+    }
+    
+    .alert-warning p {
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .recovery-codes-container {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .recovery-codes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.75rem;
+    }
+    
+    .recovery-code {
+        display: block;
+        padding: 0.75rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        text-align: center;
+        font-family: monospace;
+        font-size: 0.9rem;
+        color: var(--text-primary);
+        user-select: all;
+    }
+    
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+    }
+    
+    .btn-primary {
+        background: var(--accent-primary);
+        color: var(--bg-primary);
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+</style>
