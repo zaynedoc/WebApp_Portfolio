@@ -1,33 +1,70 @@
-**/.classpath
-**/.dockerignore
-**/.env
-**/.git
-**/.gitignore
-**/.project
-**/.settings
-**/.toolstarget
+# =============================================================================
+# Docker Ignore - WebApp_Portfolio
+# =============================================================================
+
+# IDE and editor files
 **/.vs
 **/.vscode
-**/*.*proj.user
-**/*.dbmdl
-**/*.jfm
-**/azds.yaml
+**/.idea
+**/*.user
+**/*.suo
+**/*.userosscache
+**/*.sln.docstates
+
+# Build outputs
 **/bin
-**/charts
-**/docker-compose*
+**/obj
+**/out
+**/publish
+
+# Git
+**/.git
+**/.gitignore
+**/.gitattributes
+
+# Docker files (don't need to copy these into the image)
 **/Dockerfile*
+**/.dockerignore
+**/docker-compose*
+
+# Documentation
+**/README.md
+**/INSTRUCTIONS.md
+**/SECRETS_MANAGEMENT_GUIDE.md
+**/LICENSE
+**/*.md
+
+# Test and coverage
+**/TestResults
+**/coverage
+**/*.trx
+
+# Logs (will be created at runtime)
+**/logs
+**/*.log
+
+# Node (if any frontend tooling)
 **/node_modules
 **/npm-debug.log
-**/obj
-**/secrets.dev.yaml
-**/values.dev.yaml
-LICENSE
-README.md
 
-# Secrets - CRITICAL!
+# Secrets - CRITICAL! Never include in Docker image
 **/appsettings.Secrets.json
 **/appsettings.Production.json
+**/appsettings.*.json
+!**/appsettings.json
+!**/appsettings.Development.json
 **/*.pfx
 **/*.key
+**/*.pem
 **/.env
 **/.env.*
+**/secrets.dev.yaml
+**/values.dev.yaml
+
+# Misc
+**/.DS_Store
+**/Thumbs.db
+**/*.swp
+**/*.bak
+**/azds.yaml
+**/charts

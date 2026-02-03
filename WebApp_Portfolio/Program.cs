@@ -21,21 +21,24 @@ var loggerConfig = new LoggerConfiguration()
 .Enrich.WithProperty("MachineName", Environment.MachineName);
 
 // Add HTTP sink for SIEM if enabled and endpoint is configured
+// Filter to only send security events (logs containing EventType property)
 if (siemSettings.Enabled && !string.IsNullOrEmpty(siemSettings.EndpointUrl))
 {
-    loggerConfig.WriteTo.Http(
-        requestUri: siemSettings.EndpointUrl,
-        queueLimitBytes: null,
-        httpClient: new SiemHttpClient(Microsoft.Extensions.Options.Options.Create(siemSettings)),
-        restrictedToMinimumLevel: siemSettings.MinimumSeverity switch
-        {
-            "Debug" => LogEventLevel.Debug,
-            "Info" => LogEventLevel.Information,
-            "Medium" => LogEventLevel.Warning,
-            "High" => LogEventLevel.Error,
-            "Critical" => LogEventLevel.Fatal,
-            _ => LogEventLevel.Information
-        });
+    loggerConfig.WriteTo.Conditional(
+        condition: evt => evt.Properties.ContainsKey("EventType"),
+        configureSink: sink => sink.Http(
+            requestUri: siemSettings.EndpointUrl,
+            queueLimitBytes: null,
+            httpClient: new SiemHttpClient(Microsoft.Extensions.Options.Options.Create(siemSettings)),
+            restrictedToMinimumLevel: siemSettings.MinimumSeverity switch
+            {
+                "Debug" => LogEventLevel.Debug,
+                "Info" => LogEventLevel.Information,
+                "Medium" => LogEventLevel.Warning,
+                "High" => LogEventLevel.Error,
+                "Critical" => LogEventLevel.Fatal,
+                _ => LogEventLevel.Information
+            }));
 }
 
 // Always log to console in development, file in production
@@ -98,12 +101,16 @@ builder.Services.AddSingleton<ILoginCooldownService, LoginCooldownService>();
 builder.Services.AddRazorPages(options =>
 {
     options.Conventions.AuthorizeFolder("/Admin", "RequireAdminRole");
-    options.Conventions.AuthorizeFolder("/Identity/Account/Manage", "RequireAdminRole");
-});
+        options.Conventions.AuthorizeFolder("/Identity/Account/Manage", "RequireAdminRole");
+    });
 
-builder.Services.AddControllersWithViews();
+    builder.Services.AddControllersWithViews();
 
-var app = builder.Build();
+    // Add health checks for Docker/Kubernetes
+    builder.Services.AddHealthChecks()
+        .AddDbContextCheck<ApplicationDbContext>("database");
+
+    var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
@@ -151,6 +158,9 @@ app.MapRazorPages()
    .WithStaticAssets();
 
 app.MapControllers();
+
+// Health check endpoint for Docker/Kubernetes
+app.MapHealthChecks("/health");
 
 app.Run();
 

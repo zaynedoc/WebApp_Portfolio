@@ -1,29 +1,55 @@
+# =============================================================================
 # Docker Compose - Base Configuration (Safe to commit)
 # Override secrets in docker-compose.override.yml (gitignored)
-
-version: '3.8'
+# =============================================================================
 
 services:
+  # ---------------------------------------------------------------------------
+  # Portfolio Web Application
+  # ---------------------------------------------------------------------------
   webapp:
-    image: ${DOCKER_REGISTRY-}webapp-portfolio
+    image: ${DOCKER_REGISTRY:-}webapp-portfolio
+    container_name: portfolio-webapp
     build:
       context: .
       dockerfile: WebApp_Portfolio/Dockerfile
     ports:
-      - "8080:80"
-      - "8081:443"
+      - "8080:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
-      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - ASPNETCORE_URLS=http://+:8080
+      # Database connection (override in docker-compose.override.yml)
+      - ConnectionStrings__DefaultConnection=${DB_CONNECTION_STRING}
+      # SIEM Integration
+      - Siem__Enabled=${SIEM_ENABLED:-false}
+      - Siem__EndpointUrl=${SIEM_ENDPOINT_URL:-http://siem:8080/api/v1/logs/ingest}
+      - Siem__ApiKey=${SIEM_API_KEY}
+      - Siem__ApiKeyHeaderName=${SIEM_API_KEY_HEADER:-X-API-Key}
+      - Siem__TimeoutSeconds=${SIEM_TIMEOUT:-30}
+      # Admin credentials (set in override or .env)
+      - AdminCredentials__Email=${ADMIN_EMAIL}
+      - AdminCredentials__Password=${ADMIN_PASSWORD}
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
     volumes:
-      - ./wwwroot:/app/wwwroot
+      - portfolio-logs:/app/logs
     networks:
       - portfolio-network
+    restart: unless-stopped
 
+  # ---------------------------------------------------------------------------
+  # SQL Server Database
+  # ---------------------------------------------------------------------------
   db:
     image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: portfolio-db
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=${DB_SA_PASSWORD}
@@ -33,10 +59,27 @@ services:
       - sqldata:/var/opt/mssql
     networks:
       - portfolio-network
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "${DB_SA_PASSWORD}" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
 
+# =============================================================================
+# Volumes
+# =============================================================================
 volumes:
   sqldata:
+    name: portfolio-sqldata
+  portfolio-logs:
+    name: portfolio-logs
 
+# =============================================================================
+# Networks
+# =============================================================================
 networks:
   portfolio-network:
+    name: portfolio-network
     driver: bridge

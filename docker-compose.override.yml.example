@@ -1,25 +1,30 @@
-# Docker Compose Override - SECRETS (DO NOT COMMIT!)
-# This file is gitignored - create it locally on each machine
-
-version: '3.8'
+# =============================================================================
+# Docker Compose Override - LOCAL SECRETS (DO NOT COMMIT!)
+# =============================================================================
+# This file is gitignored. Copy to docker-compose.override.yml locally.
+# Alternatively, use a .env file (see .env.example)
+# =============================================================================
 
 services:
   webapp:
     environment:
       # Database Connection
-      - ConnectionStrings__DefaultConnection=${DB_CONNECTION_STRING}
+      - ConnectionStrings__DefaultConnection=Server=db;Database=PortfolioDB;User Id=sa;Password=YourStrong@Passw0rd!;TrustServerCertificate=True;
       
-      # reCAPTCHA
-      - Recaptcha__SiteKey=${RECAPTCHA_SITE_KEY}
-      - Recaptcha__SecretKey=${RECAPTCHA_SECRET_KEY}
+      # Admin Credentials
+      - AdminCredentials__Email=admin@yourdomain.com
+      - AdminCredentials__Password=YourSecureAdminPassword123!
       
-    # Uncomment for HTTPS with certificate
-    # volumes:
-    #   - ~/.aspnet/https:/https:ro
-    # environment:
-    #   - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
-    #   - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERT_PASSWORD}
+      # reCAPTCHA (optional)
+      - Recaptcha__SiteKey=your-site-key
+      - Recaptcha__SecretKey=your-secret-key
+      
+      # SIEM Integration
+      - Siem__Enabled=true
+      - Siem__EndpointUrl=http://siem:8080/api/v1/logs/ingest
+      - Siem__ApiKey=your-siem-api-key
+      - Siem__ApiKeyHeaderName=X-API-Key
 
   db:
     environment:
-      - MSSQL_SA_PASSWORD=${DB_SA_PASSWORD}
+      - MSSQL_SA_PASSWORD=YourStrong@Passw0rd!
