@@ -55,12 +55,11 @@ jobs:
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_BB2891D226B842CA9986BC425F255DC1 }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_348C49978DF54871B01777E1B8402ED7 }}
 
-      - name: Deploy to Azure Web App
-        id: deploy-to-webapp
-        uses: azure/webapps-deploy@v3
-        with:
-          app-name: 'zayne-portfolio'
-          slot-name: 'Production'
-          package: .
-          clean: true
+      - name: Create deployment package
+        run: |
+          Compress-Archive -Path ./* -DestinationPath deploy.zip -Force
+
+      - name: Deploy to Azure Web App (Clean Deployment)
+        run: |
+          az webapp deploy --name zayne-portfolio --resource-group WebApp-Portfolio-RG --src-path deploy.zip --type zip --clean true
           
