@@ -152,6 +152,18 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Serve static files with cache control
+// Short cache for development, fingerprinted assets get longer cache
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        // Cache static files for 1 hour, but allow revalidation
+        // This ensures updated files are fetched after deployment
+        ctx.Context.Response.Headers.Append("Cache-Control", "public, max-age=3600, must-revalidate");
+    }
+});
+
 app.MapStaticAssets();
 
 app.MapRazorPages()
