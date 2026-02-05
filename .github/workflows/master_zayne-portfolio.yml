@@ -62,4 +62,5 @@ jobs:
           app-name: 'zayne-portfolio'
           slot-name: 'Production'
           package: .
+          clean: true
           
