@@ -28,6 +28,7 @@
     @* ===== ASCII LOGO TOGGLE (LDM) ===== *@
     <div class="ascii-toggle-section">
         <div class="ascii-toggle-row">
+            <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
             <div class="ascii-toggle-label">
                 <i class="bi bi-code-slash"></i>
                 <span>ASCII Logo</span>
@@ -164,17 +165,61 @@
             margin-bottom: 1rem;
         }
     
+        /* Hole-effect container matching active nav link */
         .ascii-toggle-row {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0.6rem 0.75rem;
-            background: var(--bg-primary, #0a0a12);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: transparent;
+            border: 1px solid var(--border-color, rgba(100, 80, 140, 0.3));
             border-radius: var(--radius-sm, 8px);
+            overflow: hidden;
+            isolation: isolate;
+            box-shadow: var(--card-shadow, 0 4px 20px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Cutout canvas inside toggle row */
+        .ascii-toggle-row .nav-cutout-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            border-radius: var(--radius-sm, 8px);
+            opacity: 1;
+        }
+
+        /* Glass overlay */
+        .ascii-toggle-row::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-sm, 8px);
+            background: rgba(15, 15, 25, 0.45);
+            backdrop-filter: blur(2px) saturate(120%);
+            -webkit-backdrop-filter: blur(2px) saturate(120%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Inset shadow for depth (hole looks recessed) */
+        .ascii-toggle-row::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-sm, 8px);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6),
+                        inset 0 4px 16px rgba(0, 0, 0, 0.4);
+            pointer-events: none;
+            z-index: 2;
         }
     
         .ascii-toggle-label {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -186,9 +231,10 @@
             font-size: 0.9rem;
         }
     
-        /* Toggle Switch Styles */
+        /* Toggle Switch - Glass button style matching home page buttons */
         .toggle-switch {
             position: relative;
+            z-index: 1;
             display: inline-block;
             width: 40px;
             height: 22px;
@@ -208,9 +254,13 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: rgba(255, 255, 255, 0.15);
+            background-color: var(--bg-secondary, rgba(20, 20, 35, 0.5));
+            border: 1px solid var(--border-color, rgba(100, 80, 140, 0.3));
             border-radius: 22px;
             transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(2px) saturate(120%);
+            -webkit-backdrop-filter: blur(2px) saturate(120%);
         }
     
         .toggle-slider::before {
@@ -218,19 +268,29 @@
             content: "";
             height: 16px;
             width: 16px;
-            left: 3px;
-            bottom: 3px;
-            background-color: #fff;
+            left: 2px;
+            bottom: 2px;
+            background-color: var(--text-secondary, #b8b8b8);
             border-radius: 50%;
             transition: all 0.3s ease;
         }
     
         .toggle-switch input:checked + .toggle-slider {
             background-color: var(--accent-primary, #6800FD);
+            border-color: var(--accent-primary, #6800FD);
+            box-shadow: 0 2px 12px rgba(104, 0, 253, 0.4);
         }
-    
+
         .toggle-switch input:checked + .toggle-slider::before {
             transform: translateX(18px);
+            background-color: #fff;
+        }
+
+        .toggle-switch:hover .toggle-slider {
+            border-color: var(--accent-primary, #6800FD);
+            box-shadow: 0 2px 12px rgba(104, 0, 253, 0.25);
+            backdrop-filter: blur(6px) saturate(150%);
+            -webkit-backdrop-filter: blur(6px) saturate(150%);
         }
     
         .toggle-switch input:focus + .toggle-slider {
