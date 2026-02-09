@@ -310,6 +310,7 @@
 
             this.texture = new THREE.CanvasTexture(this.textCanvas.texture);
             this.texture.minFilter = THREE.NearestFilter;
+            this.texture.needsUpdate = true;
 
             const textAspect = this.textCanvas.width / this.textCanvas.height;
             const baseH = this.planeBaseHeight;
@@ -408,15 +409,11 @@
             this.mesh.material.uniforms.uTime.value = 0;
             
             // Render once
-            this.textCanvas.render();
-            this.texture.needsUpdate = true;
             this.filter.render(this.scene, this.camera);
         }
 
         render() {
-            const time = new Date().getTime() * 0.001;
-            this.textCanvas.render();
-            this.texture.needsUpdate = true;
+            const time = performance.now() * 0.001;
             this.mesh.material.uniforms.uTime.value = Math.sin(time);
             this.updateRotation();
             this.filter.render(this.scene, this.camera);
