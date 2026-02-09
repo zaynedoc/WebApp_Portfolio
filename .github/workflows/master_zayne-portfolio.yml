@@ -23,6 +23,9 @@ jobs:
         with:
           dotnet-version: '10.x'
 
+      - name: Clean previous build artifacts
+        run: dotnet clean --configuration Release
+
       - name: Build with dotnet
         run: dotnet build --configuration Release
 
@@ -62,4 +65,8 @@ jobs:
       - name: Deploy to Azure Web App (Clean Deployment)
         run: |
           az webapp deploy --name zayne-portfolio --resource-group WebApp-Portfolio-RG --src-path deploy.zip --type zip --clean true
+
+      - name: Restart Azure Web App
+        run: |
+          az webapp restart --name zayne-portfolio --resource-group WebApp-Portfolio-RG
           
