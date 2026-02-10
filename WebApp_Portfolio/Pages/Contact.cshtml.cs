@@ -18,13 +18,19 @@ namespace WebApp_Portfolio.Pages
     public class ContactModel : PageModel
     {
         private readonly ContactService _contactService;
+        private readonly RecaptchaService _recaptchaService;
+        private readonly IConfiguration _configuration;
         private readonly ILogger<ContactModel> _logger;
 
-        public ContactModel(ContactService contactService, ILogger<ContactModel> logger)
+        public ContactModel(ContactService contactService, RecaptchaService recaptchaService, IConfiguration configuration, ILogger<ContactModel> logger)
         {
             _contactService = contactService;
+            _recaptchaService = recaptchaService;
+            _configuration = configuration;
             _logger = logger;
         }
+
+        public string RecaptchaSiteKey => _configuration["Recaptcha:SiteKey"] ?? string.Empty;
 
         [BindProperty]
         public ContactFormModel ContactForm { get; set; } = new();
@@ -37,11 +43,28 @@ namespace WebApp_Portfolio.Pages
         {
         }
 
+        [BindProperty]
+        public string? RecaptchaToken { get; set; }
+
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
                 return Page();
+            }
+
+            var recaptchaConfigured = !string.IsNullOrEmpty(_configuration["Recaptcha:SiteKey"])
+                                  && !string.IsNullOrEmpty(_configuration["Recaptcha:SecretKey"]);
+
+            if (recaptchaConfigured)
+            {
+                var isValid = await _recaptchaService.ValidateAsync(RecaptchaToken ?? string.Empty);
+                if (!isValid)
+                {
+                    _logger.LogWarning("reCAPTCHA validation failed for contact form submission from {Email}", ContactForm.Email);
+                    ErrorMessage = "reCAPTCHA verification failed. Please try again.";
+                    return Page();
+                }
             }
 
             try
