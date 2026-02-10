@@ -2,157 +2,40 @@
 @model LoginWith2faModel
 @{
     ViewData["Title"] = "Two-Factor Authentication";
+    Layout = "/Pages/Shared/_LoginLayout.cshtml";
 }
 
-<div class="login-container">
-    <div class="login-form-wrapper">
-        <div class="tfa-header">
-            <h2>Two-Factor Authentication</h2>
-            <p class="tfa-description">Enter the 6-digit code from your Microsoft Authenticator app.</p>
-        </div>
-        
-        <form id="tfa-form" method="post" asp-route-returnUrl="@Model.ReturnUrl" asp-route-rememberMe="@Model.RememberMe">
-            <div asp-validation-summary="ModelOnly" class="validation-errors"></div>
-            
-            <div class="form-group">
-                <label asp-for="Input.TwoFactorCode">Authenticator Code</label>
-                <input asp-for="Input.TwoFactorCode" 
-                       class="form-control tfa-input" 
-                       autocomplete="off" 
-                       placeholder="000000"
-                       maxlength="7"
-                       inputmode="numeric"
-                       pattern="[0-9\s-]*" />
-                <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
-            </div>
-            
-            <div class="form-group checkbox-group">
-                <label class="checkbox-label">
-                    <input asp-for="Input.RememberMachine" />
-                    <span>@Html.DisplayNameFor(m => m.Input.RememberMachine)</span>
-                </label>
-            </div>
-            
-            <div class="form-group">
-                <button type="submit" class="btn-primary btn-block">Verify</button>
-            </div>
-        </form>
-    </div>
+<div class="tfa-header">
+    <h2>Two-Factor Authentication</h2>
+    <p class="tfa-description">Enter the 6-digit code from your authenticator app.</p>
 </div>
 
-<style>
-    .login-container {
-        width: 100%;
-        max-width: 800px;
-        display: flex;
-        justify-content: center;
-    }
+<form id="tfa-form" method="post" asp-route-returnUrl="@Model.ReturnUrl" asp-route-rememberMe="@Model.RememberMe">
+    <div asp-validation-summary="ModelOnly" class="validation-errors"></div>
     
-    .login-form-wrapper {
-        width: 100%;
-    }
+    <div class="form-group">
+        <label asp-for="Input.TwoFactorCode">Authenticator Code</label>
+        <input asp-for="Input.TwoFactorCode" 
+               class="form-control tfa-input" 
+               autocomplete="off" 
+               placeholder="000000"
+               maxlength="7"
+               inputmode="numeric"
+               pattern="[0-9\s-]*" />
+        <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
+    </div>
     
-    .tfa-header {
-        text-align: center;
-        margin-bottom: 2rem;
-    }
+    <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+            <input asp-for="Input.RememberMachine" />
+            <span>@Html.DisplayNameFor(m => m.Input.RememberMachine)</span>
+        </label>
+    </div>
     
-    .tfa-header h2 {
-        color: var(--text-primary);
-        margin-bottom: 0.5rem;
-    }
-    
-    .tfa-description {
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-    }
-    
-    .form-group {
-        margin-bottom: 1.5rem;
-    }
-    
-    .form-group label {
-        display: block;
-        margin-bottom: 0.5rem;
-        color: var(--text-secondary);
-        font-size: 0.875rem;
-    }
-    
-    .form-control {
-        width: 100%;
-        padding: 0.875rem 1rem;
-        font-size: 1rem;
-        color: var(--text-primary);
-        background-color: var(--bg-secondary);
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius-sm);
-        transition: border-color 0.2s ease;
-    }
-    
-    .form-control:focus {
-        outline: none;
-        border-color: var(--accent-primary);
-    }
-    
-    .tfa-input {
-        text-align: center;
-        font-size: 1.5rem;
-        letter-spacing: 0.5rem;
-        font-family: monospace;
-    }
-    
-    .checkbox-group {
-        display: flex;
-        align-items: center;
-    }
-    
-    .checkbox-label {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        cursor: pointer;
-        color: var(--text-secondary);
-        font-size: 0.875rem;
-    }
-    
-    .checkbox-label input[type="checkbox"] {
-        width: 16px;
-        height: 16px;
-        accent-color: var(--accent-primary);
-    }
-    
-    .btn-primary {
-        width: 100%;
-        padding: 0.875rem 1.5rem;
-        font-size: 1rem;
-        font-weight: 500;
-        color: var(--bg-primary);
-        background: var(--accent-primary);
-        border: none;
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-    
-    .btn-primary:hover {
-        opacity: 0.9;
-        transform: translateY(-1px);
-    }
-    
-    .validation-errors {
-        color: var(--error-color, #ef4444);
-        margin-bottom: 1rem;
-        padding: 0.75rem;
-        background: rgba(239, 68, 68, 0.1);
-        border-radius: var(--radius-sm);
-    }
-    
-    .text-danger {
-        color: var(--error-color, #ef4444);
-        font-size: 0.8rem;
-        margin-top: 0.25rem;
-    }
-</style>
+    <div class="form-group">
+        <button type="submit" class="btn-login">Verify</button>
+    </div>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
