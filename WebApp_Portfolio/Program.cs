@@ -152,15 +152,15 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Serve static files with cache control
-// Short cache for development, fingerprinted assets get longer cache
+// Serve static files with no-cache so browsers always revalidate after deployment
+// Fingerprinted assets (via MapStaticAssets) get their own immutable cache headers
 app.UseStaticFiles(new StaticFileOptions
 {
     OnPrepareResponse = ctx =>
     {
-        // Cache static files for 1 hour, but allow revalidation
-        // This ensures updated files are fetched after deployment
-        ctx.Context.Response.Headers.Append("Cache-Control", "public, max-age=3600, must-revalidate");
+        // Force browsers to revalidate on every request for non-fingerprinted files
+        // This ensures updated PDFs, images, etc. are fetched after deployment
+        ctx.Context.Response.Headers.Append("Cache-Control", "no-cache");
     }
 });
 
