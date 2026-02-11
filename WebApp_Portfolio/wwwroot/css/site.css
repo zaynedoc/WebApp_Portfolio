@@ -231,7 +231,8 @@ z-index: 100;
         linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
     background-size: 53px 53px;   /* Match background canvas squareSize (53px squares) */
-    animation: scroll-grid-southwest 80s linear infinite;
+    background-position: 0 26.5px; /* Offset by half a square so grids don't perfectly align */
+    animation: scroll-grid-southwest 70s linear infinite; /* Slightly faster than background (80s) */
     opacity: 0.4;
     pointer-events: none;
     z-index: 0;
