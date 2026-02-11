@@ -203,6 +203,7 @@ body {
     width: var(--sidebar-width);
     height: 100vh;
     overflow-y: auto;         /* Scroll if content is too tall */
+    overflow-x: hidden;       /* Clip the oversized grid pseudo-element */
     z-index: 100;
     
     /* Glass/Liquid UI Effect */
@@ -213,6 +214,38 @@ body {
     box-shadow: 
         0 0 40px rgba(100, 0, 253, 0.1),
         inset 0 0 60px rgba(255, 255, 255, 0.02);
+}
+
+/*
+ * SIDEBAR GRID - Counter-scrolling grid texture
+ * Moves southwest (opposite of the background grid's northeast drift)
+ * Sits above the glass background but below sidebar content
+ */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 6rem 4rem;
+    animation: scroll-grid-southwest 80s linear infinite;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Southwest scroll - opposite of background's northeast drift */
+@keyframes scroll-grid-southwest {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(-33.33%, 33.33%);
+    }
 }
 
 .main-content {
@@ -239,6 +272,8 @@ body {
    ============================================
 */
 .sidebar-content {
+    position: relative;
+    z-index: 1;               /* Above the sidebar grid pseudo-element */
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -2163,6 +2198,11 @@ body.sidebar-collapsed .sidebar-toggle {
     /* Hide sidebar toggle on mobile - not needed */
     .sidebar-toggle {
         display: none !important;
+    }
+    
+    /* Hide sidebar grid on mobile - visual noise on compact nav */
+    .sidebar::before {
+        display: none;
     }
     
     /* Transform sidebar to top navigation */
