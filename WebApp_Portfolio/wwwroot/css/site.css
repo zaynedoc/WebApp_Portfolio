@@ -359,7 +359,7 @@ z-index: 100;
 /* Active nav link - "cutout" effect revealing the animated grid background */
 .nav-menu .nav-link.active {
     position: relative;
-    background: transparent;
+    background: rgba(15, 15, 25, 0.85);  /* Opaque enough to hide sidebar grid behind */
     color: var(--text-primary);
     border: 1px solid var(--border-color);
     border-left: 3px solid var(--accent-primary);
