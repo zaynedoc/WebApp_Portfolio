@@ -362,7 +362,6 @@ z-index: 100;
     background: rgba(15, 15, 25, 0.85);  /* Opaque enough to hide sidebar grid behind */
     color: var(--text-primary);
     border: 1px solid var(--border-color);
-    border-left: 3px solid var(--accent-primary);
     padding-left: calc(1rem - 3px);  /* Compensate for border */
     overflow: hidden;
     isolation: isolate;
@@ -392,8 +391,6 @@ z-index: 100;
     inset: 0;
     border-radius: var(--radius-sm);
     background: rgba(15, 15, 25, 0.45);
-    backdrop-filter: blur(2px) saturate(120%);
-    -webkit-backdrop-filter: blur(2px) saturate(120%);
     pointer-events: none;
     z-index: 0;
 }
@@ -2294,7 +2291,6 @@ body.sidebar-collapsed .sidebar-toggle {
     /* Nav divider becomes vertical on mobile */
     .nav-divider {
         border-top: none;
-        border-left: 1px solid rgba(255, 255, 255, 0.08);
         height: 24px;
         margin: 0 0.25rem;
         padding: 0;

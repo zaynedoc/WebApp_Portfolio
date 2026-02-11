@@ -40,6 +40,22 @@
         </div>
     </div>
     
+    @* ===== CURSOR EFFECT TOGGLE ===== *@
+    <div class="ascii-toggle-section">
+        <div class="ascii-toggle-row">
+            <canvas class="nav-cutout-canvas" data-nav-cutout></canvas>
+            <div class="ascii-toggle-label">
+                <i class="bi bi-cursor"></i>
+                <span>Cursor FX</span>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="cursorFxToggle" checked />
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </div>
+    
+    
     @* ===== NAVIGATION MENU (Centered) ===== *@
     <nav class="nav-menu">
         <ul>
@@ -199,8 +215,6 @@
             inset: 0;
             border-radius: var(--radius-sm, 8px);
             background: rgba(15, 15, 25, 0.45);
-            backdrop-filter: blur(2px) saturate(120%);
-            -webkit-backdrop-filter: blur(2px) saturate(120%);
             pointer-events: none;
             z-index: 0;
         }
@@ -276,7 +290,6 @@
         }
     
         .toggle-switch input:checked + .toggle-slider {
-            background-color: var(--accent-primary, #6800FD);
             border-color: var(--accent-primary, #6800FD);
             box-shadow: 0 2px 12px rgba(104, 0, 253, 0.4);
         }

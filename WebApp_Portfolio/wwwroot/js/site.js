@@ -378,3 +378,70 @@
         window.setASCIILogoEnabled = setEnabled;
         window.isASCIILogoEnabled = isEnabled;
     })();
+
+    // Cursor FX Toggle
+    // Controls the dithered proximity hover effect on the background squares canvas
+    (function() {
+        const STORAGE_KEY = 'cursor-fx-enabled';
+
+        let cursorFxToggle = null;
+
+        function isEnabled() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored === null ? true : stored === 'true';
+        }
+
+        function setEnabled(enabled) {
+            localStorage.setItem(STORAGE_KEY, enabled.toString());
+
+            if (cursorFxToggle) {
+                cursorFxToggle.checked = enabled;
+            }
+
+            // Access the squares background instance
+            const result = window.squaresBackgroundResult;
+            if (!result || !result.instance) return;
+
+            const inst = result.instance;
+            inst.cursorFxEnabled = enabled;
+
+            if (enabled) {
+                // Re-attach mouse listeners (only on desktop)
+                if (!inst.isMobile) {
+                    document.addEventListener('mousemove', inst.handleMouseMove);
+                    document.addEventListener('mouseleave', inst.handleMouseLeave);
+                }
+            } else {
+                // Remove mouse listeners and clear hover state
+                document.removeEventListener('mousemove', inst.handleMouseMove);
+                document.removeEventListener('mouseleave', inst.handleMouseLeave);
+                inst.hoveredSquare = null;
+                inst.mousePosition = null;
+            }
+        }
+
+        function initCursorFxToggle() {
+            cursorFxToggle = document.getElementById('cursorFxToggle');
+
+            if (cursorFxToggle) {
+                const enabled = isEnabled();
+                cursorFxToggle.checked = enabled;
+
+                // Apply initial state after a short delay so squares-background has initialized
+                setTimeout(function() { setEnabled(enabled); }, 100);
+
+                cursorFxToggle.addEventListener('change', function() {
+                    setEnabled(this.checked);
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCursorFxToggle);
+        } else {
+            initCursorFxToggle();
+        }
+
+        window.setCursorFxEnabled = setEnabled;
+        window.isCursorFxEnabled = isEnabled;
+    })();

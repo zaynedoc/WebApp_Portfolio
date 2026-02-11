@@ -138,6 +138,7 @@
             this.mobileBreakpoint = options.mobileBreakpoint || 768;
             this.isMobile = window.innerWidth <= this.mobileBreakpoint;
             this.isPaused = false;
+            this.cursorFxEnabled = true;  // Toggled by sidebar cursor FX switch
 
             this.handleMouseMove = this.handleMouseMove.bind(this);
             this.handleMouseLeave = this.handleMouseLeave.bind(this);
@@ -172,8 +173,8 @@
                 this.hoveredSquare = null;
                 this.mousePosition = null;
             }
-            // Transitioned from mobile to desktop
-            else if (wasMobile && !this.isMobile) {
+            // Transitioned from mobile to desktop - only re-add if cursor FX is enabled
+            else if (wasMobile && !this.isMobile && this.cursorFxEnabled) {
                 document.addEventListener('mousemove', this.handleMouseMove);
                 document.addEventListener('mouseleave', this.handleMouseLeave);
             }
@@ -487,8 +488,10 @@
                     const borderColor = squares.borderColor;
                     const gridOffset = squares.gridOffset;
             
-                    // Smooth glow intensity transition
-                    const targetIntensity = this.isHovered ? 1 : 0;
+                // Smooth glow intensity transition
+                    // Respect the cursor FX toggle — treat as not hovered when disabled
+                    const fxEnabled = this.mainSquares.cursorFxEnabled !== false;
+                    const targetIntensity = (this.isHovered && fxEnabled) ? 1 : 0;
                     this.glowIntensity += (targetIntensity - this.glowIntensity) * 0.15;
             
                     // Clear the canvas
