@@ -11,8 +11,8 @@
         
         <div id="ascii-text-container" class="ascii-text-container"></div>
         
-        <p class="hero-subtitle">
-            <span class="aurora-text"><span class="aurora-text-inner">Software Engineer</span></span> &#128205; Orlando, FL
+        <p class="hero-subtitle typewriter-subtitle">
+            <span class="aurora-text"><span class="aurora-text-inner" id="typewriterText"></span></span><span class="typewriter-cursor">|</span>
         </p>
         
         <p class="hero-description">
@@ -183,6 +183,7 @@
     @* Three.js for ASCII text effect *@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="~/js/ascii-text.js" asp-append-version="true"></script>
+    <script src="~/js/typewriter.js" asp-append-version="true"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Check if ASCII logo is enabled before initializing
@@ -194,6 +195,19 @@
             }
             
             // Initialize ASCII Text component with settings from component file
+            window.initTypewriter('typewriterText', {
+                phrases: [
+                    'Software Engineer',
+                    'Orlando, Florida',
+                    'Full Stack Developer',
+                    'Cybersecurity Enthusiast'
+                ],
+                typeSpeed: 90,
+                deleteSpeed: 50,
+                pauseAfterType: 2000,
+                pauseAfterDelete: 400
+            });
+
             window.initASCIIText('ascii-text-container', {
                 text: 'zaynedoc.dev',
                 enableWaves: false,
