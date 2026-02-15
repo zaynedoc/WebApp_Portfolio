@@ -1021,6 +1021,25 @@ textarea.form-control {
     margin-bottom: 1rem;
 }
 
+/* Typewriter subtitle – fixed height to prevent layout shift */
+.typewriter-subtitle {
+    min-height: 1.8em;
+}
+
+/* Blinking cursor for typewriter effect */
+.typewriter-cursor {
+    display: inline-block;
+    color: var(#FFFFFF);
+    font-weight: 300;
+    margin-left: 1px;
+    animation: blink-cursor 0.7s step-end infinite;
+}
+
+@keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
 .hero-description {
     max-width: 500px;
     margin-bottom: 1.5rem;
