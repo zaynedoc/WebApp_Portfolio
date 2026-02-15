@@ -222,7 +222,10 @@
                     
                     if (r > 0 || g > 0 || b > 0) {
                         ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-                        ctx.fillRect(squareX + px, squareY + py, pixelSize, pixelSize);
+                        // Clamp to square boundary so the last pixel block doesn't bleed past the grid line
+                        const drawW = Math.min(pixelSize, size - px);
+                        const drawH = Math.min(pixelSize, size - py);
+                        ctx.fillRect(squareX + px, squareY + py, drawW, drawH);
                     }
                 }
             }
@@ -335,8 +338,13 @@
 
         handleMouseMove(event) {
             const rect = this.canvas.getBoundingClientRect();
-            const mouseX = event.clientX - rect.left;
-            const mouseY = event.clientY - rect.top;
+
+            // Scale mouse coordinates from CSS space to canvas internal resolution
+            // This corrects drift when getBoundingClientRect() size differs from canvas.width/height
+            const scaleX = this.canvas.width / rect.width;
+            const scaleY = this.canvas.height / rect.height;
+            const mouseX = (event.clientX - rect.left) * scaleX;
+            const mouseY = (event.clientY - rect.top) * scaleY;
 
             // Store actual mouse position for proximity effect
             this.mousePosition = { x: mouseX, y: mouseY };
