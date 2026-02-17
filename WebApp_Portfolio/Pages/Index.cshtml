@@ -10,7 +10,12 @@
     <div class="hero-content hero-content-centered">
         
         <div id="ascii-text-container" class="ascii-text-container"></div>
-        
+
+        @* Welcome text shown when ASCII logo is toggled off *@
+        <div id="welcome-text-container" class="welcome-text-container" style="display:none;">
+            <span class="aurora-text"><span class="aurora-text-inner welcome-text-inner" id="welcomeText"></span></span>
+        </div>
+
         <p class="hero-subtitle typewriter-subtitle">
             <span class="aurora-text"><span class="aurora-text-inner" id="typewriterText"></span></span><span class="typewriter-cursor">|</span>
         </p>
@@ -189,11 +194,18 @@
             // Check if ASCII logo is enabled before initializing
             var asciiEnabled = window.isASCIILogoEnabled ? window.isASCIILogoEnabled() : true;
             var container = document.getElementById('ascii-text-container');
-            
+            var welcomeContainer = document.getElementById('welcome-text-container');
+            var welcomeText = document.getElementById('welcomeText');
+
             if (!asciiEnabled && container) {
                 container.style.display = 'none';
+                // Show the welcome text immediately on load
+                if (welcomeContainer && welcomeText) {
+                    welcomeContainer.style.display = '';
+                    welcomeText.textContent = 'Welcome to zaynedoc.dev';
+                }
             }
-            
+
             // Initialize ASCII Text component with settings from component file
             window.initTypewriter('typewriterText', {
                 phrases: [

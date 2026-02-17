@@ -288,93 +288,258 @@
 
     // ASCII Logo Toggle (LDM - Low Detail Mode)
     // Controls visibility of the ASCII text effect on the home page
+    // Features: scattered dissolve out, hacker-text reveal in
     (function() {
         const STORAGE_KEY = 'ascii-logo-enabled';
         const MOBILE_BREAKPOINT = 768;
-    
+        const WELCOME_STRING = 'Welcome to zaynedoc.dev';
+        const GLITCH_CHARS = '$%#&@!?*^~<>{}[]|/\\+=';
+        const GLITCH_ITERATIONS = 6;      // random chars before settling
+        const GLITCH_INTERVAL_MS = 40;     // speed of each glitch tick
+        const DISSOLVE_DURATION_MS = 900;  // total dissolve sweep time
+
         let asciiToggle = null;
         let isManualOverride = false;
         let wasAutoDisabled = false;
-    
+        let isTransitioning = false;       // lock to prevent rapid toggling
+
         function isEnabled() {
             const stored = localStorage.getItem(STORAGE_KEY);
-            // Default to enabled if not set
             return stored === null ? true : stored === 'true';
         }
-    
-        function setEnabled(enabled, isAuto = false) {
+
+        // ---- Hacker text reveal effect ----
+        function hackerTextReveal(container, text, onComplete) {
+            container.style.display = '';
+            container.innerHTML = '';
+
+            // Build placeholder spans — start empty so chars appear one by one
+            const chars = [];
+            for (let i = 0; i < text.length; i++) {
+                const span = document.createElement('span');
+                span.className = 'hacker-char';
+                span.textContent = '';
+                container.appendChild(span);
+                chars.push({ span: span, target: text[i], remaining: GLITCH_ITERATIONS, done: false });
+            }
+
+            let cursor = 0; // leftmost char that hasn't started yet
+
+            const tick = setInterval(function() {
+                // Start 2-3 new chars per tick for a left-to-right sweep
+                var startPerTick = 2;
+                for (let s = 0; s < startPerTick && cursor < chars.length; s++, cursor++) {
+                    chars[cursor].started = true;
+                }
+
+                let allDone = true;
+                for (let i = 0; i < chars.length; i++) {
+                    const c = chars[i];
+                    if (c.done) continue;
+                    allDone = false;
+                    if (!c.started) continue;
+
+                    if (c.remaining > 0) {
+                        // Show a random glitch character
+                        c.span.textContent = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+                        c.span.classList.add('glitch');
+                        c.remaining--;
+                    } else {
+                        // Settle to final character
+                        c.span.textContent = c.target === ' ' ? '\u00A0' : c.target;
+                        c.span.classList.remove('glitch');
+                        c.done = true;
+                    }
+                }
+
+                if (allDone) {
+                    clearInterval(tick);
+                    if (onComplete) onComplete();
+                }
+            }, GLITCH_INTERVAL_MS);
+        }
+
+        // ---- Hacker text un-reveal (reverse: chars glitch then vanish left-to-right) ----
+        function hackerTextDissolve(container, onComplete) {
+            const spans = container.querySelectorAll('.hacker-char');
+            if (!spans.length) {
+                container.style.display = 'none';
+                if (onComplete) onComplete();
+                return;
+            }
+
+            const count = spans.length;
+            const glitchRounds = Math.floor(GLITCH_ITERATIONS * 0.6);
+            // Track state per char: 0 = waiting, 1..glitchRounds = glitching, -1 = cleared
+            const state = new Array(count).fill(0);
+            let cursor = 0; // next char to start glitching (left-to-right)
+
+            const tick = setInterval(function() {
+                // Start a few new chars per tick
+                for (let s = 0; s < 2 && cursor < count; s++, cursor++) {
+                    state[cursor] = glitchRounds;
+                }
+
+                let allDone = true;
+                for (let i = 0; i < count; i++) {
+                    if (state[i] === -1) continue; // already cleared
+                    if (state[i] === 0) { allDone = false; continue; } // waiting
+                    allDone = false;
+                    if (state[i] > 1) {
+                        spans[i].textContent = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+                        spans[i].classList.add('glitch');
+                        state[i]--;
+                    } else {
+                        // Final tick — clear character
+                        spans[i].textContent = '\u00A0';
+                        spans[i].classList.remove('glitch');
+                        state[i] = -1;
+                    }
+                }
+
+                if (allDone) {
+                    clearInterval(tick);
+                    container.style.display = 'none';
+                    container.innerHTML = '';
+                    if (onComplete) onComplete();
+                }
+            }, GLITCH_INTERVAL_MS);
+        }
+
+        // ---- ASCII dissolve: container-level left-to-right sweep ----
+        // Note: individual span manipulation is impossible because asciify()
+        // overwrites pre.innerHTML every animation frame.
+        function dissolveASCII(asciiContainer, onComplete) {
+            asciiContainer.classList.add('dissolving');
+
+            // Wait for the CSS animation to finish, then hide
+            setTimeout(function() {
+                asciiContainer.style.display = 'none';
+                asciiContainer.classList.remove('dissolving');
+                if (onComplete) onComplete();
+            }, DISSOLVE_DURATION_MS);
+        }
+
+        // ---- Re-appear ASCII with reverse animation ----
+        function showASCII(asciiContainer) {
+            asciiContainer.classList.remove('ascii-disabled', 'dissolving');
+            asciiContainer.style.display = '';
+            asciiContainer.classList.add('appearing');
+
+            setTimeout(function() {
+                asciiContainer.classList.remove('appearing');
+            }, 700);
+        }
+
+        // ---- Main toggle function ----
+        function setEnabled(enabled, isAuto) {
             if (!isAuto) {
                 isManualOverride = true;
                 localStorage.setItem(STORAGE_KEY, enabled.toString());
             }
-        
-            // Update toggle checkbox if it exists
+
             if (asciiToggle) {
                 asciiToggle.checked = enabled;
             }
-        
-            // Apply to ASCII container
-            const asciiContainer = document.getElementById('ascii-text-container');
-            if (asciiContainer) {
+
+            window.asciiLogoEnabled = enabled;
+
+            var asciiContainer = document.getElementById('ascii-text-container');
+            var welcomeTextEl = document.getElementById('welcomeText');
+            var welcomeContainer = document.getElementById('welcome-text-container');
+
+            // If elements don't exist (not on home page), just store preference
+            if (!asciiContainer) return;
+
+            // Instant apply on page load (no animation) or during auto mobile toggle
+            if (isAuto || !document.hasFocus || !document.hasFocus()) {
                 if (enabled) {
                     asciiContainer.style.display = '';
                     asciiContainer.classList.remove('ascii-disabled');
+                    if (welcomeContainer) welcomeContainer.style.display = 'none';
+                    if (welcomeTextEl) welcomeTextEl.innerHTML = '';
                 } else {
                     asciiContainer.style.display = 'none';
                     asciiContainer.classList.add('ascii-disabled');
+                    // Show welcome text immediately without animation
+                    if (welcomeContainer && welcomeTextEl) {
+                        welcomeContainer.style.display = '';
+                        welcomeTextEl.textContent = WELCOME_STRING;
+                    }
+                }
+                return;
+            }
+
+            // Prevent rapid toggling during transitions
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            if (!enabled) {
+                // Toggle OFF: dissolve ASCII, then hacker-text reveal welcome
+                dissolveASCII(asciiContainer, function() {
+                    asciiContainer.classList.add('ascii-disabled');
+                    if (welcomeContainer && welcomeTextEl) {
+                        hackerTextReveal(welcomeTextEl, WELCOME_STRING, function() {
+                            isTransitioning = false;
+                        });
+                        welcomeContainer.style.display = '';
+                    } else {
+                        isTransitioning = false;
+                    }
+                });
+            } else {
+                // Toggle ON: hacker-text dissolve welcome, then show ASCII
+                if (welcomeContainer && welcomeTextEl && welcomeContainer.style.display !== 'none') {
+                    hackerTextDissolve(welcomeTextEl, function() {
+                        welcomeContainer.style.display = 'none';
+                        showASCII(asciiContainer);
+                        isTransitioning = false;
+                    });
+                } else {
+                    if (welcomeContainer) welcomeContainer.style.display = 'none';
+                    showASCII(asciiContainer);
+                    isTransitioning = false;
                 }
             }
-        
-            // Expose state globally for ascii-text.js to check
-            window.asciiLogoEnabled = enabled;
         }
-    
+
         function checkMobileAutoDisable() {
-            const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-        
+            var isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
+
             if (isMobile && !isManualOverride) {
-                // Auto-disable on mobile if user hasn't manually changed the setting
                 if (!wasAutoDisabled) {
                     wasAutoDisabled = true;
                     setEnabled(false, true);
                 }
             } else if (!isMobile && wasAutoDisabled && !isManualOverride) {
-                // Re-enable when returning to desktop if it was auto-disabled
                 wasAutoDisabled = false;
                 setEnabled(isEnabled(), true);
             }
         }
-    
+
         function initASCIIToggle() {
             asciiToggle = document.getElementById('asciiToggle');
-        
+
             if (asciiToggle) {
-                // Set initial state from localStorage
-                const enabled = isEnabled();
+                var enabled = isEnabled();
                 asciiToggle.checked = enabled;
-                setEnabled(enabled);
-            
-                // Handle toggle changes
+                setEnabled(enabled, true); // initial apply without animation
+
                 asciiToggle.addEventListener('change', function() {
                     setEnabled(this.checked);
                 });
             }
-        
-            // Check mobile state on load
+
             checkMobileAutoDisable();
-        
-            // Re-check on resize
             window.addEventListener('resize', checkMobileAutoDisable, { passive: true });
         }
-    
-        // Initialize when DOM is ready
+
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initASCIIToggle);
         } else {
             initASCIIToggle();
         }
-    
-        // Expose for external use
+
         window.setASCIILogoEnabled = setEnabled;
         window.isASCIILogoEnabled = isEnabled;
     })();

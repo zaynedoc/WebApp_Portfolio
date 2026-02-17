@@ -1011,6 +1011,113 @@ textarea.form-control {
     display: inline;
 }
 
+/* Welcome text shown when ASCII logo is toggled off */
+.welcome-text-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    min-height: 150px;
+    height: 180px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-text-inner {
+    font-size: 2.5rem;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+/* Hacker text glitch characters
+   Must use display:inline (not inline-block) so parent's
+   background-clip:text from .aurora-text-inner works correctly.
+   Glitch chars override -webkit-text-fill-color so they render
+   visibly despite the parent's transparent fill + background-clip:text
+   (opacity < 1 would create a compositing layer that breaks the clip). */
+.welcome-text-inner .hacker-char {
+    display: inline;
+}
+
+.welcome-text-inner .hacker-char.glitch {
+    -webkit-text-fill-color: var(--aurora-3);
+    color: var(--aurora-3);
+}
+
+/* ASCII dissolve: container-level left-to-right sweep with blur.
+   Individual span manipulation is impossible because asciify()
+   overwrites pre.innerHTML every animation frame. */
+.ascii-text-container.dissolving {
+    animation: ascii-dissolve 0.9s ease-in-out forwards;
+    pointer-events: none;
+}
+
+@keyframes ascii-dissolve {
+    0% {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+        filter: blur(0);
+    }
+    70% {
+        opacity: 0.4;
+        filter: blur(3px);
+    }
+    100% {
+        clip-path: inset(0 0 0 100%);
+        opacity: 0;
+        filter: blur(6px);
+    }
+}
+
+/* ASCII appear: reverse sweep when toggling back on */
+.ascii-text-container.appearing {
+    animation: ascii-appear 0.7s ease-out forwards;
+}
+
+@keyframes ascii-appear {
+    0% {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0;
+        filter: blur(6px);
+    }
+    30% {
+        opacity: 0.4;
+        filter: blur(3px);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Welcome text responsive scaling */
+@media (max-width: 768px) {
+    .welcome-text-container {
+        height: auto;
+        min-height: 100px;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .welcome-text-inner {
+        font-size: 1.4rem;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-text-inner {
+        font-size: 1.1rem;
+    }
+}
+
 .highlight {
     color: var(--accent-primary);
 }
