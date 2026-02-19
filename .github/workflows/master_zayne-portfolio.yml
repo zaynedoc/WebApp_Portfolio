@@ -62,16 +62,12 @@ jobs:
         run: |
           Compress-Archive -Path ./* -DestinationPath deploy.zip -Force
 
-      - name: Stop Azure Web App before deployment
-        run: |
-          az webapp stop --name zayne-portfolio --resource-group WebApp-Portfolio-RG
-
       - name: Deploy to Azure Web App (Clean Deployment)
         run: |
-          az webapp deploy --name zayne-portfolio --resource-group WebApp-Portfolio-RG --src-path deploy.zip --type zip --clean true
+          az webapp deploy --name zayne-portfolio --resource-group WebApp-Portfolio-RG --src-path deploy.zip --type zip --clean true --timeout 600
 
-      - name: Start Azure Web App
+      - name: Restart Azure Web App
         run: |
-          az webapp start --name zayne-portfolio --resource-group WebApp-Portfolio-RG
+          az webapp restart --name zayne-portfolio --resource-group WebApp-Portfolio-RG
 
           
